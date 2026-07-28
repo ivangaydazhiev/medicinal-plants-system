@@ -1,0 +1,297 @@
+.plants-page-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #0d1f2b 0%, #1a2d3d 40%, #2d4a5a 75%, #1a3a2d 100%);
+  padding: 60px 32px 52px;
+  margin-bottom: 44px;
+  border-radius: 0 0 32px 32px;
+}
+
+.plants-page-hero::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 90% at 95% 50%, rgba(29,93,130,0.3) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 70% at 5% 30%, rgba(13,31,43,0.55) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.plants-page-hero::after {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%) rotate(20deg);
+  font-size: 140px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.plants-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.plants-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(29,93,130,0.22);
+  border: 1px solid rgba(100,180,220,0.3);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:  #5070f1;
+  margin-bottom: 20px;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.plants-hero-dot {
+  width: 5px;
+  height: 5px;
+  background:  #5070f1;
+  border-radius: 50%;
+  animation: pulse-dot 2s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+.plants-page-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  color: white;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+
+.plants-page-hero h1 em {
+  font-style: italic;
+  color: #5070f1;
+}
+
+.plants-page-hero p {
+  color: rgba(255,255,255,0.72);
+  font-size: 16px;
+  font-family: 'Instrument Sans', sans-serif;
+  margin-bottom: 0;
+}
+
+
+.plants-search-bar {
+  margin-top: 24px;
+  max-width: 500px;
+  position: relative;
+}
+
+.plants-search-bar::before {
+  content: '🔍';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.plants-search-bar input {
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.22);
+  color: white;
+  padding: 13px 16px 13px 44px;
+  font-size: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s;
+}
+
+.plants-search-bar input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+.plants-search-bar input:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+}
+
+
+.plants-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px 72px;
+}
+
+.plants-count {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.plant-card-link { text-decoration: none; }
+
+.plant-card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  transition: all 0.3s var(--ease-out);
+  box-shadow: var(--shadow-sm);
+}
+
+
+.plant-card-link:nth-child(6n+1) .plant-card { background: linear-gradient(160deg, #f8fdf9 0%, #f0faf3 100%); }
+.plant-card-link:nth-child(6n+2) .plant-card { background: linear-gradient(160deg, #fdfcf8 0%, #faf7f0 100%); }
+.plant-card-link:nth-child(6n+3) .plant-card { background: linear-gradient(160deg, #f8fcfd 0%, #eff8fa 100%); }
+.plant-card-link:nth-child(6n+4) .plant-card { background: linear-gradient(160deg, #fdf9f8 0%, #faf3f0 100%); }
+.plant-card-link:nth-child(6n+5) .plant-card { background: linear-gradient(160deg, #f9fdf8 0%, #f2faf0 100%); }
+.plant-card-link:nth-child(6n+6) .plant-card { background: linear-gradient(160deg, #fdf8fd 0%, #f8f0fa 100%); }
+
+.plant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(61,122,82,0.25);
+}
+
+.plant-card-image {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.plant-card:hover .plant-card-image { transform: scale(1.06); }
+
+.plant-card-placeholder {
+  width: 100%;
+  height: 185px;
+  background: linear-gradient(135deg, rgba(61,122,82,0.1), rgba(92,138,110,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.plant-card-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 65% 25%, rgba(255,255,255,0.25), transparent 55%);
+}
+
+.plant-card-body {
+  padding: 16px 18px 20px;
+}
+
+.plant-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.plant-card-latin {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--sage);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.plant-card-footer { display: flex; gap: 6px; flex-wrap: wrap; }
+
+
+.plants-empty {
+  text-align: center;
+  padding: 80px 32px;
+  color: var(--text-muted);
+}
+
+.plants-empty-icon {
+  font-size: 60px;
+  opacity: 0.3;
+  margin-bottom: 16px;
+}
+
+.plants-empty p {
+  font-size: 17px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+
+.plants-loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.skeleton-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 185px;
+  background: linear-gradient(90deg, #eef5f1 25%, #e2ede7 50%, #eef5f1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+.skeleton-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 13px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef5f1 25%, #e2ede7 50%, #eef5f1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+.skeleton-line.short  { width: 58%; }
+.skeleton-line.medium { width: 82%; }
+
+.skeleton-badge {
+  width: 76px;
+  height: 22px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, #eef5f1 25%, #e2ede7 50%, #eef5f1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease infinite;
+  margin-top: 4px;
+}
+
+
+@media (max-width: 600px) {
+  .plants-page { padding: 0 20px 56px; }
+  .plants-page-hero { padding: 44px 20px 40px; }
+}

@@ -1,0 +1,202 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+
+  background: rgba(26, 61, 43, 0.92);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid rgba(196, 220, 203, 0.12);
+  box-shadow: 0 1px 0 rgba(196,220,203,0.08), 0 8px 32px rgba(0,0,0,0.18);
+}
+
+
+.navbar::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(196,220,203,0.3) 30%,
+    rgba(232,200,74,0.4) 50%,
+    rgba(196,220,203,0.3) 70%,
+    transparent 100%
+  );
+}
+
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+.navbar-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.navbar-brand-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.02em;
+}
+
+.navbar-brand-sub {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 10px;
+  color: rgba(196,220,203,0.7);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.navbar-brand-emblem {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, rgba(92,138,110,0.5), rgba(61,122,82,0.3));
+  border: 1px solid rgba(196,220,203,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.navbar-brand:hover .navbar-brand-emblem {
+  background: linear-gradient(135deg, rgba(92,138,110,0.7), rgba(61,122,82,0.5));
+  border-color: rgba(232,200,74,0.3);
+  transform: rotate(-5deg);
+}
+
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.navbar-link {
+  position: relative;
+  text-decoration: none;
+  color: rgba(255,255,255,0.72);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Instrument Sans', sans-serif;
+  letter-spacing: 0.01em;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.navbar-link:hover {
+  color: white;
+  background: rgba(255,255,255,0.08);
+}
+
+.navbar-link.active {
+  color: white;
+  font-weight: 600;
+}
+
+
+.navbar-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold-warm));
+  border-radius: 2px;
+}
+
+
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.navbar-hamburger:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.navbar-hamburger span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 2px;
+  transition: all 0.25s var(--ease-out);
+  transform-origin: center;
+}
+
+.navbar-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.navbar-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+
+@media (max-width: 720px) {
+  .navbar { padding: 0 20px; }
+
+  .navbar-hamburger { display: flex; }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 16px 20px;
+    background: rgba(26,61,43,0.97);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(196,220,203,0.12);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  }
+
+  .navbar-links.open { display: flex; }
+
+  .navbar-link {
+    padding: 13px 16px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .navbar-link.active::after {
+    bottom: 6px;
+    left: 16px;
+    right: 16px;
+  }
+}

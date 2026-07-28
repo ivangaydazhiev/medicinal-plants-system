@@ -1,0 +1,2109 @@
+@prefix : <http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/> .
+
+<http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasDescription
+:hasDescription rdf:type owl:AnnotationProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#imageURL
+:imageURL rdf:type owl:AnnotationProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#warning
+:warning rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#contains
+:contains rdf:type owl:ObjectProperty ;
+          owl:inverseOf :isContainedIn ;
+          rdfs:domain :Plant ;
+          rdfs:range :ChemicalCompound .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#foundInRegion
+:foundInRegion rdf:type owl:ObjectProperty ;
+               owl:inverseOf :regionHasPlant ;
+               rdfs:domain :Plant ;
+               rdfs:range :Region .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#growsIn
+:growsIn rdf:type owl:ObjectProperty ;
+         owl:inverseOf :habitatOf ;
+         rdfs:domain :Plant ;
+         rdfs:range :Habitat .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#habitatOf
+:habitatOf rdf:type owl:ObjectProperty ;
+           rdfs:domain :Habitat ;
+           rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasConservationStatus
+:hasConservationStatus rdf:type owl:ObjectProperty ;
+                       owl:inverseOf :isStatusOf ;
+                       rdf:type owl:FunctionalProperty ;
+                       rdfs:domain :Plant ;
+                       rdfs:range :ConservationStatus .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasPlantPart
+:hasPlantPart rdf:type owl:ObjectProperty ;
+              owl:inverseOf :isPlantOfPart ;
+              rdfs:domain :Plant ;
+              rdfs:range :PlantPart .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasProperty
+:hasProperty rdf:type owl:ObjectProperty ;
+             owl:inverseOf :isPropertyOf ;
+             rdfs:domain :Plant ;
+             rdfs:range :MedicinalProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isContainedIn
+:isContainedIn rdf:type owl:ObjectProperty ;
+               rdfs:domain :ChemicalCompound ;
+               rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPlantOfPart
+:isPlantOfPart rdf:type owl:ObjectProperty ;
+               rdfs:domain :PlantPart ;
+               rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPreparationOf
+:isPreparationOf rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :preparedAs ;
+                 rdfs:domain :PreparationMethod ;
+                 rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPropertyOf
+:isPropertyOf rdf:type owl:ObjectProperty ;
+              rdfs:domain :MedicinalProperty ;
+              rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isRelievedBy
+:isRelievedBy rdf:type owl:ObjectProperty ;
+              owl:inverseOf :relievesSymptom ;
+              rdfs:domain :Symptom ;
+              rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isStatusOf
+:isStatusOf rdf:type owl:ObjectProperty ;
+            rdfs:domain :ConservationStatus ;
+            rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isTreatedBy
+:isTreatedBy rdf:type owl:ObjectProperty ;
+             owl:inverseOf :treatsDisease ;
+             rdfs:domain :Disease ;
+             rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#preparedAs
+:preparedAs rdf:type owl:ObjectProperty ;
+            rdfs:domain :Plant ;
+            rdfs:range :PreparationMethod .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#regionHasPlant
+:regionHasPlant rdf:type owl:ObjectProperty ;
+                rdfs:domain :Region ;
+                rdfs:range :Plant .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#relievesSymptom
+:relievesSymptom rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Plant ;
+                 rdfs:range :Symptom .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#treatsDisease
+:treatsDisease rdf:type owl:ObjectProperty ;
+               rdfs:domain :Plant ;
+               rdfs:range :Disease .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasBloomingPeriod
+:hasBloomingPeriod rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Plant ;
+                   rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasFamilyName
+:hasFamilyName rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :Plant ;
+               rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasLatinName
+:hasLatinName rdf:type owl:DatatypeProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :Plant ;
+              rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasName
+:hasName rdf:type owl:DatatypeProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Plant ;
+         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#recommendedDosage
+:recommendedDosage rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Plant ;
+                   rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#toxicityLevel
+:toxicityLevel rdf:type owl:DatatypeProperty ;
+               rdfs:domain :ToxicPlant ;
+               rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Alkaloids
+:Alkaloids rdf:type owl:Class ;
+           rdfs:subClassOf :ChemicalCompound ;
+           rdfs:label "Alkaloids"@en ,
+                      "Алкалоиди"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntiInflammatory
+:AntiInflammatory rdf:type owl:Class ;
+                  rdfs:subClassOf :MedicinalProperty ;
+                  rdfs:label "AntiInflammatory"@en ,
+                             "Противовъзпалително"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntiInflammatoryPlant
+:AntiInflammatoryPlant rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :hasProperty ;
+                                                                    owl:someValuesFrom :AntiInflammatory
+                                                                  ]
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :treatsDisease ;
+                                                                    owl:someValuesFrom :Inflammation
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:label "Anti inflammatory plant"@en ,
+                                  "Противовъзпалително растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antibacterial
+:Antibacterial rdf:type owl:Class ;
+               rdfs:subClassOf :MedicinalProperty ;
+               rdfs:label "Antibacterial"@en ,
+                          "Антибактериално"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antidepressant
+:Antidepressant rdf:type owl:Class ;
+                rdfs:subClassOf :MedicinalProperty ;
+                rdfs:label "Antidepressant"@en ,
+                           "Антидепресант"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antioxidant
+:Antioxidant rdf:type owl:Class ;
+             rdfs:subClassOf :MedicinalProperty ;
+             rdfs:label "Antioxidant"@en ,
+                        "Антиоксидантно"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntioxidantPlant
+:AntioxidantPlant rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasProperty ;
+                                                               owl:someValuesFrom :Antioxidant
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:label "Antioxidant plant"@en ,
+                             "Антиоксидантно растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antiseptic
+:Antiseptic rdf:type owl:Class ;
+            rdfs:subClassOf :MedicinalProperty ;
+            rdfs:label "Antiseptic"@en ,
+                       "Антисептично"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antispasmodic
+:Antispasmodic rdf:type owl:Class ;
+               rdfs:subClassOf :MedicinalProperty ;
+               rdfs:label "Antispasmodic"@en ,
+                          "Спазмолгично"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Anxiety
+:Anxiety rdf:type owl:Class ;
+         rdfs:subClassOf :NervousSystemDisease ;
+         owl:disjointWith :Insomnia ;
+         rdfs:label "Anxiety"@en ,
+                    "Тревожност"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Arrhythmia
+:Arrhythmia rdf:type owl:Class ;
+            rdfs:subClassOf :CardiovascularDisease ;
+            rdfs:label "Arrhythmia"@en ,
+                       "Аритмия"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bronchitis
+:Bronchitis rdf:type owl:Class ;
+            rdfs:subClassOf :RespiratoryDisease ;
+            rdfs:label "Bronchitis"@en ,
+                       "Бронхит"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Burns
+:Burns rdf:type owl:Class ;
+       rdfs:subClassOf :SkinDisease ;
+       owl:disjointWith :Dermatitis ;
+       rdfs:label "Burns"@en ,
+                  "Изгаряния"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calendula
+:Calendula rdf:type owl:Class ;
+           rdfs:subClassOf :PlantName ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :contains ;
+                             owl:someValuesFrom :Flavonoids
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :contains ;
+                             owl:someValuesFrom :Saponins
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasConservationStatus ;
+                             owl:someValuesFrom :NotProtected
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasProperty ;
+                             owl:someValuesFrom :AntiInflammatory
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasProperty ;
+                             owl:someValuesFrom :Antiseptic
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasProperty ;
+                             owl:someValuesFrom :WoundHealing
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :preparedAs ;
+                             owl:someValuesFrom :Cream
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :preparedAs ;
+                             owl:someValuesFrom :Tea
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :relievesSymptom ;
+                             owl:someValuesFrom :SkinIrritation
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :relievesSymptom ;
+                             owl:someValuesFrom :Wound
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :Burns
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :Dermatitis
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :OralInflammation
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasPlantPart ;
+                             owl:allValuesFrom :Flower
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :foundInRegion ;
+                             owl:hasValue :BalkanMountains
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :foundInRegion ;
+                             owl:hasValue :Rhodopes
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :foundInRegion ;
+                             owl:hasValue :ThracianPlain
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :growsIn ;
+                             owl:hasValue :Meadow
+                           ] ;
+           rdfs:comment "Едногодишно светлозелено тревисто растение. Стъблото е 30-50 см, високо изправено. Цветните кошнички са жълти или оранжеви, от 3 до 5 см диаметър."@bg ;
+           rdfs:label "Calendula"@en ,
+                      "Невен"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calming
+:Calming rdf:type owl:Class ;
+         rdfs:subClassOf :MedicinalProperty ;
+         rdfs:label "Calming"@en ,
+                    "Успокояващо"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Capsule
+:Capsule rdf:type owl:Class ;
+         rdfs:subClassOf :PreparationMethod ;
+         rdfs:label "Capsule"@en ,
+                    "Капсула"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cardiotonic
+:Cardiotonic rdf:type owl:Class ;
+             rdfs:subClassOf :MedicinalProperty ;
+             rdfs:label "Cardiotonic"@en ,
+                        "Кардиотично"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CardiovascularDisease
+:CardiovascularDisease rdf:type owl:Class ;
+                       rdfs:subClassOf :Disease ;
+                       rdfs:label "Cardiovascular disease"@en ,
+                                  "Сърдечно-съдово заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CardiovascularPlant
+:CardiovascularPlant rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :hasProperty ;
+                                                                  owl:someValuesFrom :Cardiotonic
+                                                                ]
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :treatsDisease ;
+                                                                  owl:someValuesFrom :CardiovascularDisease
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:label "Cardiovascular plant"@en ,
+                                "Сърдечно-съдово растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Carotenoids
+:Carotenoids rdf:type owl:Class ;
+             rdfs:subClassOf :ChemicalCompound ;
+             rdfs:label "Carotenoids"@en ,
+                        "Каротеноиди"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Chamomile
+:Chamomile rdf:type owl:Class ;
+           rdfs:subClassOf :PlantName ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :contains ;
+                             owl:someValuesFrom :EssentialOils
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :contains ;
+                             owl:someValuesFrom :Flavonoids
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasConservationStatus ;
+                             owl:someValuesFrom :NotProtected
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasPlantPart ;
+                             owl:someValuesFrom :Flower
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasProperty ;
+                             owl:someValuesFrom :AntiInflammatory
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :preparedAs ;
+                             owl:someValuesFrom :Tea
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :relievesSymptom ;
+                             owl:someValuesFrom :Cough
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :relievesSymptom ;
+                             owl:someValuesFrom :StomachAche
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :Gastritis
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :Inflammation
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :treatsDisease ;
+                             owl:someValuesFrom :Insomnia
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :foundInRegion ;
+                             owl:hasValue :Rhodopes
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :growsIn ;
+                             owl:hasValue :Meadow
+                           ] ;
+           rdfs:comment "Едногодишно тревисто растениe с бели венчелистчета."@bg ;
+           rdfs:label "Chamomile"@en ,
+                      "Лайка"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ChemicalCompound
+:ChemicalCompound rdf:type owl:Class ;
+                  rdfs:label "Chemical Compound"@en ,
+                             "Химично съединение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cirrhosis
+:Cirrhosis rdf:type owl:Class ;
+           rdfs:subClassOf :LiverDisease ;
+           rdfs:label "Cirrhosis"@en ,
+                      "Цироза"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ConservationStatus
+:ConservationStatus rdf:type owl:Class ;
+                    rdfs:label "Conservation Status"@en ,
+                               "Статут на защита"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cough
+:Cough rdf:type owl:Class ;
+       rdfs:subClassOf :Symptom ;
+       rdfs:label "Cough"@en ,
+                  "Кашлица"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cream
+:Cream rdf:type owl:Class ;
+       rdfs:subClassOf :PreparationMethod ;
+       rdfs:label "Cream"@en ,
+                  "Крем"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Dermatitis
+:Dermatitis rdf:type owl:Class ;
+            rdfs:subClassOf :SkinDisease ;
+            rdfs:label "Dermatitis"@en ,
+                       "Дерматит"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DetoxPlant
+:DetoxPlant rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasProperty ;
+                                                         owl:someValuesFrom :Detoxifying
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] ;
+            rdfs:label "Detox plant"@en ,
+                       "Детокс растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Detoxifying
+:Detoxifying rdf:type owl:Class ;
+             rdfs:subClassOf :MedicinalProperty ;
+             rdfs:label "Detoxifying"@en ,
+                        "Детоксикиращо"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DigestiveDisease
+:DigestiveDisease rdf:type owl:Class ;
+                  rdfs:subClassOf :Disease ;
+                  rdfs:label "Digestive Disease"@en ,
+                             "Храносмилатено заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DigestivePlant
+:DigestivePlant rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasProperty ;
+                                                             owl:someValuesFrom :Antispasmodic
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :treatsDisease ;
+                                                             owl:someValuesFrom :DigestiveDisease
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:label "Digestive plant"@en ,
+                           "Храносмилателно растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Disease
+:Disease rdf:type owl:Class ;
+         rdfs:label "Disease"@en ,
+                    "Заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#EssentialOils
+:EssentialOils rdf:type owl:Class ;
+               rdfs:subClassOf :ChemicalCompound ;
+               rdfs:label "Essential Oils"@en ,
+                          "Етерични масла"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Expectorant
+:Expectorant rdf:type owl:Class ;
+             rdfs:subClassOf :MedicinalProperty ;
+             rdfs:label "Expectorant"@en ,
+                        "Отхрачващо"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Extract
+:Extract rdf:type owl:Class ;
+         rdfs:subClassOf :PreparationMethod ;
+         rdfs:label "Extact"@en ,
+                    "Екстракт"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fatigue
+:Fatigue rdf:type owl:Class ;
+         rdfs:subClassOf :Symptom ;
+         rdfs:label "Fatigue"@en ,
+                    "Умора"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#FattyLiver
+:FattyLiver rdf:type owl:Class ;
+            rdfs:subClassOf :LiverDisease ;
+            rdfs:label "Fatty Liver"@en ,
+                       "Мастен черен дроб"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fever
+:Fever rdf:type owl:Class ;
+       rdfs:subClassOf :Symptom ;
+       rdfs:label "Fever"@en ,
+                  "Температура"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Flavonoids
+:Flavonoids rdf:type owl:Class ;
+            rdfs:subClassOf :ChemicalCompound ;
+            rdfs:label "Flavonoids"@en ,
+                       "Флавоноиди"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Flower
+:Flower rdf:type owl:Class ;
+        rdfs:subClassOf :PlantPart ;
+        rdfs:label "Flower"@en ,
+                   "Цвят"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fruit
+:Fruit rdf:type owl:Class ;
+       rdfs:subClassOf :PlantPart ;
+       rdfs:label "Fruit"@en ,
+                  "Плод"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Gastritis
+:Gastritis rdf:type owl:Class ;
+           rdfs:subClassOf :DigestiveDisease ;
+           rdfs:label "Gastritis"@en ,
+                      "Гастрит"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Habitat
+:Habitat rdf:type owl:Class ;
+         rdfs:label "Habitat"@en ,
+                    "Местообитание"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hawthorn
+:Hawthorn rdf:type owl:Class ;
+          rdfs:subClassOf :PlantName ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :contains ;
+                            owl:someValuesFrom :Flavonoids
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :contains ;
+                            owl:someValuesFrom :Procyanidins
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasConservationStatus ;
+                            owl:someValuesFrom :NotProtected
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasPlantPart ;
+                            owl:someValuesFrom :Flower
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasPlantPart ;
+                            owl:someValuesFrom :Fruit
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Antioxidant
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Cardiotonic
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Extract
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Tea
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :HighBloodPressure
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :Palpitations
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Arrhythmia
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :HeartDisease
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Hypertension
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :BalkanMountains
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :DunabaiPlain
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :Rhodopes
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :growsIn ;
+                            owl:hasValue :Forest
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :growsIn ;
+                            owl:hasValue :Shrubland
+                          ] ;
+          rdfs:comment "Раклонено дърво или храст с бели цветове и червени плодове. Известен е със своето благоприятно действие върху сърдечно-съдовата система."@bg ;
+          rdfs:label "Hawthorn"@en ,
+                     "Глог"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Headache
+:Headache rdf:type owl:Class ;
+          rdfs:subClassOf :Symptom ;
+          rdfs:label "Headache"@en ,
+                     "Главоболие"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HeartDisease
+:HeartDisease rdf:type owl:Class ;
+              rdfs:subClassOf :CardiovascularDisease ;
+              rdfs:label "Heart Disease"@en ,
+                         "Сърдечно заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hepatitis
+:Hepatitis rdf:type owl:Class ;
+           rdfs:subClassOf :LiverDisease ;
+           rdfs:label "Hepatitis"@en ,
+                      "Хепатит"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hepatoprotective
+:Hepatoprotective rdf:type owl:Class ;
+                  rdfs:subClassOf :MedicinalProperty ;
+                  rdfs:label "Hepatoprotective"@en ,
+                             "Хепатопротективно"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HighBloodPressure
+:HighBloodPressure rdf:type owl:Class ;
+                   rdfs:subClassOf :Symptom ;
+                   rdfs:label "High blood pressure"@en ,
+                              "Високо кръвно налягане"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hypericin
+:Hypericin rdf:type owl:Class ;
+           rdfs:subClassOf :ChemicalCompound ;
+           rdfs:label "Hypericin"@en ,
+                      "Хиперицин"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hypertension
+:Hypertension rdf:type owl:Class ;
+              rdfs:subClassOf :CardiovascularDisease ;
+              rdfs:label "Hypertension"@en ,
+                         "Хипертония"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ImmuneBoosting
+:ImmuneBoosting rdf:type owl:Class ;
+                rdfs:subClassOf :MedicinalProperty ;
+                rdfs:label "Immune boosting"@en ,
+                           "Подсилване на имунитета"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Inflammation
+:Inflammation rdf:type owl:Class ;
+              rdfs:subClassOf :Disease ;
+              rdfs:label "Inflammation"@en ,
+                         "Възпаление"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Insomnia
+:Insomnia rdf:type owl:Class ;
+          rdfs:subClassOf :NervousSystemDisease ;
+          rdfs:label "Insomnia"@en ,
+                     "Безсъние"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Jam
+:Jam rdf:type owl:Class ;
+     rdfs:subClassOf :PreparationMethod ;
+     rdfs:label "Jam"@en ,
+                "Сладко"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Leaf
+:Leaf rdf:type owl:Class ;
+      rdfs:subClassOf :PlantPart ;
+      rdfs:label "Leaf"@en ,
+                 "Лист"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverDisease
+:LiverDisease rdf:type owl:Class ;
+              rdfs:subClassOf :DigestiveDisease ;
+              rdfs:label "Liver disease"@en ,
+                         "Чернодробно заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverInflammation
+:LiverInflammation rdf:type owl:Class ;
+                   rdfs:subClassOf :Symptom ;
+                   rdfs:label "Liver Inflammation"@en ,
+                              "Възпаление на черния дроб"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverProtectivePlant
+:LiverProtectivePlant rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasProperty ;
+                                                                   owl:someValuesFrom :Hepatoprotective
+                                                                 ]
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :treatsDisease ;
+                                                                   owl:someValuesFrom :LiverDisease
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:label "Liver protective plant"@en ,
+                                 "Растение за защита на черния дроб"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MedicinalPlant
+:MedicinalPlant rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                           [ rdf:type owl:Class ;
+                                                             owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :hasProperty ;
+                                                                             owl:someValuesFrom :MedicinalProperty
+                                                                           ]
+                                                                           [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :treatsDisease ;
+                                                                             owl:someValuesFrom :Disease
+                                                                           ]
+                                                                         )
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:label "Medicinal Plant"@en ,
+                           "Лечебно растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MedicinalProperty
+:MedicinalProperty rdf:type owl:Class ;
+                   rdfs:label "Medicinal Property"@en ,
+                              "Лечебно свойство"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Menthol
+:Menthol rdf:type owl:Class ;
+         rdfs:subClassOf :ChemicalCompound ;
+         rdfs:label "Menthol"@en ,
+                    "Ментол"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MilkThistle
+:MilkThistle rdf:type owl:Class ;
+             rdfs:subClassOf :PlantName ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :contains ;
+                               owl:someValuesFrom :Flavonoids
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :contains ;
+                               owl:someValuesFrom :Silymarin
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasConservationStatus ;
+                               owl:someValuesFrom :Rare
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasPlantPart ;
+                               owl:someValuesFrom :Seed
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasProperty ;
+                               owl:someValuesFrom :Antioxidant
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasProperty ;
+                               owl:someValuesFrom :Detoxifying
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasProperty ;
+                               owl:someValuesFrom :Hepatoprotective
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :preparedAs ;
+                               owl:someValuesFrom :Capsule
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :preparedAs ;
+                               owl:someValuesFrom :Extract
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :relievesSymptom ;
+                               owl:someValuesFrom :LiverInflammation
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :relievesSymptom ;
+                               owl:someValuesFrom :ToxinAccumulation
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :treatsDisease ;
+                               owl:someValuesFrom :Cirrhosis
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :treatsDisease ;
+                               owl:someValuesFrom :FattyLiver
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :treatsDisease ;
+                               owl:someValuesFrom :Hepatitis
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :foundInRegion ;
+                               owl:hasValue :BalkanMountains
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :foundInRegion ;
+                               owl:hasValue :ThracianPlain
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :growsIn ;
+                               owl:hasValue :DrySoil
+                             ] ;
+             :warning "Рядък вид - ограничено разпространение."@bg ;
+             rdfs:comment "Едногодишно до двугодишно тревисто растение с големи листа с бели жилки и лилави цветове. Плодовете му съдържат активни вещества с изразено защитно действие върху черния дроб."@bg ;
+             rdfs:label "Milk Thistle"@en ,
+                        "Бял трън"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mint
+:Mint rdf:type owl:Class ;
+      rdfs:subClassOf :PlantName ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :contains ;
+                        owl:someValuesFrom :Menthol
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasConservationStatus ;
+                        owl:someValuesFrom :NotProtected
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasProperty ;
+                        owl:someValuesFrom :Antibacterial
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasProperty ;
+                        owl:someValuesFrom :Antispasmodic
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasProperty ;
+                        owl:someValuesFrom :Calming
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :preparedAs ;
+                        owl:someValuesFrom :Oil
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :preparedAs ;
+                        owl:someValuesFrom :Tea
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :relievesSymptom ;
+                        owl:someValuesFrom :Cough
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :relievesSymptom ;
+                        owl:someValuesFrom :StomachAche
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :treatsDisease ;
+                        owl:someValuesFrom :Bronchitis
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :treatsDisease ;
+                        owl:someValuesFrom :Gastritis
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :foundInRegion ;
+                        owl:hasValue :BalkanMountains
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :foundInRegion ;
+                        owl:hasValue :ThracianPlain
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :growsIn ;
+                        owl:hasValue :Garden
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :growsIn ;
+                        owl:hasValue :Meadow
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :growsIn ;
+                        owl:hasValue :NearWater
+                      ] ;
+      rdfs:comment "Многогодишно тревисто растение със синкаво четириръбесто, разклонено стъбло, зелени назъбени листа и дребни цветове."@bg ;
+      rdfs:label "Mint"@en ,
+                 "Мента"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NervousSystemDisease
+:NervousSystemDisease rdf:type owl:Class ;
+                      rdfs:subClassOf :Disease ;
+                      rdfs:label "Nervous system disease"@en ,
+                                 "Заболяване на нервната система"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NotProtected
+:NotProtected rdf:type owl:Class ;
+              rdfs:subClassOf :ConservationStatus ;
+              rdfs:label "Not Protected"@en ,
+                         "Незащитен"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Oil
+:Oil rdf:type owl:Class ;
+     rdfs:subClassOf :PreparationMethod ;
+     rdfs:label "Oil"@en ,
+                "Масло"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#OralInflammation
+:OralInflammation rdf:type owl:Class ;
+                  rdfs:subClassOf :Inflammation ;
+                  rdfs:label "Oral Infammation"@en ,
+                             "Орално възпаление"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Palpitations
+:Palpitations rdf:type owl:Class ;
+              rdfs:subClassOf :Symptom ;
+              rdfs:label "Palpitations"@en ,
+                         "Сърцебиене"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Plant
+:Plant rdf:type owl:Class ;
+       rdfs:label "Plant"@en ,
+                  "Растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PlantName
+:PlantName rdf:type owl:Class ;
+           rdfs:subClassOf :Plant ;
+           rdfs:label "Plant name"@en ,
+                      "Име на растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PlantPart
+:PlantPart rdf:type owl:Class ;
+           rdfs:label "Plant Part"@en ,
+                      "Част на растението"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PreparationMethod
+:PreparationMethod rdf:type owl:Class ;
+                   rdfs:label "Preparation Method"@en ,
+                              "Начин на приготвяне"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Primrose
+:Primrose rdf:type owl:Class ;
+          rdfs:subClassOf :PlantName ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :contains ;
+                            owl:someValuesFrom :Flavonoids
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :contains ;
+                            owl:someValuesFrom :Saponins
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasConservationStatus ;
+                            owl:someValuesFrom :Protected
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasPlantPart ;
+                            owl:someValuesFrom :Flower
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasPlantPart ;
+                            owl:someValuesFrom :Root
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Expectorant
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Extract
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Tea
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :Cough
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :Fever
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Bronchitis
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Inflammation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :BalkanMountains
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :Rhodopes
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :Rila
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :growsIn ;
+                            owl:hasValue :Forest
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :growsIn ;
+                            owl:hasValue :Meadow
+                          ] ;
+          :warning "Защитен вид - забранено събирането от природата."@bg ;
+          rdfs:comment "Многогодишно тревисто растение с късо, дебело вертикално коренище, от което излизат многобройни дебели, слабо разклонени корени."@bg ;
+          rdfs:label "Primrose"@en ,
+                     "Иглика"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Procyanidins
+:Procyanidins rdf:type owl:Class ;
+              rdfs:subClassOf :ChemicalCompound ;
+              rdfs:label "Procyanidins"@en ,
+                         "Процианидини"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Protected
+:Protected rdf:type owl:Class ;
+           rdfs:subClassOf :ConservationStatus ;
+           rdfs:label "Protected"@en ,
+                      "Защитен"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ProtectedPlant
+:ProtectedPlant rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasConservationStatus ;
+                                                             owl:someValuesFrom :Protected
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:label "Protected Plant"@en ,
+                           "Защитено растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rare
+:Rare rdf:type owl:Class ;
+      rdfs:subClassOf :ConservationStatus ;
+      rdfs:label "Rare"@en ,
+                 "Рядък"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Region
+:Region rdf:type owl:Class ;
+        rdfs:label "Region"@en ,
+                   "Регион"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RespiratoryDisease
+:RespiratoryDisease rdf:type owl:Class ;
+                    rdfs:subClassOf :Disease ;
+                    rdfs:label "Respiratory disease"@en ,
+                               "Респираторно заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RespiratoryPlant
+:RespiratoryPlant rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasProperty ;
+                                                               owl:someValuesFrom :Expectorant
+                                                             ]
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :treatsDisease ;
+                                                               owl:someValuesFrom :RespiratoryDisease
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:label "Respiratory plant"@en ,
+                             "Дихателно растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Root
+:Root rdf:type owl:Class ;
+      rdfs:subClassOf :PlantPart ;
+      rdfs:label "Root"@en ,
+                 "Корен"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RoseHip
+:RoseHip rdf:type owl:Class ;
+         rdfs:subClassOf :PlantName ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :contains ;
+                           owl:someValuesFrom :Carotenoids
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :contains ;
+                           owl:someValuesFrom :Flavonoids
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :contains ;
+                           owl:someValuesFrom :VitaminC
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasConservationStatus ;
+                           owl:someValuesFrom :NotProtected
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasPlantPart ;
+                           owl:someValuesFrom :Fruit
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasProperty ;
+                           owl:someValuesFrom :AntiInflammatory
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasProperty ;
+                           owl:someValuesFrom :Antioxidant
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasProperty ;
+                           owl:someValuesFrom :ImmuneBoosting
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :preparedAs ;
+                           owl:someValuesFrom :Jam
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :preparedAs ;
+                           owl:someValuesFrom :Tea
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :relievesSymptom ;
+                           owl:someValuesFrom :Cough
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :relievesSymptom ;
+                           owl:someValuesFrom :Fatigue
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :treatsDisease ;
+                           owl:someValuesFrom :Inflammation
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :foundInRegion ;
+                           owl:hasValue :BalkanMountains
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :foundInRegion ;
+                           owl:hasValue :Pirin
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :foundInRegion ;
+                           owl:hasValue :Rhodopes
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :growsIn ;
+                           owl:hasValue :Forest
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :growsIn ;
+                           owl:hasValue :Meadow
+                         ] ;
+         rdfs:comment "Многогодишен бодлив храст с розови или бели ароматни цветове и червено-оранжеви плодове, богати на витамин C."@bg ;
+         rdfs:label "Rose Hip"@en ,
+                    "Шипка"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Saponins
+:Saponins rdf:type owl:Class ;
+          rdfs:subClassOf :ChemicalCompound ;
+          rdfs:label "Saponins"@en ,
+                     "Сапонини"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Sedative
+:Sedative rdf:type owl:Class ;
+          rdfs:subClassOf :MedicinalProperty ;
+          rdfs:label "Sedative"@en ,
+                     "Седативно"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SedativePlant
+:SedativePlant rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :hasProperty ;
+                                                            owl:someValuesFrom :Sedative
+                                                          ]
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :treatsDisease ;
+                                                            owl:someValuesFrom :NervousSystemDisease
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:label "Sedative plant"@en ,
+                          "Успокоително растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Seed
+:Seed rdf:type owl:Class ;
+      rdfs:subClassOf :PlantPart ;
+      rdfs:label "Seed"@en ,
+                 "Семе"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Silymarin
+:Silymarin rdf:type owl:Class ;
+           rdfs:subClassOf :ChemicalCompound ;
+           rdfs:label "Silymarin"@en ,
+                      "Силимарин"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinDisease
+:SkinDisease rdf:type owl:Class ;
+             rdfs:subClassOf :Disease ;
+             rdfs:label "Skin disease"@en ,
+                        "Кожно заболяване"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinHealingPlant
+:SkinHealingPlant rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Plant
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasProperty ;
+                                                               owl:someValuesFrom :WoundHealing
+                                                             ]
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :treatsDisease ;
+                                                               owl:someValuesFrom :SkinDisease
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:label "Skin healing plant"@en ,
+                             "Растение за лечение на кожата"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinIrritation
+:SkinIrritation rdf:type owl:Class ;
+                rdfs:subClassOf :Symptom ;
+                rdfs:label "Skin irritation"@en ,
+                           "Кожно раздразнение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StJohnsWort
+:StJohnsWort rdf:type owl:Class ;
+             rdfs:subClassOf :PlantName ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :contains ;
+                               owl:someValuesFrom :Hypericin
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasConservationStatus ;
+                               owl:someValuesFrom :NotProtected
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasProperty ;
+                               owl:someValuesFrom :AntiInflammatory
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasProperty ;
+                               owl:someValuesFrom :Calming
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :preparedAs ;
+                               owl:someValuesFrom :Extract
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :preparedAs ;
+                               owl:someValuesFrom :Tea
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :relievesSymptom ;
+                               owl:someValuesFrom :Fatigue
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :relievesSymptom ;
+                               owl:someValuesFrom :StomachAche
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :treatsDisease ;
+                               owl:someValuesFrom :Anxiety
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :treatsDisease ;
+                               owl:someValuesFrom :Insomnia
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :foundInRegion ;
+                               owl:hasValue :BalkanMountains
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :foundInRegion ;
+                               owl:hasValue :Rhodopes
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :foundInRegion ;
+                               owl:hasValue :ThracianPlain
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :growsIn ;
+                               owl:hasValue :Forest
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :growsIn ;
+                               owl:hasValue :Meadow
+                             ] ;
+             rdfs:comment "Многогодишно тревисто растение с жълти цветове и характерни маслени жлези по листата."@bg ;
+             rdfs:label "St. Jonh's Wort"@en ,
+                        "Жълт кантарион"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StomachAche
+:StomachAche rdf:type owl:Class ;
+             rdfs:subClassOf :Symptom ;
+             rdfs:label "Stomach Ache"@en ,
+                        "Болка в стомаха"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Stress
+:Stress rdf:type owl:Class ;
+        rdfs:subClassOf :Symptom ;
+        rdfs:label "Stress"@en ,
+                   "Стрес"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Symptom
+:Symptom rdf:type owl:Class ;
+         rdfs:label "Symptom"@en ,
+                    "Симптом"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Tannins
+:Tannins rdf:type owl:Class ;
+         rdfs:subClassOf :ChemicalCompound ;
+         rdfs:label "Tannins"@en ,
+                    "Танини"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Tea
+:Tea rdf:type owl:Class ;
+     rdfs:subClassOf :PreparationMethod ;
+     rdfs:label "Tea"@en ,
+                "Чай"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thyme
+:Thyme rdf:type owl:Class ;
+       rdfs:subClassOf :PlantName ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :contains ;
+                         owl:someValuesFrom :Thymol
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasConservationStatus ;
+                         owl:someValuesFrom :NotProtected
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasPlantPart ;
+                         owl:someValuesFrom :Leaf
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasProperty ;
+                         owl:someValuesFrom :Antibacterial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasProperty ;
+                         owl:someValuesFrom :Antiseptic
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasProperty ;
+                         owl:someValuesFrom :Expectorant
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :preparedAs ;
+                         owl:someValuesFrom :Extract
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :preparedAs ;
+                         owl:someValuesFrom :Tea
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :relievesSymptom ;
+                         owl:someValuesFrom :Cough
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :relievesSymptom ;
+                         owl:someValuesFrom :Headache
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :treatsDisease ;
+                         owl:someValuesFrom :Bronchitis
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :treatsDisease ;
+                         owl:someValuesFrom :Gastritis
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :foundInRegion ;
+                         owl:hasValue :BalkanMountains
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :foundInRegion ;
+                         owl:hasValue :Rhodopes
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :foundInRegion ;
+                         owl:hasValue :Rila
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :growsIn ;
+                         owl:hasValue :Mountain
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :growsIn ;
+                         owl:hasValue :RockyTerrain
+                       ] ;
+       rdfs:comment "Многогодишно тревисто растение или полухраст с ароматни листа и дребни розово-лилави цветове."@bg ;
+       rdfs:label "Thyme"@en ,
+                  "Мащерка"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thymol
+:Thymol rdf:type owl:Class ;
+        rdfs:subClassOf :ChemicalCompound ;
+        rdfs:label "Thymol"@en ,
+                   "Тимол"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ToxicPlant
+:ToxicPlant rdf:type owl:Class ;
+            rdfs:subClassOf :Plant ;
+            rdfs:label "Toxic Plant"@en ,
+                       "Токсично растение"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ToxinAccumulation
+:ToxinAccumulation rdf:type owl:Class ;
+                   rdfs:subClassOf :Symptom ;
+                   rdfs:label "Toxin accumulation"@en ,
+                              "Натрупване на токсини"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ValerenicAcid
+:ValerenicAcid rdf:type owl:Class ;
+               rdfs:subClassOf :ChemicalCompound ;
+               rdfs:label "Valerenic Acid"@en ,
+                          "Валеренова киселина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Valerian
+:Valerian rdf:type owl:Class ;
+          rdfs:subClassOf :PlantName ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :contains ;
+                            owl:someValuesFrom :ValerenicAcid
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasConservationStatus ;
+                            owl:someValuesFrom :NotProtected
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasPlantPart ;
+                            owl:someValuesFrom :Root
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Antispasmodic
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Calming
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProperty ;
+                            owl:someValuesFrom :Sedative
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Extract
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :preparedAs ;
+                            owl:someValuesFrom :Tea
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :Headache
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :relievesSymptom ;
+                            owl:someValuesFrom :Stress
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Anxiety
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :treatsDisease ;
+                            owl:someValuesFrom :Insomnia
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :BalkanMountains
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :Rhodopes
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :foundInRegion ;
+                            owl:hasValue :Rila
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :growsIn ;
+                            owl:hasValue :NearWater
+                          ] ;
+          rdfs:comment "Многогодишно тревисто растение с високо стъбло и бледорозови до бели ароматни цветове."@bg ;
+          rdfs:label "Valerian"@en ,
+                     "Дилянка"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#VitaminC
+:VitaminC rdf:type owl:Class ;
+          rdfs:subClassOf :ChemicalCompound ;
+          rdfs:label "Vitamin C"@en ,
+                     "Витамин C"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Wound
+:Wound rdf:type owl:Class ;
+       rdfs:subClassOf :Symptom ;
+       rdfs:label "Wound"@en ,
+                  "Рана"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#WoundHealing
+:WoundHealing rdf:type owl:Class ;
+              rdfs:subClassOf :MedicinalProperty ;
+              rdfs:label "Wound healing"@en ,
+                         "Заздравяващо рани"@bg .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#BalkanMountains
+:BalkanMountains rdf:type owl:NamedIndividual ,
+                          :Region ;
+                 rdfs:label "Balkan Mountains"@en ,
+                            "Стара планина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calendula1
+:Calendula1 rdf:type owl:NamedIndividual ,
+                     :Calendula ;
+            :hasBloomingPeriod "Юни - Октомври" ;
+            :hasFamilyName "Asteraceae" ;
+            :hasLatinName "Calendula officinalis" ;
+            :hasName "Невен" ;
+            :recommendedDosage "Запарка от 10 гр цветове се заливат с 200 гр вряща вода. Взима се по една  супена лъжица 3 пъти дневно." ;
+            :toxicityLevel "ниско" ;
+            :imageURL "https://www.weleda.bg/cdn-cgi/image/width=1440%2Cq=80%2Cf=auto%2Csharpen=0.7%2Cdpr=2/binaries/_cb_1515068909320/headerSevenByThree/content/gallery/global/magazine-header-images/articles/nature/hd_calendula_profile.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Chamomile1
+:Chamomile1 rdf:type owl:NamedIndividual ,
+                     :Chamomile ;
+            :hasBloomingPeriod "Май - Август" ;
+            :hasFamilyName "Asteraceae" ;
+            :hasLatinName "Matricaria chamomilla" ;
+            :hasName "Лайка" ;
+            :recommendedDosage "1-2 чаени лъжички на чаша, 2-3 пъти дневно" ;
+            :imageURL "https://files.nccih.nih.gov/chamomile-steven-foster-square.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DrySoil
+:DrySoil rdf:type owl:NamedIndividual ,
+                  :Habitat ;
+         rdfs:label "Dry soil"@en ,
+                    "Суха почва"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DunabaiPlain
+:DunabaiPlain rdf:type owl:NamedIndividual ,
+                       :Region ;
+              rdfs:label "Dunabai Plain"@en ,
+                         "Дунавска равнина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Forest
+:Forest rdf:type owl:NamedIndividual ,
+                 :Habitat ;
+        rdfs:label "Forest"@en ,
+                   "Гора"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Garden
+:Garden rdf:type owl:NamedIndividual ,
+                 :Habitat ;
+        rdfs:label "Garden"@en ,
+                   "Градина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hawthorn1
+:Hawthorn1 rdf:type owl:NamedIndividual ,
+                    :Hawthorn ;
+           :hasBloomingPeriod "Април - Май" ;
+           :hasFamilyName "Rosaceae" ;
+           :hasLatinName "Crataegus monogyna" ;
+           :hasName "Глог" ;
+           :recommendedDosage "Прави се запарка от една супена лъжица глогов цвят с една чаена чаша вряща вода. Пие се по една винена чашка три пъти на ден." ;
+           :toxicityLevel "ниско" ;
+           :imageURL "https://www.goldcliffgardencentre.co.uk/files/images/webshop/crataegus-monogyna-hawthorn-1728x1728-6821b082b4516_l.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Meadow
+:Meadow rdf:type owl:NamedIndividual ,
+                 :Habitat ;
+        rdfs:label "Meadow"@en ,
+                   "Ливада"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MilkThistle1
+:MilkThistle1 rdf:type owl:NamedIndividual ,
+                       :MilkThistle ;
+              :hasBloomingPeriod "Май - Август" ;
+              :hasFamilyName "Asteraceae" ;
+              :hasLatinName "Silybum marianum" ;
+              :hasName "Бял трън" ;
+              :recommendedDosage "250-750 mg екстракт (силимарин) 2-3 пъти дневно." ;
+              :toxicityLevel "ниско" ;
+              :imageURL "https://files.nccih.nih.gov/milk-thistle-thinkstockphotos-93966680-square-1-.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mint1
+:Mint1 rdf:type owl:NamedIndividual ,
+                :Mint ;
+       :hasBloomingPeriod "Юли - Август" ;
+       :hasFamilyName "Lamiaceae" ;
+       :hasLatinName "Mentha piperita" ;
+       :hasName "Мента" ;
+       :recommendedDosage "2 супени лъжици след ядене, 3 пъти дневно" ;
+       :imageURL "https://freshleafuae.com/wp-content/uploads/2024/08/mint-freshleaf-dubai-uae-img04.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mountain
+:Mountain rdf:type owl:NamedIndividual ,
+                   :Habitat ;
+          rdfs:label "Mountain"@en ,
+                     "Планина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NearWater
+:NearWater rdf:type owl:NamedIndividual ,
+                    :Habitat ;
+           rdfs:label "Near water"@en ,
+                      "Близо до вода"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Pirin
+:Pirin rdf:type owl:NamedIndividual ,
+                :Region ;
+       rdfs:label "Pirin"@en ,
+                  "Пирин"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Primrose1
+:Primrose1 rdf:type owl:NamedIndividual ,
+                    :Primrose ;
+           :hasBloomingPeriod "Март - Юни" ;
+           :hasFamilyName "Primulaceae" ;
+           :hasLatinName "Primula veris" ;
+           :hasName "Иглика" ;
+           :recommendedDosage "Запарка от една супена лъжица ситно счукани корени и 250 гр вода. Взима се по една супена лъжица 3-4 пъти дневно." ;
+           :imageURL "https://nativetreesfromseed.com/wp-content/uploads/2023/08/primrose.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rhodopes
+:Rhodopes rdf:type owl:NamedIndividual ,
+                   :Region ;
+          rdfs:label "Rhodopes"@en ,
+                     "Родопи"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rila
+:Rila rdf:type owl:NamedIndividual ,
+               :Region ;
+      rdfs:label "Rila"@en ,
+                 "Рила"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Riverside
+:Riverside rdf:type owl:NamedIndividual ,
+                    :Habitat ;
+           rdfs:label "Riverside"@en ,
+                      "Край река"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RockyTerrain
+:RockyTerrain rdf:type owl:NamedIndividual ,
+                       :Habitat ;
+              rdfs:label "Rocky terrain"@en ,
+                         "Скалист терен"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RoseHip1
+:RoseHip1 rdf:type owl:NamedIndividual ,
+                   :RoseHip ;
+          :hasBloomingPeriod "Май - Юли" ;
+          :hasFamilyName "Rosaceae" ;
+          :hasLatinName "Rosa canina" ;
+          :hasName "Шипка" ;
+          :recommendedDosage "1-2 супени лъжици сух плод се варят в 250 ml вода за 10-15 минути, приема се 2-3 пъти дневно." ;
+          :toxicityLevel "ниско" ;
+          :imageURL "https://www.richardjacksonsgarden.co.uk/wp-content/uploads/2019/09/AdobeStock_386241649_1200px.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Shrubland
+:Shrubland rdf:type owl:NamedIndividual ,
+                    :Habitat ;
+           rdfs:label "Shrubland"@en ,
+                      "Храсталаци"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StJohnsWort1
+:StJohnsWort1 rdf:type owl:NamedIndividual ,
+                       :StJohnsWort ;
+              :hasBloomingPeriod "Май - Септември" ;
+              :hasFamilyName "Hypericaceae" ;
+              :hasLatinName "Hypericum perforatum" ;
+              :hasName "Жълт кантарион" ;
+              :recommendedDosage "2 - 4 g сух ексракт дневно" ;
+              :imageURL "https://www.flawildflowers.org/wp-content/uploads/2020/05/Hypericum_fasciculatum-PetersonCCBY2.0.jpg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ThracianPlain
+:ThracianPlain rdf:type owl:NamedIndividual ,
+                        :Region ;
+               rdfs:label "Thracian Plain"@en ,
+                          "Тракийска низина"@bg .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thyme1
+:Thyme1 rdf:type owl:NamedIndividual ,
+                 :Thyme ;
+        :hasBloomingPeriod "Юни - Септември" ;
+        :hasFamilyName "Lamiaceae" ;
+        :hasLatinName "Thymus serpyllum" ;
+        :hasName "Мащерка" ;
+        :recommendedDosage "3-12 g суха билка за запарка дневно или 2-6 ml тинктура." ;
+        :imageURL "https://urbantilth.org/wp-content/uploads/2021/10/thyme-1-scaled.jpeg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Valerian1
+:Valerian1 rdf:type owl:NamedIndividual ,
+                    :Valerian ;
+           :hasBloomingPeriod "Май - Юли" ;
+           :hasFamilyName "Valerianaceae" ;
+           :hasLatinName "Valeriana officinalis" ;
+           :hasName "Дилянка (Валериана)" ;
+           :recommendedDosage "2-3 g изсушен корен се запарват в 200 ml вода, приема се 1-2 пъти дневно." ;
+           :toxicityLevel "ниска" ;
+           :imageURL "https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/2147582967/images/b88abf-f633-e123-35a4-2786d66afb21_herbs-valerian-01.jpg" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Alkaloids
+                :Carotenoids
+                :EssentialOils
+                :Flavonoids
+                :Hypericin
+                :Menthol
+                :Procyanidins
+                :Saponins
+                :Silymarin
+                :Tannins
+                :Thymol
+                :ValerenicAcid
+                :VitaminC
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AntiInflammatory
+                :Antibacterial
+                :Antidepressant
+                :Antioxidant
+                :Antiseptic
+                :Antispasmodic
+                :Calming
+                :Cardiotonic
+                :Detoxifying
+                :Expectorant
+                :Hepatoprotective
+                :ImmuneBoosting
+                :Sedative
+                :WoundHealing
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Arrhythmia
+                :HeartDisease
+                :Hypertension
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Calendula
+                :Chamomile
+                :Hawthorn
+                :MilkThistle
+                :Mint
+                :Primrose
+                :RoseHip
+                :StJohnsWort
+                :Thyme
+                :Valerian
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Capsule
+                :Cream
+                :Extract
+                :Jam
+                :Oil
+                :Tea
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :CardiovascularDisease
+                :DigestiveDisease
+                :Inflammation
+                :NervousSystemDisease
+                :RespiratoryDisease
+                :SkinDisease
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ChemicalCompound
+                :ConservationStatus
+                :Disease
+                :MedicinalProperty
+                :Plant
+                :PlantPart
+                :PreparationMethod
+                :Symptom
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Cirrhosis
+                :FattyLiver
+                :Gastritis
+                :Hepatitis
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Cough
+                :Fatigue
+                :Fever
+                :Headache
+                :HighBloodPressure
+                :LiverInflammation
+                :Palpitations
+                :SkinIrritation
+                :StomachAche
+                :Stress
+                :ToxinAccumulation
+                :Wound
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Flower
+                :Fruit
+                :Leaf
+                :Root
+                :Seed
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :NotProtected
+                :Protected
+                :Rare
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :BalkanMountains
+                        :DunabaiPlain
+                        :Pirin
+                        :Rhodopes
+                        :Rila
+                        :ThracianPlain
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :DrySoil
+                        :Forest
+                        :Garden
+                        :Meadow
+                        :Mountain
+                        :Riverside
+                        :RockyTerrain
+                        :Shrubland
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,28 @@
+# ==== Java / Maven (backend) ====
+medicinal-plants-system/target/
+medicinal-plants-system/.mvn/
+medicinal-plants-system/*.iml
+medicinal-plants-system/.idea/
+
+# Локална конфигурация (съдържа чувствителни данни като парола за БД)
+medicinal-plants-system/src/main/resources/application.properties
+
+# ==== Node / React (frontend) ====
+medicinal-plants-frontend/node_modules/
+medicinal-plants-frontend/dist/
+medicinal-plants-frontend/build/
+medicinal-plants-frontend/.vite/
+
+# ==== IDE / OS ====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ==== Логове ====
+*.log
+
+# JADE runtime-generated files
+medicinal-plants-system/APDescription.txt
+medicinal-plants-system/MTPs-Main-Container.txt
