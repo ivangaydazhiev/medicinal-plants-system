@@ -3,6 +3,7 @@ package com.medicinalplants.agents;
 import com.medicinalplants.dto.PlantSearchResultDTO;
 import com.medicinalplants.services.PlantMetadataService;
 import com.medicinalplants.services.PlantSearchService;
+import com.medicinalplants.services.SearchHistoryService;
 import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
@@ -15,13 +16,14 @@ public class RecommendationAgent extends Agent {
 
     private PlantSearchService plantSearchService;
     private PlantMetadataService plantMetadataService;
+    private SearchHistoryService searchHistoryService;
 
     @Override
     protected void setup() {
-        System.out.println("[RecommendationAgent] Стартиран: "
-                + getLocalName());
-        plantSearchService    = (PlantSearchService) getArguments()[0];
-        plantMetadataService  = (PlantMetadataService) getArguments()[1];
+        System.out.println("[RecommendationAgent] Стартиран: " + getLocalName());
+        plantSearchService   = (PlantSearchService) getArguments()[0];
+        plantMetadataService = (PlantMetadataService) getArguments()[1];
+        searchHistoryService = (SearchHistoryService) getArguments()[2];
         addBehaviour(new RecommendBehaviour());
     }
 
@@ -29,14 +31,12 @@ public class RecommendationAgent extends Agent {
 
         @Override
         public void action() {
-            MessageTemplate mt = MessageTemplate.MatchPerformative(
-                    ACLMessage.REQUEST);
+            MessageTemplate mt = MessageTemplate.MatchPerformative(ACLMessage.REQUEST);
             ACLMessage msg = myAgent.receive(mt);
 
             if (msg != null) {
                 String content = msg.getContent();
-                System.out.println("[RecommendationAgent] Получена заявка: "
-                        + content);
+                System.out.println("[RecommendationAgent] Получена заявка: " + content);
 
                 String result = buildRecommendation(content);
 
@@ -57,11 +57,8 @@ public class RecommendationAgent extends Agent {
             }
             String target = parts[1];
 
-
-            List<PlantSearchResultDTO> bySymptom =
-                    plantSearchService.getPlantsBySymptom(target);
-            List<PlantSearchResultDTO> byDisease =
-                    plantSearchService.getPlantsByDisease(target);
+            List<PlantSearchResultDTO> bySymptom = plantSearchService.findBySymptom(target);
+            List<PlantSearchResultDTO> byDisease = plantSearchService.findByDisease(target);
 
             List<PlantSearchResultDTO> combined = new ArrayList<>(bySymptom);
             for (PlantSearchResultDTO p : byDisease) {
@@ -70,29 +67,25 @@ public class RecommendationAgent extends Agent {
                 if (!exists) combined.add(p);
             }
 
+            searchHistoryService.save("RECOMMEND", target, combined.size());
+
             if (combined.isEmpty()) {
                 return "ПРЕПОРЪКА: Няма намерени растения за: " + target;
             }
 
             StringBuilder sb = new StringBuilder("ПРЕПОРЪКА:");
-            sb.append("За '").append(target)
-                    .append("' препоръчваме:\n");
+            sb.append("За '").append(target).append("' препоръчваме:\n");
 
             for (PlantSearchResultDTO plant : combined) {
                 sb.append("• ").append(plant.getName());
-
-                if (plant.getLatinName() != null
-                        && !plant.getLatinName().isEmpty()) {
+                if (plant.getLatinName() != null && !plant.getLatinName().isEmpty()) {
                     sb.append(" (").append(plant.getLatinName()).append(")");
                 }
-                if (plant.getDosage() != null
-                        && !plant.getDosage().isEmpty()) {
+                if (plant.getDosage() != null && !plant.getDosage().isEmpty()) {
                     sb.append(" — доза: ").append(plant.getDosage());
                 }
-                if (plant.getPreparations() != null
-                        && !plant.getPreparations().isEmpty()) {
-                    sb.append(" — начин: ")
-                            .append(String.join(", ", plant.getPreparations()));
+                if (plant.getPreparations() != null && !plant.getPreparations().isEmpty()) {
+                    sb.append(" — начин: ").append(String.join(", ", plant.getPreparations()));
                 }
                 sb.append("\n");
             }

@@ -30,35 +30,49 @@ public class PlantSearchService {
         this.searchHistoryService = searchHistoryService;
     }
 
+  
+
     public List<PlantSearchResultDTO> getPlantsByDisease(String disease) {
-        List<PlantSearchResultDTO> results = searchBySomeValuesFromLabel(
-                "treatsDisease", disease);
+        List<PlantSearchResultDTO> results = findByDisease(disease);
         searchHistoryService.save("DISEASE", disease, results.size());
         return results;
     }
 
     public List<PlantSearchResultDTO> getPlantsBySymptom(String symptom) {
-        List<PlantSearchResultDTO> results = searchBySomeValuesFromLabel(
-                "relievesSymptom", symptom);
+        List<PlantSearchResultDTO> results = findBySymptom(symptom);
         searchHistoryService.save("SYMPTOM", symptom, results.size());
         return results;
     }
 
     public List<PlantSearchResultDTO> getPlantsByRegion(String region) {
-        List<PlantSearchResultDTO> results = searchByHasValueLocalName(
-                "foundInRegion", region);
+        List<PlantSearchResultDTO> results = findByRegion(region);
         searchHistoryService.save("REGION", region, results.size());
         return results;
     }
 
     public List<PlantSearchResultDTO> getPlantsByProperty(String property) {
-        List<PlantSearchResultDTO> results = searchBySomeValuesFromLabel(
-                "hasProperty", property);
+        List<PlantSearchResultDTO> results = findByProperty(property);
         searchHistoryService.save("PROPERTY", property, results.size());
         return results;
     }
 
 
+
+    public List<PlantSearchResultDTO> findByDisease(String disease) {
+        return searchBySomeValuesFromLabel("treatsDisease", disease);
+    }
+
+    public List<PlantSearchResultDTO> findBySymptom(String symptom) {
+        return searchBySomeValuesFromLabel("relievesSymptom", symptom);
+    }
+
+    public List<PlantSearchResultDTO> findByRegion(String region) {
+        return searchByHasValueLocalName("foundInRegion", region);
+    }
+
+    public List<PlantSearchResultDTO> findByProperty(String property) {
+        return searchBySomeValuesFromLabel("hasProperty", property);
+    }
 
     public List<String> getAllDiseases() {
         return metadataService.getUsedSubclassLabels("Disease", "treatsDisease");
@@ -72,9 +86,7 @@ public class PlantSearchService {
         return metadataService.getUsedSubclassLabels("MedicinalProperty", "hasProperty");
     }
 
-    private List<PlantSearchResultDTO> searchBySomeValuesFromLabel(
-            String property, String value) {
-
+    private List<PlantSearchResultDTO> searchBySomeValuesFromLabel(String property, String value) {
         String queryString = SparqlQueryHelper.PREFIX +
                 "SELECT DISTINCT ?individual ?plantClass ?name " +
                 "?latinName ?dosage ?image " +
@@ -97,9 +109,7 @@ public class PlantSearchService {
         return executeAndMap(queryString);
     }
 
-    private List<PlantSearchResultDTO> searchByHasValueLocalName(
-            String property, String localName) {
-
+    private List<PlantSearchResultDTO> searchByHasValueLocalName(String property, String localName) {
         String queryString = SparqlQueryHelper.PREFIX +
                 "SELECT DISTINCT ?individual ?plantClass ?name " +
                 "?latinName ?dosage ?image " +
@@ -119,7 +129,6 @@ public class PlantSearchService {
 
         return executeAndMap(queryString);
     }
-
 
     private List<PlantSearchResultDTO> executeAndMap(String queryString) {
         List<PlantSearchResultDTO> results = new ArrayList<>();

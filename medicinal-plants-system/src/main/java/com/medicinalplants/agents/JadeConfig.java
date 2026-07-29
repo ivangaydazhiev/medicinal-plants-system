@@ -3,6 +3,7 @@ package com.medicinalplants.agents;
 import com.medicinalplants.services.OntologyManipulationService;
 import com.medicinalplants.services.PlantMetadataService;
 import com.medicinalplants.services.PlantSearchService;
+import com.medicinalplants.services.SearchHistoryService;
 import jade.core.Profile;
 import jade.core.ProfileImpl;
 import jade.core.Runtime;
@@ -18,15 +19,18 @@ public class JadeConfig {
     private final PlantSearchService plantSearchService;
     private final PlantMetadataService plantMetadataService;
     private final OntologyManipulationService ontologyManipulationService;
+    private final SearchHistoryService searchHistoryService;
     private final ApplicationContext applicationContext;
 
     public JadeConfig(PlantSearchService plantSearchService,
                       PlantMetadataService plantMetadataService,
                       OntologyManipulationService ontologyManipulationService,
+                      SearchHistoryService searchHistoryService,
                       ApplicationContext applicationContext) {
         this.plantSearchService = plantSearchService;
         this.plantMetadataService = plantMetadataService;
         this.ontologyManipulationService = ontologyManipulationService;
+        this.searchHistoryService = searchHistoryService;
         this.applicationContext = applicationContext;
     }
 
@@ -50,7 +54,7 @@ public class JadeConfig {
         AgentController recommendationAgent = container.createNewAgent(
                 "RecommendationAgent",
                 "com.medicinalplants.agents.RecommendationAgent",
-                new Object[]{ plantSearchService, plantMetadataService });
+                new Object[]{ plantSearchService, plantMetadataService, searchHistoryService });
         recommendationAgent.start();
 
         AgentController ontologyAgent = container.createNewAgent(
@@ -58,7 +62,6 @@ public class JadeConfig {
                 "com.medicinalplants.agents.OntologyAgent",
                 new Object[]{ ontologyManipulationService });
         ontologyAgent.start();
-
 
         AgentController userAgent = container.createNewAgent(
                 "UserAgent",
