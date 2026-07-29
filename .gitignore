@@ -26,3 +26,6 @@ Thumbs.db
 # JADE runtime-generated files
 medicinal-plants-system/APDescription.txt
 medicinal-plants-system/MTPs-Main-Container.txt
+
+# Runtime ontology data (mutable, not part of source)
+medicinal-plants-system/ontology-data/

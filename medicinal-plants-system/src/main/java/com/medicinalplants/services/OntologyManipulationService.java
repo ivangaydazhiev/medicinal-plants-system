@@ -6,6 +6,7 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.springframework.stereotype.Service;
 
+import java.io.File;
 import java.io.FileOutputStream;
 
 @Service
@@ -118,25 +119,18 @@ public class OntologyManipulationService {
 
     private void saveOntology(Model model) {
         try {
-            java.net.URL url = getClass().getClassLoader()
-                    .getResource("files/medicinal_plants.ttl");
+            String path = ontologyProvider.getOntologyFilePath();
+            File targetFile = new File(path);
 
-            if (url == null) {
-                System.err.println(
-                        "[OntologyManipulationService] Файлът не е намерен в classpath.");
-                return;
-            }
-
-            String path = java.nio.file.Paths.get(url.toURI()).toString();
-            try (FileOutputStream out = new FileOutputStream(path)) {
+            try (FileOutputStream out = new FileOutputStream(targetFile)) {
                 model.write(out, "TURTLE");
                 System.out.println(
-                        "[OntologyManipulationService] Онтологията е записана.");
+                        "[OntologyManipulationService] Онтологията е записана: "
+                                + targetFile.getAbsolutePath());
             }
         } catch (Exception e) {
             System.err.println(
-                    "[OntologyManipulationService] Грешка при запис: "
-                            + e.getMessage());
+                    "[OntologyManipulationService] Грешка при запис: " + e.getMessage());
         }
     }
 }

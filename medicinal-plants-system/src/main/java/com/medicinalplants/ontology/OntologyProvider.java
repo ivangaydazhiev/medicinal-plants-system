@@ -2,67 +2,85 @@ package com.medicinalplants.ontology;
 
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
 
 @Component
 public class OntologyProvider {
 
-    private final Model model;
+    @Value("${ontology.file.path}")
+    private String ontologyFilePath;
 
-    public OntologyProvider() {
-        this.model = loadOntology();
+    private Model model;
+
+    public Model getModel() {
+        if (model == null) {
+            model = loadOntology();
+        }
+        return model;
     }
 
     private Model loadOntology() {
-        String path = "files/medicinal_plants.ttl";
-
         try {
-            ClassPathResource resource = new ClassPathResource(path);
+            File externalFile = new File(ontologyFilePath);
 
-            if (!resource.exists()) {
-                System.err.println(
-                        "Грешка: Файлът на онтологията не е намерен: "
-                                + path);
-                throw new RuntimeException(
-                        "Онтологията не може да се зареди — "
-                                + "файлът не съществува: " + path);
+            if (!externalFile.exists()) {
+                System.out.println(
+                        "[OntologyProvider] Външен файл не съществува, копирам начална версия от classpath: "
+                                + externalFile.getAbsolutePath());
+                copyFromClasspathSeed(externalFile);
             }
 
-            InputStream inputStream = resource.getInputStream();
             Model loaded = ModelFactory.createDefaultModel();
-            loaded.read(inputStream, null, "TURTLE");
+            try (InputStream inputStream = new FileInputStream(externalFile)) {
+                loaded.read(inputStream, null, "TURTLE");
+            }
 
             if (loaded.isEmpty()) {
-                System.err.println(
-                        "Грешка: Онтологията е празна!");
-                throw new RuntimeException(
-                        "Онтологията е заредена но е празна!");
+                throw new RuntimeException("Онтологията е заредена, но е празна: "
+                        + externalFile.getAbsolutePath());
             }
 
-            System.out.println(
-                    "Онтологията е заредена успешно!");
-            System.out.println(
-                    "Брой triple-та: " + loaded.size());
+            System.out.println("[OntologyProvider] Онтологията е заредена успешно от: "
+                    + externalFile.getAbsolutePath());
+            System.out.println("[OntologyProvider] Брой triple-та: " + loaded.size());
 
             return loaded;
 
         } catch (RuntimeException e) {
             throw e;
-        } catch (IOException e) {
-            System.err.println(
-                    "Грешка при зареждане на онтологията: "
-                            + e.getMessage());
-            throw new RuntimeException(
-                    "Неочаквана грешка при зареждане: "
-                            + e.getMessage(), e);
+        } catch (Exception e) {
+            throw new RuntimeException("Грешка при зареждане на онтологията: " + e.getMessage(), e);
         }
     }
 
-    public Model getModel() {
-        return model;
+    private void copyFromClasspathSeed(File targetFile) throws IOException {
+        ClassPathResource seedResource = new ClassPathResource("files/medicinal_plants.ttl");
+        if (!seedResource.exists()) {
+            throw new RuntimeException(
+                    "Нито external файл, нито classpath seed файл са намерени за онтологията.");
+        }
+
+        File parentDir = targetFile.getParentFile();
+        if (parentDir != null && !parentDir.exists()) {
+            Files.createDirectories(parentDir.toPath());
+        }
+
+        try (InputStream in = seedResource.getInputStream();
+             FileOutputStream out = new FileOutputStream(targetFile)) {
+            in.transferTo(out);
+        }
+    }
+
+    public String getOntologyFilePath() {
+        return ontologyFilePath;
     }
 }
