@@ -37,3 +37,9 @@ export const agentSearch = (type, value) =>
     API.get(`/agents/search?type=${type}&value=${value}`);
 export const agentRecommend = (symptom) =>
     API.get(`/agents/recommend?symptom=${symptom}`);
+
+export const addPlant = (formData) =>
+    API.post('/agents/ontology/add', null, { params: formData });
+
+export const deletePlant = (plantName) =>
+    API.delete(`/agents/ontology/delete/${encodeURIComponent(plantName)}`);

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
+import { getAllPlants, addPlant, deletePlant } from '../api/api'
 import './ManagePage.css'
-
-const API = 'http://localhost:8080/api'
 
 const EMPTY_FORM = {
   name: '', latinName: '', familyName: '',
@@ -37,23 +36,22 @@ export default function ManagePage() {
 
   const loadPlants = () => {
     setPlantsLoading(true)
-    fetch(`${API}/plants`)
-      .then(r => r.json())
-      .then(data => setPlants(data))
+    getAllPlants()
+      .then(res => setPlants(res.data))
       .catch(console.error)
       .finally(() => setPlantsLoading(false))
   }
 
-  const handleAdd = async () => {
+ const handleAdd = async () => {
     if (!addForm.name.trim()) return
     setAddLoading(true)
     setAddStatus(null)
     try {
-      const params = new URLSearchParams()
-      Object.entries(addForm).forEach(([k, v]) => { if (v.trim()) params.append(k, v.trim()) })
-      const res  = await fetch(`${API}/agents/ontology/add?${params}`, { method: 'POST' })
-      const text = await res.text()
-      setAddStatus({ ok: true, message: text })
+      const trimmedFields = Object.fromEntries(
+        Object.entries(addForm).filter(([, v]) => v.trim()).map(([k, v]) => [k, v.trim()])
+      )
+      const res = await addPlant(trimmedFields)
+      setAddStatus({ ok: true, message: res.data })
       setAddForm(EMPTY_FORM)
     } catch {
       setAddStatus({ ok: false, message: 'Грешка при добавяне.' })
@@ -63,17 +61,13 @@ export default function ManagePage() {
   }
 
   
-  const handleDelete = async (plantName) => {
+ const handleDelete = async (plantName) => {
     setDeleteLoading(plantName)
     setDeleteStatus(null)
     try {
-      const res  = await fetch(
-        `${API}/agents/ontology/delete/${encodeURIComponent(plantName)}`,
-        { method: 'DELETE' }
-      )
-      const text = await res.text()
+      const res = await deletePlant(plantName)
       setPlants(prev => prev.filter(p => p.name !== plantName))
-      setDeleteStatus({ ok: true, message: text })
+      setDeleteStatus({ ok: true, message: res.data })
     } catch {
       setDeleteStatus({ ok: false, message: 'Грешка при изтриване.' })
     } finally {
