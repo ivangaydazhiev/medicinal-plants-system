@@ -106,15 +106,57 @@ public class OntologyManipulationService {
         }
 
         Resource individual = it.nextResource();
-
         it.close();
+
+
+        Resource dynamicClass = findDynamicClassForIndividual(model, individual);
 
         model.removeAll(individual, null, null);
         model.removeAll(null, null, individual);
 
+        if (dynamicClass != null && !hasOtherIndividuals(model, dynamicClass)) {
+            model.removeAll(dynamicClass, null, null);
+            model.removeAll(null, null, dynamicClass);
+        }
+
         saveOntology(model);
 
         return "УСПЕХ: Изтрито растение '" + name + "' от онтологията.";
+    }
+
+    private Resource findDynamicClassForIndividual(Model model, Resource individual) {
+        Resource plantNameClass = model.createResource(NAMESPACE + "PlantName");
+
+        StmtIterator types = model.listStatements(individual, RDF.type, (RDFNode) null);
+        try {
+            while (types.hasNext()) {
+                Statement stmt = types.next();
+                RDFNode typeNode = stmt.getObject();
+                if (!typeNode.isResource()) continue;
+
+                Resource typeRes = typeNode.asResource();
+                String localName = typeRes.getLocalName();
+
+                if (localName != null
+                        && localName.endsWith("Class")
+                        && model.contains(typeRes, RDFS.subClassOf, plantNameClass)) {
+                    return typeRes;
+                }
+            }
+        } finally {
+            types.close();
+        }
+        return null;
+    }
+
+
+    private boolean hasOtherIndividuals(Model model, Resource dynamicClass) {
+        StmtIterator it = model.listStatements(null, RDF.type, dynamicClass);
+        try {
+            return it.hasNext();
+        } finally {
+            it.close();
+        }
     }
 
     private void saveOntology(Model model) {
