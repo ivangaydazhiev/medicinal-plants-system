@@ -100,7 +100,7 @@ public class PlantSearchService {
                 "  ?restriction owl:onProperty mp:" + property + " . " +
                 "  ?restriction owl:someValuesFrom ?targetClass . " +
                 "  ?targetClass rdfs:label ?label . " +
-                "  FILTER(lang(?label) = 'bg' && STR(?label) = \"" + value + "\") " +
+                "  FILTER(lang(?label) = 'bg' && STR(?label) = \"" + sparqlQueryHelper.escapeForSparqlString(value) + "\") " +
                 "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
                 "  OPTIONAL { ?individual mp:recommendedDosage ?dosage . } " +
                 "  OPTIONAL { ?individual mp:imageURL ?image . } " +
@@ -121,7 +121,7 @@ public class PlantSearchService {
                 "  ?plantClass rdfs:subClassOf ?restriction . " +
                 "  ?restriction rdf:type owl:Restriction . " +
                 "  ?restriction owl:onProperty mp:" + property + " . " +
-                "  ?restriction owl:hasValue mp:" + localName + " . " +
+                "  ?restriction owl:hasValue mp:" + sparqlQueryHelper.sanitizeLocalName(localName) + " . " +
                 "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
                 "  OPTIONAL { ?individual mp:recommendedDosage ?dosage . } " +
                 "  OPTIONAL { ?individual mp:imageURL ?image . } " +

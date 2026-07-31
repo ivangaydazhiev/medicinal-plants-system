@@ -45,4 +45,19 @@ public class SparqlQueryHelper {
         value = value.replace("\"", "");
         return value.trim();
     }
+
+    public String escapeForSparqlString(String input) {
+        if (input == null) return "";
+        return input
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
+    }
+
+    public String sanitizeLocalName(String input) {
+        if (input == null) return "";
+        return input.replaceAll("[^a-zA-Z0-9_]", "");
+    }
 }

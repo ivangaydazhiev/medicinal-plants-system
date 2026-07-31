@@ -56,7 +56,7 @@ public class PlantQueryService {
                 "  ?individual rdf:type owl:NamedIndividual . " +
                 "  ?individual rdf:type ?plantClass . " +
                 "  ?individual mp:hasName ?nameVal . " +
-                "  FILTER(STR(?nameVal) = \"" + name + "\") " +
+                "  FILTER(STR(?nameVal) = \"" + queryHelper.escapeForSparqlString(name) + "\") " +
                 "  ?plantClass rdfs:subClassOf mp:PlantName . " +
                 "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
                 "  OPTIONAL { ?individual mp:hasFamilyName ?familyName . } " +
