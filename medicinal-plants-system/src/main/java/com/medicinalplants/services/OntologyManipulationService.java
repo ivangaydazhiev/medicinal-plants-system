@@ -2,6 +2,7 @@ package com.medicinalplants.services;
 
 import com.medicinalplants.ontology.OntologyProvider;
 import org.apache.jena.rdf.model.*;
+import org.apache.jena.shared.Lock;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.springframework.stereotype.Service;
@@ -31,97 +32,107 @@ public class OntologyManipulationService {
 
         Model model = ontologyProvider.getModel();
 
-        Property hasName = model.createProperty(NAMESPACE + "hasName");
-        ResIterator existingIt = model.listSubjectsWithProperty(hasName, name);
-        if (existingIt.hasNext()) {
-            return "ГРЕШКА: Растението '" + name + "' вече съществува.";
+        model.getLock().enterCriticalSection(Lock.WRITE);
+        try {
+            Property hasName = model.createProperty(NAMESPACE + "hasName");
+            ResIterator existingIt = model.listSubjectsWithProperty(hasName, name);
+            if (existingIt.hasNext()) {
+                existingIt.close();
+                return "ГРЕШКА: Растението '" + name + "' вече съществува.";
+            }
+            existingIt.close();
+
+            Resource newClass = model.createResource(
+                    NAMESPACE + name.replace(" ", "_") + "Class");
+            Resource plantNameClass = model.createResource(NAMESPACE + "PlantName");
+            Resource owlClass = model.createResource(
+                    "http://www.w3.org/2002/07/owl#Class");
+            model.add(newClass, RDF.type, owlClass);
+            model.add(newClass, RDFS.subClassOf, plantNameClass);
+            model.add(newClass, RDFS.label, model.createLiteral(name, "bg"));
+
+            Resource individual = model.createResource(
+                    NAMESPACE + name.replace(" ", "_"));
+            Resource namedIndividual = model.createResource(
+                    "http://www.w3.org/2002/07/owl#NamedIndividual");
+            model.add(individual, RDF.type, namedIndividual);
+            model.add(individual, RDF.type, newClass);
+
+            model.add(individual, hasName, model.createLiteral(name));
+
+            if (latinName != null && !latinName.isBlank())
+                model.add(individual,
+                        model.createProperty(NAMESPACE + "hasLatinName"),
+                        model.createLiteral(latinName));
+
+            if (familyName != null && !familyName.isBlank())
+                model.add(individual,
+                        model.createProperty(NAMESPACE + "hasFamilyName"),
+                        model.createLiteral(familyName));
+
+            if (description != null && !description.isBlank())
+                model.add(individual, RDFS.comment,
+                        model.createLiteral(description, "bg"));
+
+            if (bloomingPeriod != null && !bloomingPeriod.isBlank())
+                model.add(individual,
+                        model.createProperty(NAMESPACE + "hasBloomingPeriod"),
+                        model.createLiteral(bloomingPeriod));
+
+            if (dosage != null && !dosage.isBlank())
+                model.add(individual,
+                        model.createProperty(NAMESPACE + "recommendedDosage"),
+                        model.createLiteral(dosage));
+
+            if (imageUrl != null && !imageUrl.isBlank())
+                model.add(individual,
+                        model.createProperty(NAMESPACE + "imageURL"),
+                        model.createLiteral(imageUrl));
+
+            saveOntology(model);
+            return "УСПЕХ: Добавено растение '" + name + "' в онтологията.";
+
+        } finally {
+            model.getLock().leaveCriticalSection();
         }
-
-
-        Resource newClass = model.createResource(
-                NAMESPACE + name.replace(" ", "_") + "Class");
-        Resource plantNameClass = model.createResource(NAMESPACE + "PlantName");
-        Resource owlClass = model.createResource(
-                "http://www.w3.org/2002/07/owl#Class");
-        model.add(newClass, RDF.type, owlClass);
-        model.add(newClass, RDFS.subClassOf, plantNameClass);
-        model.add(newClass, RDFS.label, model.createLiteral(name, "bg"));
-
-
-        Resource individual = model.createResource(
-                NAMESPACE + name.replace(" ", "_"));
-        Resource namedIndividual = model.createResource(
-                "http://www.w3.org/2002/07/owl#NamedIndividual");
-        model.add(individual, RDF.type, namedIndividual);
-        model.add(individual, RDF.type, newClass);
-
-
-        model.add(individual, hasName, model.createLiteral(name));
-
-        if (latinName != null && !latinName.isBlank())
-            model.add(individual,
-                    model.createProperty(NAMESPACE + "hasLatinName"),
-                    model.createLiteral(latinName));
-
-        if (familyName != null && !familyName.isBlank())
-            model.add(individual,
-                    model.createProperty(NAMESPACE + "hasFamilyName"),
-                    model.createLiteral(familyName));
-
-        if (description != null && !description.isBlank())
-            model.add(individual, RDFS.comment,
-                    model.createLiteral(description, "bg"));
-
-        if (bloomingPeriod != null && !bloomingPeriod.isBlank())
-            model.add(individual,
-                    model.createProperty(NAMESPACE + "hasBloomingPeriod"),
-                    model.createLiteral(bloomingPeriod));
-
-        if (dosage != null && !dosage.isBlank())
-            model.add(individual,
-                    model.createProperty(NAMESPACE + "recommendedDosage"),
-                    model.createLiteral(dosage));
-
-        if (imageUrl != null && !imageUrl.isBlank())
-            model.add(individual,
-                    model.createProperty(NAMESPACE + "imageURL"),
-                    model.createLiteral(imageUrl));
-
-        saveOntology(model);
-        return "УСПЕХ: Добавено растение '" + name + "' в онтологията.";
     }
 
     public String deletePlant(String name) {
 
         Model model = ontologyProvider.getModel();
 
-        Property hasName = model.createProperty(
-                NAMESPACE + "hasName");
+        model.getLock().enterCriticalSection(Lock.WRITE);
+        try {
+            Property hasName = model.createProperty(
+                    NAMESPACE + "hasName");
 
-        ResIterator it = model.listSubjectsWithProperty(
-                hasName, name);
+            ResIterator it = model.listSubjectsWithProperty(
+                    hasName, name);
 
-        if (!it.hasNext()) {
-            return "ГРЕШКА: Не е намерено растение '" + name + "'.";
+            if (!it.hasNext()) {
+                it.close();
+                return "ГРЕШКА: Не е намерено растение '" + name + "'.";
+            }
+
+            Resource individual = it.nextResource();
+            it.close();
+
+            Resource dynamicClass = findDynamicClassForIndividual(model, individual);
+
+            model.removeAll(individual, null, null);
+            model.removeAll(null, null, individual);
+
+            if (dynamicClass != null && !hasOtherIndividuals(model, dynamicClass)) {
+                model.removeAll(dynamicClass, null, null);
+                model.removeAll(null, null, dynamicClass);
+            }
+
+            saveOntology(model);
+            return "УСПЕХ: Изтрито растение '" + name + "' от онтологията.";
+
+        } finally {
+            model.getLock().leaveCriticalSection();
         }
-
-        Resource individual = it.nextResource();
-        it.close();
-
-
-        Resource dynamicClass = findDynamicClassForIndividual(model, individual);
-
-        model.removeAll(individual, null, null);
-        model.removeAll(null, null, individual);
-
-        if (dynamicClass != null && !hasOtherIndividuals(model, dynamicClass)) {
-            model.removeAll(dynamicClass, null, null);
-            model.removeAll(null, null, dynamicClass);
-        }
-
-        saveOntology(model);
-
-        return "УСПЕХ: Изтрито растение '" + name + "' от онтологията.";
     }
 
     private Resource findDynamicClassForIndividual(Model model, Resource individual) {

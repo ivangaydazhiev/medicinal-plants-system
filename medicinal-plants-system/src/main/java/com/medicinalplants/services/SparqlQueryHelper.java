@@ -2,6 +2,7 @@ package com.medicinalplants.services;
 
 import org.apache.jena.query.*;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.shared.Lock;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -20,13 +21,20 @@ public class SparqlQueryHelper {
                                                   Model model) {
         List<QuerySolution> solutions = new ArrayList<>();
         Query query = QueryFactory.create(queryString);
-        try (QueryExecution qexec = QueryExecutionFactory.create(
-                query, model)) {
-            ResultSet rs = qexec.execSelect();
-            while (rs.hasNext()) {
-                solutions.add(rs.nextSolution());
+
+        model.getLock().enterCriticalSection(Lock.READ);
+        try {
+            try (QueryExecution qexec = QueryExecutionFactory.create(
+                    query, model)) {
+                ResultSet rs = qexec.execSelect();
+                while (rs.hasNext()) {
+                    solutions.add(rs.nextSolution());
+                }
             }
+        } finally {
+            model.getLock().leaveCriticalSection();
         }
+
         return solutions;
     }
 
