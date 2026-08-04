@@ -38,8 +38,18 @@ export const agentSearch = (type, value) =>
 export const agentRecommend = (symptom) =>
     API.get(`/agents/recommend?symptom=${symptom}`);
 
-export const addPlant = (formData) =>
-    API.post('/agents/ontology/add', null, { params: formData });
+export const addPlant = (payload) =>
+    API.post('/agents/ontology/add', payload);
 
 export const deletePlant = (plantName) =>
     API.delete(`/agents/ontology/delete/${encodeURIComponent(plantName)}`);
+
+export const getPropertyOptions = () => API.get('/ontology/options/properties');
+export const getDiseaseOptions = () => API.get('/ontology/options/diseases');
+export const getSymptomOptions = () => API.get('/ontology/options/symptoms');
+export const getPreparationOptions = () => API.get('/ontology/options/preparations');
+export const getCompoundOptions = () => API.get('/ontology/options/compounds');
+export const getPlantPartOptions = () => API.get('/ontology/options/plant-parts');
+export const getConservationStatusOptions = () => API.get('/ontology/options/conservation-statuses');
+export const getRegionOptions = () => API.get('/ontology/options/regions');
+export const getHabitatOptions = () => API.get('/ontology/options/habitats');

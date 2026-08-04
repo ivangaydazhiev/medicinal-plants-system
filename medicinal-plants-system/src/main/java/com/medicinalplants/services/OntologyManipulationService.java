@@ -1,5 +1,6 @@
 package com.medicinalplants.services;
 
+import com.medicinalplants.dto.PlantAddRequestDTO;
 import com.medicinalplants.ontology.OntologyProvider;
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.shared.Lock;
@@ -9,27 +10,31 @@ import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class OntologyManipulationService {
 
     private static final String NAMESPACE =
             "http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/";
+    private static final String OWL_NS = "http://www.w3.org/2002/07/owl#";
 
     private final OntologyProvider ontologyProvider;
+    private final SparqlQueryHelper sparqlQueryHelper;
 
-    public OntologyManipulationService(OntologyProvider ontologyProvider) {
+    public OntologyManipulationService(OntologyProvider ontologyProvider,
+                                       SparqlQueryHelper sparqlQueryHelper) {
         this.ontologyProvider = ontologyProvider;
+        this.sparqlQueryHelper = sparqlQueryHelper;
     }
 
-    public String addPlant(String name, String latinName,
-                           String familyName, String description,
-                           String bloomingPeriod, String dosage,
-                           String imageUrl) {
-        if (name == null || name.isBlank()) {
+    public String addPlant(PlantAddRequestDTO request) {
+        if (request == null || request.getName() == null || request.getName().isBlank()) {
             return "ГРЕШКА: Липсва name.";
         }
 
+        String name = request.getName().trim();
         Model model = ontologyProvider.getModel();
 
         model.getLock().enterCriticalSection(Lock.WRITE);
@@ -42,52 +47,46 @@ public class OntologyManipulationService {
             }
             existingIt.close();
 
-            Resource newClass = model.createResource(
-                    NAMESPACE + name.replace(" ", "_") + "Class");
+            String safeBase = sparqlQueryHelper.sanitizeLocalName(name.replace(" ", "_"));
+
+            Resource newClass = model.createResource(NAMESPACE + safeBase + "Class");
             Resource plantNameClass = model.createResource(NAMESPACE + "PlantName");
-            Resource owlClass = model.createResource(
-                    "http://www.w3.org/2002/07/owl#Class");
+            Resource owlClass = model.createResource(OWL_NS + "Class");
             model.add(newClass, RDF.type, owlClass);
             model.add(newClass, RDFS.subClassOf, plantNameClass);
             model.add(newClass, RDFS.label, model.createLiteral(name, "bg"));
 
-            Resource individual = model.createResource(
-                    NAMESPACE + name.replace(" ", "_"));
-            Resource namedIndividual = model.createResource(
-                    "http://www.w3.org/2002/07/owl#NamedIndividual");
+            Resource individual = model.createResource(NAMESPACE + safeBase);
+            Resource namedIndividual = model.createResource(OWL_NS + "NamedIndividual");
             model.add(individual, RDF.type, namedIndividual);
             model.add(individual, RDF.type, newClass);
-
             model.add(individual, hasName, model.createLiteral(name));
 
-            if (latinName != null && !latinName.isBlank())
-                model.add(individual,
-                        model.createProperty(NAMESPACE + "hasLatinName"),
-                        model.createLiteral(latinName));
+            addLiteralIfPresent(model, individual, "hasLatinName", request.getLatinName());
+            addLiteralIfPresent(model, individual, "hasFamilyName", request.getFamilyName());
+            addLiteralIfPresent(model, individual, "hasBloomingPeriod", request.getBloomingPeriod());
+            addLiteralIfPresent(model, individual, "recommendedDosage", request.getDosage());
+            addLiteralIfPresent(model, individual, "imageURL", request.getImageUrl());
 
-            if (familyName != null && !familyName.isBlank())
-                model.add(individual,
-                        model.createProperty(NAMESPACE + "hasFamilyName"),
-                        model.createLiteral(familyName));
-
-            if (description != null && !description.isBlank())
+            if (request.getDescription() != null && !request.getDescription().isBlank()) {
                 model.add(individual, RDFS.comment,
-                        model.createLiteral(description, "bg"));
+                        model.createLiteral(request.getDescription(), "bg"));
+            }
 
-            if (bloomingPeriod != null && !bloomingPeriod.isBlank())
-                model.add(individual,
-                        model.createProperty(NAMESPACE + "hasBloomingPeriod"),
-                        model.createLiteral(bloomingPeriod));
+            addSomeValuesFromRestrictions(model, newClass, "hasProperty", request.getProperties());
+            addSomeValuesFromRestrictions(model, newClass, "treatsDisease", request.getDiseases());
+            addSomeValuesFromRestrictions(model, newClass, "relievesSymptom", request.getSymptoms());
+            addSomeValuesFromRestrictions(model, newClass, "preparedAs", request.getPreparations());
+            addSomeValuesFromRestrictions(model, newClass, "contains", request.getCompounds());
+            addSomeValuesFromRestrictions(model, newClass, "hasPlantPart", request.getPlantParts());
 
-            if (dosage != null && !dosage.isBlank())
-                model.add(individual,
-                        model.createProperty(NAMESPACE + "recommendedDosage"),
-                        model.createLiteral(dosage));
+            if (request.getConservationStatus() != null && !request.getConservationStatus().isBlank()) {
+                addSomeValuesFromRestriction(model, newClass, "hasConservationStatus",
+                        request.getConservationStatus());
+            }
 
-            if (imageUrl != null && !imageUrl.isBlank())
-                model.add(individual,
-                        model.createProperty(NAMESPACE + "imageURL"),
-                        model.createLiteral(imageUrl));
+            addHasValueRestrictions(model, newClass, "foundInRegion", request.getRegions());
+            addHasValueRestrictions(model, newClass, "growsIn", request.getHabitats());
 
             saveOntology(model);
             return "УСПЕХ: Добавено растение '" + name + "' в онтологията.";
@@ -103,11 +102,8 @@ public class OntologyManipulationService {
 
         model.getLock().enterCriticalSection(Lock.WRITE);
         try {
-            Property hasName = model.createProperty(
-                    NAMESPACE + "hasName");
-
-            ResIterator it = model.listSubjectsWithProperty(
-                    hasName, name);
+            Property hasName = model.createProperty(NAMESPACE + "hasName");
+            ResIterator it = model.listSubjectsWithProperty(hasName, name);
 
             if (!it.hasNext()) {
                 it.close();
@@ -123,6 +119,7 @@ public class OntologyManipulationService {
             model.removeAll(null, null, individual);
 
             if (dynamicClass != null && !hasOtherIndividuals(model, dynamicClass)) {
+                removeAttachedRestrictions(model, dynamicClass);
                 model.removeAll(dynamicClass, null, null);
                 model.removeAll(null, null, dynamicClass);
             }
@@ -132,6 +129,86 @@ public class OntologyManipulationService {
 
         } finally {
             model.getLock().leaveCriticalSection();
+        }
+    }
+
+    private void addLiteralIfPresent(Model model, Resource individual,
+                                     String propertyLocalName, String value) {
+        if (value != null && !value.isBlank()) {
+            model.add(individual, model.createProperty(NAMESPACE + propertyLocalName),
+                    model.createLiteral(value));
+        }
+    }
+
+    private void addSomeValuesFromRestrictions(Model model, Resource targetClass,
+                                               String propertyLocalName, List<String> fillers) {
+        if (fillers == null) return;
+        for (String filler : fillers) {
+            addSomeValuesFromRestriction(model, targetClass, propertyLocalName, filler);
+        }
+    }
+
+    private void addSomeValuesFromRestriction(Model model, Resource targetClass,
+                                              String propertyLocalName, String fillerLocalName) {
+        String safeFillerName = sanitize(fillerLocalName);
+        if (safeFillerName == null) return;
+
+        Property onProperty = model.createProperty(NAMESPACE + propertyLocalName);
+        Resource filler = model.createResource(NAMESPACE + safeFillerName);
+        Resource restrictionType = model.createResource(OWL_NS + "Restriction");
+
+        Resource restrictionNode = model.createResource();
+        model.add(restrictionNode, RDF.type, restrictionType);
+        model.add(restrictionNode, model.createProperty(OWL_NS, "onProperty"), onProperty);
+        model.add(restrictionNode, model.createProperty(OWL_NS, "someValuesFrom"), filler);
+        model.add(targetClass, RDFS.subClassOf, restrictionNode);
+    }
+
+    private void addHasValueRestrictions(Model model, Resource targetClass,
+                                         String propertyLocalName, List<String> fillers) {
+        if (fillers == null) return;
+        for (String filler : fillers) {
+            addHasValueRestriction(model, targetClass, propertyLocalName, filler);
+        }
+    }
+
+    private void addHasValueRestriction(Model model, Resource targetClass,
+                                        String propertyLocalName, String fillerLocalName) {
+        String safeFillerName = sanitize(fillerLocalName);
+        if (safeFillerName == null) return;
+
+        Property onProperty = model.createProperty(NAMESPACE + propertyLocalName);
+        Resource filler = model.createResource(NAMESPACE + safeFillerName);
+        Resource restrictionType = model.createResource(OWL_NS + "Restriction");
+
+        Resource restrictionNode = model.createResource();
+        model.add(restrictionNode, RDF.type, restrictionType);
+        model.add(restrictionNode, model.createProperty(OWL_NS, "onProperty"), onProperty);
+        model.add(restrictionNode, model.createProperty(OWL_NS, "hasValue"), filler);
+        model.add(targetClass, RDFS.subClassOf, restrictionNode);
+    }
+
+    private String sanitize(String localName) {
+        if (localName == null || localName.isBlank()) return null;
+        String safe = sparqlQueryHelper.sanitizeLocalName(localName);
+        return safe.isEmpty() ? null : safe;
+    }
+
+    private void removeAttachedRestrictions(Model model, Resource cls) {
+        List<RDFNode> blankNodes = new ArrayList<>();
+        StmtIterator it = model.listStatements(cls, RDFS.subClassOf, (RDFNode) null);
+        try {
+            while (it.hasNext()) {
+                RDFNode obj = it.next().getObject();
+                if (obj.isAnon()) {
+                    blankNodes.add(obj);
+                }
+            }
+        } finally {
+            it.close();
+        }
+        for (RDFNode bnode : blankNodes) {
+            model.removeAll(bnode.asResource(), null, null);
         }
     }
 
@@ -159,7 +236,6 @@ public class OntologyManipulationService {
         }
         return null;
     }
-
 
     private boolean hasOtherIndividuals(Model model, Resource dynamicClass) {
         StmtIterator it = model.listStatements(null, RDF.type, dynamicClass);

@@ -1,5 +1,7 @@
 package com.medicinalplants.agents;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.medicinalplants.dto.PlantAddRequestDTO;
 import com.medicinalplants.services.OntologyManipulationService;
 import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
@@ -9,6 +11,7 @@ import jade.lang.acl.MessageTemplate;
 public class OntologyAgent extends Agent {
 
     private OntologyManipulationService ontologyManipulationService;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     protected void setup() {
@@ -58,23 +61,14 @@ public class OntologyAgent extends Agent {
             };
         }
 
-        private String handleAdd(String data) {
-            String[] fields       = data.split("\\|", -1);
-            String name           = get(fields, 0);
-            String latinName      = get(fields, 1);
-            String familyName     = get(fields, 2);
-            String description    = get(fields, 3);
-            String bloomingPeriod = get(fields, 4);
-            String dosage         = get(fields, 5);
-            String imageUrl       = get(fields, 6);
-
-            return ontologyManipulationService.addPlant(
-                    name, latinName, familyName,
-                    description, bloomingPeriod, dosage, imageUrl);
-        }
-
-        private String get(String[] arr, int i) {
-            return (i < arr.length) ? arr[i].trim() : "";
+        private String handleAdd(String json) {
+            try {
+                PlantAddRequestDTO request =
+                        objectMapper.readValue(json, PlantAddRequestDTO.class);
+                return ontologyManipulationService.addPlant(request);
+            } catch (Exception e) {
+                return "ГРЕШКА: Невалиден JSON: " + e.getMessage();
+            }
         }
     }
 

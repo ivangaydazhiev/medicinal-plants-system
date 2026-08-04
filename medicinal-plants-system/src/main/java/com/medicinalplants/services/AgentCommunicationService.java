@@ -1,5 +1,7 @@
 package com.medicinalplants.services;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.medicinalplants.dto.PlantAddRequestDTO;
 import jade.core.AID;
 import jade.lang.acl.ACLMessage;
 import jade.wrapper.AgentContainer;
@@ -14,6 +16,7 @@ public class AgentCommunicationService {
 
     private final AgentContainer agentContainer;
     private final AgentResponseBridge responseBridge;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public AgentCommunicationService(AgentContainer agentContainer,
                                      AgentResponseBridge responseBridge) {
@@ -21,19 +24,13 @@ public class AgentCommunicationService {
         this.responseBridge = responseBridge;
     }
 
-    public String sendOntologyAddRequest(String name, String latinName,
-                                         String familyName, String description, String bloomingPeriod,
-                                         String dosage, String imageUrl) {
-        String content = "ONTOLOGY:ADD:"
-                + safe(name) + "|" + safe(latinName) + "|"
-                + safe(familyName) + "|" + safe(description) + "|"
-                + safe(bloomingPeriod) + "|" + safe(dosage) + "|"
-                + safe(imageUrl);
-        return sendToUserAgent(content);
-    }
-
-    private String safe(String s) {
-        return s != null ? s.trim() : "";
+    public String sendOntologyAddRequest(PlantAddRequestDTO request) {
+        try {
+            String json = objectMapper.writeValueAsString(request);
+            return sendToUserAgent("ONTOLOGY:ADD:" + json);
+        } catch (Exception e) {
+            return "ГРЕШКА: Неуспешно сериализиране на заявката: " + e.getMessage();
+        }
     }
 
     public String sendOntologyDeleteRequest(String name) {

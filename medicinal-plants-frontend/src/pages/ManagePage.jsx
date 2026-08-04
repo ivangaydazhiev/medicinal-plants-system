@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react'
-import { getAllPlants, addPlant, deletePlant } from '../api/api'
+import { useEffect, useState, useRef } from 'react'
+import {
+  getAllPlants, addPlant, deletePlant,
+  getPropertyOptions, getDiseaseOptions, getSymptomOptions,
+  getPreparationOptions, getCompoundOptions, getPlantPartOptions,
+  getConservationStatusOptions, getRegionOptions, getHabitatOptions,
+} from '../api/api'
 import './ManagePage.css'
 
 const EMPTY_FORM = {
   name: '', latinName: '', familyName: '',
   description: '', bloomingPeriod: '', dosage: '', imageUrl: '',
+  conservationStatus: '',
+  plantParts: [], properties: [], diseases: [], symptoms: [],
+  preparations: [], compounds: [], regions: [], habitats: [],
 }
 
 const FIELD_META = [
@@ -15,6 +23,110 @@ const FIELD_META = [
   { key: 'imageUrl',       label: 'URL на изображение',    placeholder: 'https://...'             },
 ]
 
+// --- Преизползваем компонент: dropdown с филтриращ multi-select, по модела на SearchPage ---
+// options: [{ value, label }], selected: [value, value, ...]
+function FilterableMultiSelect({ label, options, selected, onToggle, placeholder }) {
+  const [open, setOpen] = useState(false)
+  const [filterText, setFilterText] = useState('')
+  const wrapperRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        setOpen(false)
+        setFilterText('')
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const filteredOptions = options.filter(opt =>
+    opt.label.toLowerCase().includes(filterText.toLowerCase())
+  )
+
+  const findLabel = (value) => options.find(o => o.value === value)?.label || value
+
+  const removeChip = (e, value) => {
+    e.stopPropagation()
+    onToggle(value)
+  }
+
+  return (
+    <div className="manage-field manage-dropdown-wrap" style={{ marginTop: 14 }} ref={wrapperRef}>
+      <label className="manage-label">
+        {label}
+        {selected.length > 0 && (
+          <span className="manage-selected-count"> ({selected.length} избрани)</span>
+        )}
+      </label>
+
+      <button
+        type="button"
+        className={`manage-dropdown-trigger ${open ? 'open' : ''}`}
+        onClick={() => setOpen(prev => !prev)}
+      >
+        {selected.length === 0 ? (
+          <span className="manage-dropdown-placeholder">
+            {placeholder || `— избери ${label.toLowerCase()} —`}
+          </span>
+        ) : (
+          <div className="manage-chip-row" style={{ margin: 0 }}>
+            {selected.map(val => (
+              <span key={val} className="manage-chip active" onClick={(e) => removeChip(e, val)}>
+                {findLabel(val)} ✕
+              </span>
+            ))}
+          </div>
+        )}
+        <span className="manage-dropdown-arrow">{open ? '▲' : '▼'}</span>
+      </button>
+
+      {open && (
+        <div className="manage-dropdown-panel">
+          <div className="manage-filter-input">
+            <span>🔍</span>
+            <input
+              type="text"
+              autoFocus
+              placeholder="Търси..."
+              value={filterText}
+              onChange={e => setFilterText(e.target.value)}
+            />
+            {filterText && (
+              <button
+                type="button"
+                className="manage-filter-clear"
+                onClick={() => setFilterText('')}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          <div className="manage-option-pills">
+            {filteredOptions.length === 0 ? (
+              <p className="manage-no-options">Няма съвпадения</p>
+            ) : (
+              filteredOptions.map(opt => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className={`manage-option-pill ${selected.includes(opt.value) ? 'active' : ''}`}
+                  onClick={() => onToggle(opt.value)}
+                >
+                  {opt.label}
+                  {selected.includes(opt.value) && <span className="pill-check">✓</span>}
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function ManagePage() {
   const [activeTab,     setActiveTab]     = useState('add')
 
@@ -22,13 +134,43 @@ export default function ManagePage() {
   const [addStatus,     setAddStatus]     = useState(null)
   const [addLoading,    setAddLoading]    = useState(false)
 
- 
+  const [options, setOptions] = useState({
+    properties: [], diseases: [], symptoms: [], preparations: [],
+    compounds: [], plantParts: [], conservationStatuses: [],
+    regions: [], habitats: [],
+  })
+  const [optionsLoading, setOptionsLoading] = useState(true)
+
   const [plants,        setPlants]        = useState([])
   const [plantsLoading, setPlantsLoading] = useState(false)
   const [filter,        setFilter]        = useState('')
-  const [confirmDel,    setConfirmDel]    = useState(null) // plant name
-  const [deleteLoading, setDeleteLoading] = useState(null) // plant name
+  const [confirmDel,    setConfirmDel]    = useState(null)
+  const [deleteLoading, setDeleteLoading] = useState(null)
   const [deleteStatus,  setDeleteStatus]  = useState(null)
+
+  useEffect(() => {
+    setOptionsLoading(true)
+    Promise.all([
+      getPropertyOptions(), getDiseaseOptions(), getSymptomOptions(),
+      getPreparationOptions(), getCompoundOptions(), getPlantPartOptions(),
+      getConservationStatusOptions(), getRegionOptions(), getHabitatOptions(),
+    ])
+      .then(([props, diseases, symptoms, preps, compounds, parts, statuses, regions, habitats]) => {
+        setOptions({
+          properties: props.data,
+          diseases: diseases.data,
+          symptoms: symptoms.data,
+          preparations: preps.data,
+          compounds: compounds.data,
+          plantParts: parts.data,
+          conservationStatuses: statuses.data,
+          regions: regions.data,
+          habitats: habitats.data,
+        })
+      })
+      .catch(console.error)
+      .finally(() => setOptionsLoading(false))
+  }, [])
 
   useEffect(() => {
     if (activeTab === 'delete') loadPlants()
@@ -42,15 +184,31 @@ export default function ManagePage() {
       .finally(() => setPlantsLoading(false))
   }
 
- const handleAdd = async () => {
+  const toggleMulti = (field, value) => {
+    setAddForm(prev => ({
+      ...prev,
+      [field]: prev[field].includes(value)
+        ? prev[field].filter(v => v !== value)
+        : [...prev[field], value],
+    }))
+  }
+
+  const handleAdd = async () => {
     if (!addForm.name.trim()) return
     setAddLoading(true)
     setAddStatus(null)
     try {
-      const trimmedFields = Object.fromEntries(
-        Object.entries(addForm).filter(([, v]) => v.trim()).map(([k, v]) => [k, v.trim()])
-      )
-      const res = await addPlant(trimmedFields)
+      const payload = {
+        ...addForm,
+        name: addForm.name.trim(),
+        latinName: addForm.latinName.trim(),
+        familyName: addForm.familyName.trim(),
+        description: addForm.description.trim(),
+        bloomingPeriod: addForm.bloomingPeriod.trim(),
+        dosage: addForm.dosage.trim(),
+        imageUrl: addForm.imageUrl.trim(),
+      }
+      const res = await addPlant(payload)
       setAddStatus({ ok: true, message: res.data })
       setAddForm(EMPTY_FORM)
     } catch {
@@ -60,8 +218,7 @@ export default function ManagePage() {
     }
   }
 
-  
- const handleDelete = async (plantName) => {
+  const handleDelete = async (plantName) => {
     setDeleteLoading(plantName)
     setDeleteStatus(null)
     try {
@@ -84,7 +241,6 @@ export default function ManagePage() {
   return (
     <div className="fade-up">
 
-      
       <div className="manage-hero">
         <div className="manage-hero-inner">
           <div className="manage-hero-eyebrow">
@@ -98,7 +254,6 @@ export default function ManagePage() {
 
       <div className="manage-page">
 
-       
         <div className="manage-tabs-wrap">
           <div className="manage-tabs">
             <button
@@ -116,7 +271,6 @@ export default function ManagePage() {
           </div>
         </div>
 
-      
         {activeTab === 'add' && (
           <div className="manage-add fade-up">
 
@@ -145,6 +299,18 @@ export default function ManagePage() {
                       />
                     </div>
                   ))}
+                  <div className="manage-field">
+                    <label className="manage-label">Природозащитен статут</label>
+                    <select
+                      value={addForm.conservationStatus}
+                      onChange={e => setAddForm(prev => ({ ...prev, conservationStatus: e.target.value }))}
+                    >
+                      <option value="">— избери статут —</option>
+                      {options.conservationStatuses.map(o => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -169,6 +335,79 @@ export default function ManagePage() {
                   />
                 </div>
               </div>
+
+              {optionsLoading ? (
+                <p style={{ fontSize: 13, color: 'var(--text-muted)', fontStyle: 'italic', padding: '12px 0' }}>
+                  Зареждане на онтологичните опции...
+                </p>
+              ) : (
+                <>
+                  <div className="manage-form-group">
+                    <div className="manage-group-label">🩺 Медицински връзки</div>
+
+                    <FilterableMultiSelect
+                      label="Лечебни свойства"
+                      options={options.properties}
+                      selected={addForm.properties}
+                      onToggle={(v) => toggleMulti('properties', v)}
+                      placeholder="Филтрирай свойства..."
+                    />
+                    <FilterableMultiSelect
+                      label="Лекувани заболявания"
+                      options={options.diseases}
+                      selected={addForm.diseases}
+                      onToggle={(v) => toggleMulti('diseases', v)}
+                      placeholder="Филтрирай заболявания..."
+                    />
+                    <FilterableMultiSelect
+                      label="Облекчавани симптоми"
+                      options={options.symptoms}
+                      selected={addForm.symptoms}
+                      onToggle={(v) => toggleMulti('symptoms', v)}
+                      placeholder="Филтрирай симптоми..."
+                    />
+                    <FilterableMultiSelect
+                      label="Начин на приготвяне"
+                      options={options.preparations}
+                      selected={addForm.preparations}
+                      onToggle={(v) => toggleMulti('preparations', v)}
+                      placeholder="Филтрирай..."
+                    />
+                    <FilterableMultiSelect
+                      label="Използвана част от растението"
+                      options={options.plantParts}
+                      selected={addForm.plantParts}
+                      onToggle={(v) => toggleMulti('plantParts', v)}
+                      placeholder="Филтрирай..."
+                    />
+                    <FilterableMultiSelect
+                      label="Химични съединения"
+                      options={options.compounds}
+                      selected={addForm.compounds}
+                      onToggle={(v) => toggleMulti('compounds', v)}
+                      placeholder="Филтрирай съединения..."
+                    />
+                  </div>
+
+                  <div className="manage-form-group">
+                    <div className="manage-group-label">🗺️ Разпространение</div>
+                    <FilterableMultiSelect
+                      label="Региони в България"
+                      options={options.regions}
+                      selected={addForm.regions}
+                      onToggle={(v) => toggleMulti('regions', v)}
+                      placeholder="Филтрирай региони..."
+                    />
+                    <FilterableMultiSelect
+                      label="Местообитание"
+                      options={options.habitats}
+                      selected={addForm.habitats}
+                      onToggle={(v) => toggleMulti('habitats', v)}
+                      placeholder="Филтрирай..."
+                    />
+                  </div>
+                </>
+              )}
 
               <div className="manage-form-footer">
                 {addStatus && (
@@ -208,7 +447,8 @@ export default function ManagePage() {
               <ul className="manage-info-list">
                 <li>Промените се записват на диска автоматично</li>
                 <li>Растенията се запазват след рестарт на сървъра</li>
-                <li>Агентите комуникират чрез FIPA ACL съобщения</li>
+                <li>Агентите комуникират чрез FIPA ACL съобщения (JSON payload)</li>
+                <li>Избраните свойства/болести/симптоми стават реални OWL restriction-и</li>
                 <li>Операциите се записват в историята на търсенията</li>
               </ul>
             </div>
@@ -216,7 +456,6 @@ export default function ManagePage() {
           </div>
         )}
 
-        
         {activeTab === 'delete' && (
           <div className="manage-delete fade-up">
 
@@ -225,7 +464,6 @@ export default function ManagePage() {
               <p>Намери растението в списъка и го премахни от онтологията. Действието е необратимо.</p>
             </div>
 
-           
             <div className="manage-filter">
               <span className="manage-filter-icon">🔍</span>
               <input
@@ -246,7 +484,6 @@ export default function ManagePage() {
               </div>
             )}
 
-           
             {plantsLoading ? (
               <div className="manage-empty">
                 <div className="manage-empty-icon">🌿</div>
@@ -264,7 +501,6 @@ export default function ManagePage() {
                 {filteredPlants.map(plant => (
                   <div key={plant.name} className="manage-plant-row">
 
-                    {/* Thumbnail */}
                     <div className="manage-plant-media">
                       {plant.imageUrl
                         ? <img src={plant.imageUrl} alt={plant.name}
@@ -273,7 +509,6 @@ export default function ManagePage() {
                       }
                     </div>
 
-                    
                     <div className="manage-plant-info">
                       <p className="manage-plant-name">{plant.name}</p>
                       {plant.latinName && (
@@ -285,7 +520,6 @@ export default function ManagePage() {
                       <span className="badge manage-plant-badge">{plant.familyName}</span>
                     )}
 
-                    
                     {confirmDel === plant.name ? (
                       <div className="manage-confirm">
                         <span className="manage-confirm-label">Сигурен ли си?</span>

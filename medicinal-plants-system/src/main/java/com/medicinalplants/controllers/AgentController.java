@@ -1,5 +1,6 @@
 package com.medicinalplants.controllers;
 
+import com.medicinalplants.dto.PlantAddRequestDTO;
 import com.medicinalplants.services.AgentCommunicationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,17 +34,8 @@ public class AgentController {
     }
 
     @PostMapping("/ontology/add")
-    public ResponseEntity<String> addPlant(
-            @RequestParam String name,
-            @RequestParam(required = false, defaultValue = "") String latinName,
-            @RequestParam(required = false, defaultValue = "") String familyName,
-            @RequestParam(required = false, defaultValue = "") String description,
-            @RequestParam(required = false, defaultValue = "") String bloomingPeriod,
-            @RequestParam(required = false, defaultValue = "") String dosage,
-            @RequestParam(required = false, defaultValue = "") String imageUrl) {
-        String result = agentService.sendOntologyAddRequest(
-                name, latinName, familyName,
-                description, bloomingPeriod, dosage, imageUrl);
+    public ResponseEntity<String> addPlant(@RequestBody PlantAddRequestDTO request) {
+        String result = agentService.sendOntologyAddRequest(request);
         return ResponseEntity.ok(result);
     }
 

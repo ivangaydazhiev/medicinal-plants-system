@@ -1,5 +1,6 @@
 package com.medicinalplants.services;
 
+import com.medicinalplants.dto.OntologyOptionDTO;
 import com.medicinalplants.ontology.OntologyProvider;
 import org.apache.jena.query.QuerySolution;
 import org.springframework.stereotype.Service;
@@ -18,8 +19,6 @@ public class PlantMetadataService {
         this.ontologyProvider = ontologyProvider;
         this.queryHelper = queryHelper;
     }
-
-
 
     public List<String> getPlantProperties(
             String plantClassName, String property) {
@@ -61,6 +60,7 @@ public class PlantMetadataService {
                 .findFirst()
                 .orElse("");
     }
+
     public List<String> getUsedSubclassLabels(String parentClass, String owlProperty) {
         String queryString = SparqlQueryHelper.PREFIX +
                 "SELECT DISTINCT ?label " +
@@ -85,6 +85,46 @@ public class PlantMetadataService {
     }
 
 
+    public List<OntologyOptionDTO> getClassOptions(String parentClass) {
+        String queryString = SparqlQueryHelper.PREFIX +
+                "SELECT DISTINCT ?cls ?label " +
+                "WHERE { " +
+                "  ?cls rdfs:subClassOf+ mp:" + parentClass + " . " +
+                "  ?cls rdfs:label ?label . " +
+                "  FILTER(langMatches(lang(?label), 'bg')) " +
+                "  FILTER(?cls != mp:" + parentClass + ") " +
+                "} ORDER BY ?label";
+
+        List<OntologyOptionDTO> result = new ArrayList<>();
+        for (QuerySolution sol : queryHelper.executeSelectQuery(
+                queryString, ontologyProvider.getModel())) {
+            String localName = sol.getResource("cls").getLocalName();
+            String label = queryHelper.cleanValue(sol.get("label").toString());
+            result.add(new OntologyOptionDTO(localName, label));
+        }
+        return result;
+    }
+
+
+    public List<OntologyOptionDTO> getIndividualOptions(String parentClass) {
+        String queryString = SparqlQueryHelper.PREFIX +
+                "SELECT DISTINCT ?ind ?label " +
+                "WHERE { " +
+                "  ?ind rdf:type mp:" + parentClass + " . " +
+                "  ?ind rdfs:label ?label . " +
+                "  FILTER(langMatches(lang(?label), 'bg')) " +
+                "} ORDER BY ?label";
+
+        List<OntologyOptionDTO> result = new ArrayList<>();
+        for (QuerySolution sol : queryHelper.executeSelectQuery(
+                queryString, ontologyProvider.getModel())) {
+            String localName = sol.getResource("ind").getLocalName();
+            String label = queryHelper.cleanValue(sol.get("label").toString());
+            result.add(new OntologyOptionDTO(localName, label));
+        }
+        return result;
+    }
+
     private List<String> getLabelsBySomeValuesFrom(
             String plantClassName, String property) {
         String queryString = SparqlQueryHelper.PREFIX +
@@ -101,7 +141,6 @@ public class PlantMetadataService {
 
         return extractLabels(queryString);
     }
-
 
     private List<String> getLabelsByHasValue(
             String plantClassName, String property) {
