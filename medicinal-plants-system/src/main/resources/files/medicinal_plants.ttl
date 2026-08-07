@@ -15,19 +15,19 @@
 #    Annotation properties
 #################################################################
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#creator
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/creator
 :creator rdf:type owl:AnnotationProperty .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasDescription
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasDescription
 :hasDescription rdf:type owl:AnnotationProperty .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#imageURL
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/imageURL
 :imageURL rdf:type owl:AnnotationProperty .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#warning
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/warning
 :warning rdf:type owl:AnnotationProperty .
 
 
@@ -35,34 +35,34 @@
 #    Object Properties
 #################################################################
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#contains
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/contains
 :contains rdf:type owl:ObjectProperty ;
           owl:inverseOf :isContainedIn ;
           rdfs:domain :Plant ;
           rdfs:range :ChemicalCompound .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#foundInRegion
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/foundInRegion
 :foundInRegion rdf:type owl:ObjectProperty ;
                owl:inverseOf :regionHasPlant ;
                rdfs:domain :Plant ;
                rdfs:range :Region .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#growsIn
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/growsIn
 :growsIn rdf:type owl:ObjectProperty ;
          owl:inverseOf :habitatOf ;
          rdfs:domain :Plant ;
          rdfs:range :Habitat .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#habitatOf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/habitatOf
 :habitatOf rdf:type owl:ObjectProperty ;
            rdfs:domain :Habitat ;
            rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasConservationStatus
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasConservationStatus
 :hasConservationStatus rdf:type owl:ObjectProperty ;
                        owl:inverseOf :isStatusOf ;
                        rdf:type owl:FunctionalProperty ;
@@ -70,84 +70,84 @@
                        rdfs:range :ConservationStatus .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasPlantPart
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasPlantPart
 :hasPlantPart rdf:type owl:ObjectProperty ;
               owl:inverseOf :isPlantOfPart ;
               rdfs:domain :Plant ;
               rdfs:range :PlantPart .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasProperty
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasProperty
 :hasProperty rdf:type owl:ObjectProperty ;
              owl:inverseOf :isPropertyOf ;
              rdfs:domain :Plant ;
              rdfs:range :MedicinalProperty .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isContainedIn
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isContainedIn
 :isContainedIn rdf:type owl:ObjectProperty ;
                rdfs:domain :ChemicalCompound ;
                rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPlantOfPart
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isPlantOfPart
 :isPlantOfPart rdf:type owl:ObjectProperty ;
                rdfs:domain :PlantPart ;
                rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPreparationOf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isPreparationOf
 :isPreparationOf rdf:type owl:ObjectProperty ;
                  owl:inverseOf :preparedAs ;
                  rdfs:domain :PreparationMethod ;
                  rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isPropertyOf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isPropertyOf
 :isPropertyOf rdf:type owl:ObjectProperty ;
               rdfs:domain :MedicinalProperty ;
               rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isRelievedBy
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isRelievedBy
 :isRelievedBy rdf:type owl:ObjectProperty ;
               owl:inverseOf :relievesSymptom ;
               rdfs:domain :Symptom ;
               rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isStatusOf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isStatusOf
 :isStatusOf rdf:type owl:ObjectProperty ;
             rdfs:domain :ConservationStatus ;
             rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#isTreatedBy
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/isTreatedBy
 :isTreatedBy rdf:type owl:ObjectProperty ;
              owl:inverseOf :treatsDisease ;
              rdfs:domain :Disease ;
              rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#preparedAs
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/preparedAs
 :preparedAs rdf:type owl:ObjectProperty ;
             rdfs:domain :Plant ;
             rdfs:range :PreparationMethod .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#regionHasPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/regionHasPlant
 :regionHasPlant rdf:type owl:ObjectProperty ;
                 rdfs:domain :Region ;
                 rdfs:range :Plant .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#relievesSymptom
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/relievesSymptom
 :relievesSymptom rdf:type owl:ObjectProperty ;
                  rdfs:domain :Plant ;
                  rdfs:range :Symptom .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#treatsDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/treatsDisease
 :treatsDisease rdf:type owl:ObjectProperty ;
                rdfs:domain :Plant ;
                rdfs:range :Disease .
@@ -157,40 +157,40 @@
 #    Data properties
 #################################################################
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasBloomingPeriod
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasBloomingPeriod
 :hasBloomingPeriod rdf:type owl:DatatypeProperty ;
                    rdfs:domain :Plant ;
                    rdfs:range xsd:string .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasFamilyName
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasFamilyName
 :hasFamilyName rdf:type owl:DatatypeProperty ,
                         owl:FunctionalProperty ;
                rdfs:domain :Plant ;
                rdfs:range xsd:string .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasLatinName
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasLatinName
 :hasLatinName rdf:type owl:DatatypeProperty ,
                        owl:FunctionalProperty ;
               rdfs:domain :Plant ;
               rdfs:range xsd:string .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#hasName
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/hasName
 :hasName rdf:type owl:DatatypeProperty ,
                   owl:FunctionalProperty ;
          rdfs:domain :Plant ;
          rdfs:range xsd:string .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#recommendedDosage
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/recommendedDosage
 :recommendedDosage rdf:type owl:DatatypeProperty ;
                    rdfs:domain :Plant ;
                    rdfs:range xsd:string .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#toxicityLevel
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/toxicityLevel
 :toxicityLevel rdf:type owl:DatatypeProperty ,
                         owl:FunctionalProperty ;
                rdfs:domain :ToxicPlant ;
@@ -201,7 +201,7 @@
 #    Classes
 #################################################################
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Adonis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Adonis
 :Adonis rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -270,42 +270,42 @@
                    "Горицвет"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Alkaloids
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Alkaloids
 :Alkaloids rdf:type owl:Class ;
            rdfs:subClassOf :ChemicalCompound ;
            rdfs:label "Alkaloids"@en ,
                       "Алкалоиди"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Allicin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Allicin
 :Allicin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Allicin"@bg ,
                     "Алицин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AllylIsothiocyanate
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/AllylIsothiocyanate
 :AllylIsothiocyanate rdf:type owl:Class ;
                      rdfs:subClassOf :ChemicalCompound ;
                      rdfs:label "Allyl Isothiocyanate"@en ,
                                 "Алилизотиоцианат"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Anthocyanins
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Anthocyanins
 :Anthocyanins rdf:type owl:Class ;
               rdfs:subClassOf :ChemicalCompound ;
               rdfs:label "Anthocyanins"@en ,
                          "Антоциани"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntiInflammatory
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/AntiInflammatory
 :AntiInflammatory rdf:type owl:Class ;
                   rdfs:subClassOf :MedicinalProperty ;
                   rdfs:label "AntiInflammatory"@en ,
                              "Противовъзпалително"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntiInflammatoryPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/AntiInflammatoryPlant
 :AntiInflammatoryPlant rdf:type owl:Class ;
                        owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                   [ rdf:type owl:Restriction ;
@@ -323,21 +323,21 @@
                                   "Противовъзпалително растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antibacterial
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antibacterial
 :Antibacterial rdf:type owl:Class ;
                rdfs:subClassOf :MedicinalProperty ;
                rdfs:label "Antibacterial"@en ,
                           "Антибактериално"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antidepressant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antidepressant
 :Antidepressant rdf:type owl:Class ;
                 rdfs:subClassOf :MedicinalProperty ;
                 rdfs:label "Antidepressant"@en ,
                            "Антидепресант"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntidepressantPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/AntidepressantPlant
 :AntidepressantPlant rdf:type owl:Class ;
                      owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                 [ rdf:type owl:Restriction ;
@@ -355,21 +355,21 @@
                                 "Антидепресантно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antifungal
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antifungal
 :Antifungal rdf:type owl:Class ;
             rdfs:subClassOf :MedicinalProperty ;
             rdfs:label "Antifungal"@en ,
                        "Противогъбично"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antioxidant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antioxidant
 :Antioxidant rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Antioxidant"@en ,
                         "Антиоксидантно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#AntioxidantPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/AntioxidantPlant
 :AntioxidantPlant rdf:type owl:Class ;
                   owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                              [ rdf:type owl:Restriction ;
@@ -383,77 +383,77 @@
                              "Антиоксидантно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antiparasitic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antiparasitic
 :Antiparasitic rdf:type owl:Class ;
                rdfs:subClassOf :MedicinalProperty ;
                rdfs:label "Antiparasitic"@en ,
                           "Антипаразитно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antipyretic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antipyretic
 :Antipyretic rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Antipyretic"@en ,
                         "Антипиретик"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antirheumatic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antirheumatic
 :Antirheumatic rdf:type owl:Class ;
                rdfs:subClassOf :MedicinalProperty ;
                rdfs:label "Antirheumatic"@en ,
                           "Антиревматичен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antiseptic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antiseptic
 :Antiseptic rdf:type owl:Class ;
             rdfs:subClassOf :MedicinalProperty ;
             rdfs:label "Antiseptic"@en ,
                        "Антисептично"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antispasmodic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antispasmodic
 :Antispasmodic rdf:type owl:Class ;
                rdfs:subClassOf :MedicinalProperty ;
                rdfs:label "Antispasmodic"@en ,
                           "Спазмолгично"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Antiviral
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Antiviral
 :Antiviral rdf:type owl:Class ;
            rdfs:subClassOf :MedicinalProperty ;
            rdfs:label "Antiviral"@en ,
                       "Противовирусно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Anxiety
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Anxiety
 :Anxiety rdf:type owl:Class ;
          rdfs:subClassOf :NervousSystemDisease ;
          rdfs:label "Anxiety"@en ,
                     "Тревожност"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Arbutin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Arbutin
 :Arbutin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Arbutin"@en ,
                     "Арбутин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Arrhythmia
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Arrhythmia
 :Arrhythmia rdf:type owl:Class ;
             rdfs:subClassOf :CardiovascularDisease ;
             rdfs:label "Arrhythmia"@en ,
                        "Аритмия"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Arthritis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Arthritis
 :Arthritis rdf:type owl:Class ;
            rdfs:subClassOf :MusculoskeletalDisease ;
            rdfs:label "Arthritis"@en ,
                       "Артрит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Artichoke
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Artichoke
 :Artichoke rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -518,21 +518,21 @@
                       "Артишок"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Atherosclerosis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Atherosclerosis
 :Atherosclerosis rdf:type owl:Class ;
                  rdfs:subClassOf :CardiovascularDisease ;
                  rdfs:label "Atherosclerosis"@en ,
                             "Атероскелороза"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Aucubin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Aucubin
 :Aucubin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Aucubin"@en ,
                     "Аукубин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Barberry
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Barberry
 :Barberry rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -661,14 +661,14 @@
                      "Кисел трън"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bark
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bark
 :Bark rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Bark"@en ,
                  "Кора"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bearberry
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bearberry
 :Bearberry rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -737,7 +737,7 @@
                       "Мечо грозде"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Berberine
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Berberine
 :Berberine rdf:type owl:Class ;
            rdfs:subClassOf :Alkaloids ;
            owl:disjointWith :Stachydrine ;
@@ -745,7 +745,7 @@
                       "Берберин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bilberry
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bilberry
 :Bilberry rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -818,7 +818,7 @@
                      "Черна боровинка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Blackcurrant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Blackcurrant
 :Blackcurrant rdf:type owl:Class ;
               rdfs:subClassOf :PlantName ,
                               [ rdf:type owl:Restriction ;
@@ -899,21 +899,21 @@
                          "Касис (Черно френско грозде)"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#BlurredVision
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/BlurredVision
 :BlurredVision rdf:type owl:Class ;
                rdfs:subClassOf :Symptom ;
                rdfs:label "BlurredVision"@en ,
                           "Замъглено зрение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bronchitis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bronchitis
 :Bronchitis rdf:type owl:Class ;
             rdfs:subClassOf :RespiratoryDisease ;
             rdfs:label "Bronchitis"@en ,
                        "Бронхит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bryony
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bryony
 :Bryony rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -958,14 +958,14 @@
                    "Брей"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bulb
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bulb
 :Bulb rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Bulb"@en ,
                  "Луковица"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Burns
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Burns
 :Burns rdf:type owl:Class ;
        rdfs:subClassOf :SkinDisease ;
        owl:disjointWith :Dermatitis ;
@@ -973,7 +973,7 @@
                   "Изгаряния"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CalciumOxalate
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CalciumOxalate
 :CalciumOxalate rdf:type owl:Class ;
                 rdfs:subClassOf :ChemicalCompound ,
                                 :ToxicCompound ;
@@ -981,7 +981,7 @@
                            "Калциев оксалат"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calendula
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Calendula
 :Calendula rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -1061,35 +1061,35 @@
                       "Невен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calming
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Calming
 :Calming rdf:type owl:Class ;
          rdfs:subClassOf :MedicinalProperty ;
          rdfs:label "Calming"@en ,
                     "Успокояващо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Capsule
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Capsule
 :Capsule rdf:type owl:Class ;
          rdfs:subClassOf :PreparationMethod ;
          rdfs:label "Capsule"@en ,
                     "Капсула"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cardiotonic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cardiotonic
 :Cardiotonic rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Cardiotonic"@en ,
                         "Кардиотично"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CardiovascularDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CardiovascularDisease
 :CardiovascularDisease rdf:type owl:Class ;
                        rdfs:subClassOf :Disease ;
                        rdfs:label "Cardiovascular disease"@en ,
                                   "Сърдечно-съдово заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CardiovascularPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CardiovascularPlant
 :CardiovascularPlant rdf:type owl:Class ;
                      owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                 [ rdf:type owl:Restriction ;
@@ -1107,14 +1107,14 @@
                                 "Сърдечно-съдово растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Carotenoids
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Carotenoids
 :Carotenoids rdf:type owl:Class ;
              rdfs:subClassOf :ChemicalCompound ;
              rdfs:label "Carotenoids"@en ,
                         "Каротеноиди"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Centaury
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Centaury
 :Centaury rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -1190,7 +1190,7 @@
                      "Червен кантарион"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Chamomile
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Chamomile
 :Chamomile rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -1250,34 +1250,34 @@
                       "Лайка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ChemicalCompound
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ChemicalCompound
 :ChemicalCompound rdf:type owl:Class ;
                   rdfs:label "Chemical Compound"@en ,
                              "Химично съединение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cholagogue
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cholagogue
 :Cholagogue rdf:type owl:Class ;
             rdfs:subClassOf :MedicinalProperty ;
             rdfs:label "Cholagogue"@en ,
                        "Жлъчегонно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cirrhosis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cirrhosis
 :Cirrhosis rdf:type owl:Class ;
            rdfs:subClassOf :LiverDisease ;
            rdfs:label "Cirrhosis"@en ,
                       "Цироза"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Citral
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Citral
 :Citral rdf:type owl:Class ;
         rdfs:subClassOf :ChemicalCompound ;
         rdfs:label "Citral"@en ,
                    "Цитрал"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Coltsfoot
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Coltsfoot
 :Coltsfoot rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -1342,7 +1342,7 @@
                       "Подбел"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CommonBean
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CommonBean
 :CommonBean rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -1382,7 +1382,7 @@
                        "Бял боб"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Conjunctivitis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Conjunctivitis
 :Conjunctivitis rdf:type owl:Class ;
                 rdfs:subClassOf :VisionDisorder ;
                 owl:disjointWith :NightBlindness ;
@@ -1390,13 +1390,13 @@
                            "Конюнктивит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ConservationStatus
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ConservationStatus
 :ConservationStatus rdf:type owl:Class ;
                     rdfs:label "Conservation Status"@en ,
                                "Статут на защита"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Convallatoxin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Convallatoxin
 :Convallatoxin rdf:type owl:Class ;
                rdfs:subClassOf :ChemicalCompound ,
                                :ToxicCompound ;
@@ -1404,7 +1404,7 @@
                           "Конвалотоксин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CornSilk
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CornSilk
 :CornSilk rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -1480,7 +1480,7 @@
                      "Царевична коса"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cornflower
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cornflower
 :Cornflower rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -1565,21 +1565,21 @@
                        "Синя метличина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cough
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cough
 :Cough rdf:type owl:Class ;
        rdfs:subClassOf :Symptom ;
        rdfs:label "Cough"@en ,
                   "Кашлица"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cream
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cream
 :Cream rdf:type owl:Class ;
        rdfs:subClassOf :PreparationMethod ;
        rdfs:label "Cream"@en ,
                   "Крем"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CyanogenicGlycosides
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CyanogenicGlycosides
 :CyanogenicGlycosides rdf:type owl:Class ;
                       rdfs:subClassOf :ChemicalCompound ,
                                       :ToxicCompound ;
@@ -1587,7 +1587,7 @@
                                  "Цианогенни гликозиди"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cymarin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cymarin
 :Cymarin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ,
                          :ToxicCompound ;
@@ -1595,21 +1595,21 @@
                     "Цимарин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cynarin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cynarin
 :Cynarin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Cynarin"@en ,
                     "Цинарин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cystitis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cystitis
 :Cystitis rdf:type owl:Class ;
           rdfs:subClassOf :UrinaryDisease ;
           rdfs:label "Cystitis"@en ,
                      "Цистит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Dandelion
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Dandelion
 :Dandelion rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -1701,21 +1701,21 @@
                       "Глухарче"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Depression
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Depression
 :Depression rdf:type owl:Class ;
             rdfs:subClassOf :NervousSystemDisease ;
             rdfs:label "Depression"@en ,
                        "Депресия"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Dermatitis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Dermatitis
 :Dermatitis rdf:type owl:Class ;
             rdfs:subClassOf :SkinDisease ;
             rdfs:label "Dermatitis"@en ,
                        "Дерматит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DetoxPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DetoxPlant
 :DetoxPlant rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                        [ rdf:type owl:Restriction ;
@@ -1729,35 +1729,35 @@
                        "Детокс растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Detoxifying
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Detoxifying
 :Detoxifying rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Detoxifying"@en ,
                         "Детоксикиращо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Diabetes
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Diabetes
 :Diabetes rdf:type owl:Class ;
           rdfs:subClassOf :MetabolicDisease ;
           rdfs:label "Diabetes"@en ,
                      "Диабет"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Diaphoretic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Diaphoretic
 :Diaphoretic rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Diaphoretic"@en ,
                         "Изпотяващо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DigestiveDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DigestiveDisease
 :DigestiveDisease rdf:type owl:Class ;
                   rdfs:subClassOf :Disease ;
                   rdfs:label "Digestive Disease"@en ,
                              "Храносмилатено заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DigestivePlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DigestivePlant
 :DigestivePlant rdf:type owl:Class ;
                 owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                            [ rdf:type owl:Restriction ;
@@ -1775,20 +1775,20 @@
                            "Храносмилателно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Disease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Disease
 :Disease rdf:type owl:Class ;
          rdfs:label "Disease"@en ,
                     "Заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Diuretic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Diuretic
 :Diuretic rdf:type owl:Class ;
           rdfs:subClassOf :MedicinalProperty ;
           rdfs:label "Diuretic"@en ,
                      "Диуретично"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DwarfElder
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DwarfElder
 :DwarfElder rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -1865,7 +1865,7 @@
                        "Бъзак"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Elderberry
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Elderberry
 :Elderberry rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -2002,35 +2002,35 @@
                        "Черен бъз"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#EssentialOils
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/EssentialOils
 :EssentialOils rdf:type owl:Class ;
                rdfs:subClassOf :ChemicalCompound ;
                rdfs:label "Essential Oils"@en ,
                           "Етерични масла"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Expectorant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Expectorant
 :Expectorant rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Expectorant"@en ,
                         "Отхрачващо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Extract
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Extract
 :Extract rdf:type owl:Class ;
          rdfs:subClassOf :PreparationMethod ;
          rdfs:label "Extract"@en ,
                     "Екстракт"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#EyeFatigue
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/EyeFatigue
 :EyeFatigue rdf:type owl:Class ;
             rdfs:subClassOf :Symptom ;
             rdfs:label "Eye fatigue"@en ,
                        "Умора на очите"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Eyebright
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Eyebright
 :Eyebright rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -2114,49 +2114,49 @@
                       "Очанка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fatigue
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Fatigue
 :Fatigue rdf:type owl:Class ;
          rdfs:subClassOf :Symptom ;
          rdfs:label "Fatigue"@en ,
                     "Умора"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#FattyLiver
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/FattyLiver
 :FattyLiver rdf:type owl:Class ;
             rdfs:subClassOf :LiverDisease ;
             rdfs:label "Fatty Liver"@en ,
                        "Мастен черен дроб"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fever
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Fever
 :Fever rdf:type owl:Class ;
        rdfs:subClassOf :Symptom ;
        rdfs:label "Fever"@en ,
                   "Температура"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Flavonoids
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Flavonoids
 :Flavonoids rdf:type owl:Class ;
             rdfs:subClassOf :ChemicalCompound ;
             rdfs:label "Flavonoids"@en ,
                        "Флавоноиди"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Flower
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Flower
 :Flower rdf:type owl:Class ;
         rdfs:subClassOf :PlantPart ;
         rdfs:label "Flower"@en ,
                    "Цвят"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Fruit
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Fruit
 :Fruit rdf:type owl:Class ;
        rdfs:subClassOf :PlantPart ;
        rdfs:label "Fruit"@en ,
                   "Плод"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Garlic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Garlic
 :Garlic rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -2217,21 +2217,21 @@
                    "Чесън"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Gastritis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Gastritis
 :Gastritis rdf:type owl:Class ;
            rdfs:subClassOf :DigestiveDisease ;
            rdfs:label "Gastritis"@en ,
                       "Гастрит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Gentiopicrin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Gentiopicrin
 :Gentiopicrin rdf:type owl:Class ;
               rdfs:subClassOf :ChemicalCompound ;
               rdfs:label "Gentiopicrin"@en ,
                          "Генциопикрин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Geranium
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Geranium
 :Geranium rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -2343,14 +2343,14 @@
                      "Здравец"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#GynecologicalDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/GynecologicalDisease
 :GynecologicalDisease rdf:type owl:Class ;
                       rdfs:subClassOf :Disease ;
                       rdfs:label "GynecologicalDisease"@en ,
                                  "Гинекологично заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#GynecologicalPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/GynecologicalPlant
 :GynecologicalPlant rdf:type owl:Class ;
                     owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                [ rdf:type owl:Restriction ;
@@ -2372,13 +2372,13 @@
                                "Гинекологично растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Habitat
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Habitat
 :Habitat rdf:type owl:Class ;
          rdfs:label "Habitat"@en ,
                     "Местообитание"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hawthorn
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hawthorn
 :Hawthorn rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -2462,63 +2462,63 @@
                      "Глог"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Headache
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Headache
 :Headache rdf:type owl:Class ;
           rdfs:subClassOf :Symptom ;
           rdfs:label "Headache"@en ,
                      "Главоболие"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HeartDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/HeartDisease
 :HeartDisease rdf:type owl:Class ;
               rdfs:subClassOf :CardiovascularDisease ;
               rdfs:label "Heart Disease"@en ,
                          "Сърдечно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HeartFailure
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/HeartFailure
 :HeartFailure rdf:type owl:Class ;
               rdfs:subClassOf :CardiovascularDisease ;
               rdfs:label "Heart failure"@en ,
                          "Сърдечна недостатъчност"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Helminthiasis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Helminthiasis
 :Helminthiasis rdf:type owl:Class ;
                rdfs:subClassOf :ParasiticDisease ;
                rdfs:label "Helminthiasis"@en ,
                           "Гелминтоза (чревни глисти)"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hemostatic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hemostatic
 :Hemostatic rdf:type owl:Class ;
             rdfs:subClassOf :MedicinalProperty ;
             rdfs:label "Hemostatic"@en ,
                        "Кръвоспиращо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hepatitis
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hepatitis
 :Hepatitis rdf:type owl:Class ;
            rdfs:subClassOf :LiverDisease ;
            rdfs:label "Hepatitis"@en ,
                       "Хепатит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hepatoprotective
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hepatoprotective
 :Hepatoprotective rdf:type owl:Class ;
                   rdfs:subClassOf :MedicinalProperty ;
                   rdfs:label "Hepatoprotective"@en ,
                              "Хепатопротективно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HighBloodPressure
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/HighBloodPressure
 :HighBloodPressure rdf:type owl:Class ;
                    rdfs:subClassOf :Symptom ;
                    rdfs:label "High blood pressure"@en ,
                               "Високо кръвно налягане"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hops
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hops
 :Hops rdf:type owl:Class ;
       rdfs:subClassOf :PlantName ,
                       [ rdf:type owl:Restriction ;
@@ -2651,7 +2651,7 @@
                  "Хмел"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Horseradish
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Horseradish
 :Horseradish rdf:type owl:Class ;
              rdfs:subClassOf :PlantName ,
                              [ rdf:type owl:Restriction ;
@@ -2716,7 +2716,7 @@
                         "Хрян"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Horsetail
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Horsetail
 :Horsetail rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -2797,42 +2797,42 @@
                       "Полски хвощ"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#HotFlashes
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/HotFlashes
 :HotFlashes rdf:type owl:Class ;
             rdfs:subClassOf :Symptom ;
             rdfs:label "Hot flashes"@en ,
                        "Горещи вълни"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Humulone
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Humulone
 :Humulone rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Humulone"@en ,
                      "Хумулон"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hypericin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hypericin
 :Hypericin rdf:type owl:Class ;
            rdfs:subClassOf :ChemicalCompound ;
            rdfs:label "Hypericin"@en ,
                       "Хиперицин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hypertension
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hypertension
 :Hypertension rdf:type owl:Class ;
               rdfs:subClassOf :CardiovascularDisease ;
               rdfs:label "Hypertension"@en ,
                          "Хипертония"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hypoglycemic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hypoglycemic
 :Hypoglycemic rdf:type owl:Class ;
               rdfs:subClassOf :MedicinalProperty ;
               rdfs:label "Hypoglycemic"@en ,
                          "Понижаващо кръвната захар"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Immortelle
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Immortelle
 :Immortelle rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -2936,63 +2936,63 @@
                        "Смил (жълт)"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ImmuneBoosting
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ImmuneBoosting
 :ImmuneBoosting rdf:type owl:Class ;
                 rdfs:subClassOf :MedicinalProperty ;
                 rdfs:label "Immune boosting"@en ,
                            "Подсилване на имунитета"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Inflammation
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Inflammation
 :Inflammation rdf:type owl:Class ;
               rdfs:subClassOf :Disease ;
               rdfs:label "Inflammation"@en ,
                          "Възпаление"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Insomnia
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Insomnia
 :Insomnia rdf:type owl:Class ;
           rdfs:subClassOf :NervousSystemDisease ;
           rdfs:label "Insomnia"@en ,
                      "Безсъние"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Inulin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Inulin
 :Inulin rdf:type owl:Class ;
         rdfs:subClassOf :ChemicalCompound ;
         rdfs:label "Inulin"@en ,
                    "Инулин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Isoflavones
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Isoflavones
 :Isoflavones rdf:type owl:Class ;
              rdfs:subClassOf :ChemicalCompound ;
              rdfs:label "Isoflavones"@en ,
                         "Изофлавони" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Jam
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Jam
 :Jam rdf:type owl:Class ;
      rdfs:subClassOf :PreparationMethod ;
      rdfs:label "Jam"@en ,
                 "Сладко"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#JointPain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/JointPain
 :JointPain rdf:type owl:Class ;
            rdfs:subClassOf :Symptom ;
            rdfs:label "Joint pain"@en ,
                       "Болка в ставите"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Juglone
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Juglone
 :Juglone rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Juglone"@en ,
                     "Юглон"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Lavender
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Lavender
 :Lavender rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -3088,14 +3088,14 @@
                      "Лавандула"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Leaf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Leaf
 :Leaf rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Leaf"@en ,
                  "Лист"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LemonBalm
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LemonBalm
 :LemonBalm rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -3183,7 +3183,7 @@
                       "Маточина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LilyOfTheValley
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LilyOfTheValley
 :LilyOfTheValley rdf:type owl:Class ;
                  rdfs:subClassOf :PlantName ,
                                  [ rdf:type owl:Restriction ;
@@ -3264,14 +3264,14 @@
                             "Момина сълза"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Linalool
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Linalool
 :Linalool rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Linalool"@en ,
                      "Линалол"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Linden
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Linden
 :Linden rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -3387,7 +3387,7 @@
                    "Липа"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Lingonberry
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Lingonberry
 :Lingonberry rdf:type owl:Class ;
              rdfs:subClassOf :PlantName ,
                              [ rdf:type owl:Restriction ;
@@ -3475,21 +3475,21 @@
                         "Червена боровинка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LiverDisease
 :LiverDisease rdf:type owl:Class ;
               rdfs:subClassOf :DigestiveDisease ;
               rdfs:label "Liver disease"@en ,
                          "Чернодробно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverInflammation
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LiverInflammation
 :LiverInflammation rdf:type owl:Class ;
                    rdfs:subClassOf :Symptom ;
                    rdfs:label "Liver Inflammation"@en ,
                               "Възпаление на черния дроб"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LiverProtectivePlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LiverProtectivePlant
 :LiverProtectivePlant rdf:type owl:Class ;
                       owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                  [ rdf:type owl:Restriction ;
@@ -3507,21 +3507,21 @@
                                  "Растение за защита на черния дроб"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LossOfAppetite
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LossOfAppetite
 :LossOfAppetite rdf:type owl:Class ;
                 rdfs:subClassOf :Symptom ;
                 rdfs:label "Loss of appetite"@en ,
                            "Липса на апетит"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Lupulone
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Lupulone
 :Lupulone rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Lupulone"@en ,
                      "Лупулон"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MedicinalPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MedicinalPlant
 :MedicinalPlant rdf:type owl:Class ;
                 owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                            [ rdf:type owl:Class ;
@@ -3542,48 +3542,48 @@
                            "Лечебно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MedicinalProperty
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MedicinalProperty
 :MedicinalProperty rdf:type owl:Class ;
                    rdfs:label "Medicinal Property"@en ,
                               "Лечебно свойство"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MenopauseSyndrome
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MenopauseSyndrome
 :MenopauseSyndrome rdf:type owl:Class ;
                    rdfs:subClassOf :GynecologicalDisease ;
                    rdfs:label "Menopause syndrome"@en ,
                               "Менопаузен синдром"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MenstrualDisorder
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MenstrualDisorder
 :MenstrualDisorder rdf:type owl:Class ;
                    rdfs:subClassOf :GynecologicalDisease ;
                    rdfs:label "Menstrual disorder"@en ,
                               "Менструално нарушение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MenstrualIrregularity
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MenstrualIrregularity
 :MenstrualIrregularity rdf:type owl:Class ;
                        rdfs:subClassOf :Symptom ;
                        rdfs:label "Menstrual irregularity"@en ,
                                   "Нередовна менструация"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Menthol
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Menthol
 :Menthol rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Menthol"@en ,
                     "Ментол"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MetabolicDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MetabolicDisease
 :MetabolicDisease rdf:type owl:Class ;
                   rdfs:subClassOf :Disease ;
                   rdfs:label "Metabolic disease"@en ,
                              "Метаболитно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MetabolicPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MetabolicPlant
 :MetabolicPlant rdf:type owl:Class ;
                 owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                            [ rdf:type owl:Restriction ;
@@ -3601,7 +3601,7 @@
                            "Метаболитно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MilkThistle
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MilkThistle
 :MilkThistle rdf:type owl:Class ;
              rdfs:subClassOf :PlantName ,
                              [ rdf:type owl:Restriction ;
@@ -3678,7 +3678,7 @@
                         "Бял трън"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mint
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Mint
 :Mint rdf:type owl:Class ;
       rdfs:subClassOf :PlantName ,
                       [ rdf:type owl:Restriction ;
@@ -3750,7 +3750,7 @@
                  "Мента"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mistletoe
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Mistletoe
 :Mistletoe rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -3839,14 +3839,14 @@
                       "Бял имел"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MusculoskeletalDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MusculoskeletalDisease
 :MusculoskeletalDisease rdf:type owl:Class ;
                         rdfs:subClassOf :Disease ;
                         rdfs:label "Musculoskeletal disease"@en ,
                                    "Заболяване на опорно-двигателния апарат"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MusculoskeletalPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MusculoskeletalPlant
 :MusculoskeletalPlant rdf:type owl:Class ;
                       owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                  [ rdf:type owl:Restriction ;
@@ -3864,14 +3864,14 @@
                                  "Растение за опорно-двигателния апарат"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NervousSystemDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/NervousSystemDisease
 :NervousSystemDisease rdf:type owl:Class ;
                       rdfs:subClassOf :Disease ;
                       rdfs:label "Nervous system disease"@en ,
                                  "Заболяване на нервната система"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NervousSystemPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/NervousSystemPlant
 :NervousSystemPlant rdf:type owl:Class ;
                     owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                                [ rdf:type owl:Restriction ;
@@ -3889,7 +3889,7 @@
                                "Растение за нервната система"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Nettle
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Nettle
 :Nettle rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -3977,56 +3977,56 @@
                    "Коприва"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NightBlindness
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/NightBlindness
 :NightBlindness rdf:type owl:Class ;
                 rdfs:subClassOf :VisionDisorder ;
                 rdfs:label "Night blindness"@en ,
                            "Кокоша слепота"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NotProtected
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/NotProtected
 :NotProtected rdf:type owl:Class ;
               rdfs:subClassOf :ConservationStatus ;
               rdfs:label "Not Protected"@en ,
                          "Незащитен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Oil
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Oil
 :Oil rdf:type owl:Class ;
      rdfs:subClassOf :PreparationMethod ;
      rdfs:label "Oil"@en ,
                 "Масло"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#OralInflammation
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/OralInflammation
 :OralInflammation rdf:type owl:Class ;
                   rdfs:subClassOf :Inflammation ;
                   rdfs:label "Oral Infammation"@en ,
                              "Орално възпаление"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PainfulUrination
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/PainfulUrination
 :PainfulUrination rdf:type owl:Class ;
                   rdfs:subClassOf :Symptom ;
                   rdfs:label "Painful urination"@en ,
                              "Болезнено уриниране"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Palpitations
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Palpitations
 :Palpitations rdf:type owl:Class ;
               rdfs:subClassOf :Symptom ;
               rdfs:label "Palpitations"@en ,
                          "Сърцебиене"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ParasiticDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ParasiticDisease
 :ParasiticDisease rdf:type owl:Class ;
                   rdfs:subClassOf :Disease ;
                   rdfs:label "Parasitic disease"@en ,
                              "Паразитно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ParasiticPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ParasiticPlant
 :ParasiticPlant rdf:type owl:Class ;
                 owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                            [ rdf:type owl:Restriction ;
@@ -4044,33 +4044,33 @@
                            "Растение против паразити"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Phytoestrogenic
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Phytoestrogenic
 :Phytoestrogenic rdf:type owl:Class ;
                  rdfs:subClassOf :MedicinalProperty ;
                  rdfs:label "Phytoestrogenic"@en ,
                             "Фитоестрогенно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Plant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Plant
 :Plant rdf:type owl:Class ;
        rdfs:label "Plant"@en ,
                   "Растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PlantName
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/PlantName
 :PlantName rdf:type owl:Class ;
            rdfs:subClassOf :Plant ;
            rdfs:label "Plant name"@en ,
                       "Име на растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PlantPart
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/PlantPart
 :PlantPart rdf:type owl:Class ;
            rdfs:label "Plant Part"@en ,
                       "Част на растението"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Plantain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Plantain
 :Plantain rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -4171,20 +4171,20 @@
                      "Живовляк"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Plantamajoside
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Plantamajoside
 :Plantamajoside rdf:type owl:Class ;
                 rdfs:subClassOf :ChemicalCompound ;
                 rdfs:label "Plantamajoside"@en ,
                            "Плантамайозид"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PreparationMethod
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/PreparationMethod
 :PreparationMethod rdf:type owl:Class ;
                    rdfs:label "Preparation Method"@en ,
                               "Начин на приготвяне"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Primrose
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Primrose
 :Primrose rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -4261,21 +4261,21 @@
                      "Иглика"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Procyanidins
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Procyanidins
 :Procyanidins rdf:type owl:Class ;
               rdfs:subClassOf :ChemicalCompound ;
               rdfs:label "Procyanidins"@en ,
                          "Процианидини"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Protected
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Protected
 :Protected rdf:type owl:Class ;
            rdfs:subClassOf :ConservationStatus ;
            rdfs:label "Protected"@en ,
                       "Защитен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ProtectedPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ProtectedPlant
 :ProtectedPlant rdf:type owl:Class ;
                 owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                            [ rdf:type owl:Restriction ;
@@ -4289,7 +4289,7 @@
                            "Защитено растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#PyrrolizidineAlkaloids
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/PyrrolizidineAlkaloids
 :PyrrolizidineAlkaloids rdf:type owl:Class ;
                         rdfs:subClassOf :ChemicalCompound ,
                                         :ToxicCompound ;
@@ -4297,14 +4297,14 @@
                                    "Пиролизидинови алкалоиди"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rare
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Rare
 :Rare rdf:type owl:Class ;
       rdfs:subClassOf :ConservationStatus ;
       rdfs:label "Rare"@en ,
                  "Рядък"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RaspberryLeaf
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RaspberryLeaf
 :RaspberryLeaf rdf:type owl:Class ;
                rdfs:subClassOf :PlantName ,
                                [ rdf:type owl:Restriction ;
@@ -4392,7 +4392,7 @@
                           "Малина (лист)"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RedClover
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RedClover
 :RedClover rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -4469,20 +4469,20 @@
                       "Червена детелина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Region
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Region
 :Region rdf:type owl:Class ;
         rdfs:label "Region"@en ,
                    "Регион"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RespiratoryDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RespiratoryDisease
 :RespiratoryDisease rdf:type owl:Class ;
                     rdfs:subClassOf :Disease ;
                     rdfs:label "Respiratory disease"@en ,
                                "Респираторно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RespiratoryPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RespiratoryPlant
 :RespiratoryPlant rdf:type owl:Class ;
                   owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                              [ rdf:type owl:Restriction ;
@@ -4500,7 +4500,7 @@
                              "Дихателно растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Restharrow
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Restharrow
 :Restharrow rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -4569,14 +4569,14 @@
                        "Гръмотрън"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Root
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Root
 :Root rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Root"@en ,
                  "Корен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RoseHip
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RoseHip
 :RoseHip rdf:type owl:Class ;
          rdfs:subClassOf :PlantName ,
                          [ rdf:type owl:Restriction ;
@@ -4656,7 +4656,7 @@
                     "Шипка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Sage
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Sage
 :Sage rdf:type owl:Class ;
       rdfs:subClassOf :PlantName ,
                       [ rdf:type owl:Restriction ;
@@ -4773,28 +4773,28 @@
                  "Градински чай"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Salicin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Salicin
 :Salicin rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Salicin"@en ,
                     "Салицин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Saponins
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Saponins
 :Saponins rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Saponins"@en ,
                      "Сапонини"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Sedative
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Sedative
 :Sedative rdf:type owl:Class ;
           rdfs:subClassOf :MedicinalProperty ;
           rdfs:label "Sedative"@en ,
                      "Седативно"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SedativePlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SedativePlant
 :SedativePlant rdf:type owl:Class ;
                owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                           [ rdf:type owl:Restriction ;
@@ -4812,14 +4812,14 @@
                           "Успокоително растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Seed
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Seed
 :Seed rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Seed"@en ,
                  "Семе"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ShepherdsPurse
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ShepherdsPurse
 :ShepherdsPurse rdf:type owl:Class ;
                 rdfs:subClassOf :PlantName ,
                                 [ rdf:type owl:Restriction ;
@@ -4908,28 +4908,28 @@
                            "Овчарска торбичка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SilicicAcid
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SilicicAcid
 :SilicicAcid rdf:type owl:Class ;
              rdfs:subClassOf :ChemicalCompound ;
              rdfs:label "Silicic Acid"@en ,
                         "Силициева киселина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Silymarin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Silymarin
 :Silymarin rdf:type owl:Class ;
            rdfs:subClassOf :ChemicalCompound ;
            rdfs:label "Silymarin"@en ,
                       "Силимарин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SkinDisease
 :SkinDisease rdf:type owl:Class ;
              rdfs:subClassOf :Disease ;
              rdfs:label "Skin disease"@en ,
                         "Кожно заболяване"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinHealingPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SkinHealingPlant
 :SkinHealingPlant rdf:type owl:Class ;
                   owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                              [ rdf:type owl:Restriction ;
@@ -4947,14 +4947,14 @@
                              "Растение за лечение на кожата"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SkinIrritation
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SkinIrritation
 :SkinIrritation rdf:type owl:Class ;
                 rdfs:subClassOf :Symptom ;
                 rdfs:label "Skin irritation"@en ,
                            "Кожно раздразнение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SmokeBush
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SmokeBush
 :SmokeBush rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -5035,7 +5035,7 @@
                       "Смрадлика"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Speedwell
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Speedwell
 :Speedwell rdf:type owl:Class ;
            rdfs:subClassOf :PlantName ,
                            [ rdf:type owl:Restriction ;
@@ -5119,7 +5119,7 @@
                       "Великденче"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StJohnsWort
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/StJohnsWort
 :StJohnsWort rdf:type owl:Class ;
              rdfs:subClassOf :PlantName ,
                              [ rdf:type owl:Restriction ;
@@ -5195,55 +5195,55 @@
                         "Жълт кантарион"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Stachydrine
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Stachydrine
 :Stachydrine rdf:type owl:Class ;
              rdfs:subClassOf :Alkaloids ;
              rdfs:label "Stachydrine"@en ,
                         "Стахидрин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Stem
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Stem
 :Stem rdf:type owl:Class ;
       rdfs:subClassOf :PlantPart ;
       rdfs:label "Stem"@en ,
                  "Стрък"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StomachAche
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/StomachAche
 :StomachAche rdf:type owl:Class ;
              rdfs:subClassOf :Symptom ;
              rdfs:label "Stomach Ache"@en ,
                         "Болка в стомаха"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Stress
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Stress
 :Stress rdf:type owl:Class ;
         rdfs:subClassOf :Symptom ;
         rdfs:label "Stress"@en ,
                    "Стрес"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Symptom
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Symptom
 :Symptom rdf:type owl:Class ;
          rdfs:label "Symptom"@en ,
                     "Симптом"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Tannins
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Tannins
 :Tannins rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ;
          rdfs:label "Tannins"@en ,
                     "Танини"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Tea
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Tea
 :Tea rdf:type owl:Class ;
      rdfs:subClassOf :PreparationMethod ;
      rdfs:label "Tea"@en ,
                 "Чай"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thujone
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Thujone
 :Thujone rdf:type owl:Class ;
          rdfs:subClassOf :ChemicalCompound ,
                          :ToxicCompound ;
@@ -5251,7 +5251,7 @@
                     "Туйон"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thyme
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Thyme
 :Thyme rdf:type owl:Class ;
        rdfs:subClassOf :PlantName ,
                        [ rdf:type owl:Restriction ;
@@ -5327,27 +5327,27 @@
                   "Мащерка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thymol
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Thymol
 :Thymol rdf:type owl:Class ;
         rdfs:subClassOf :ChemicalCompound ;
         rdfs:label "Thymol"@en ,
                    "Тимол"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Tincture
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Tincture
 :Tincture rdf:type owl:Class ;
           rdfs:subClassOf :PreparationMethod ;
           rdfs:label "Tincture"@en ,
                      "Тинктура"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ToxicCompound
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ToxicCompound
 :ToxicCompound rdf:type owl:Class ;
                rdfs:label "Toxic compound"@en ,
                           "Токсично съединение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ToxicPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ToxicPlant
 :ToxicPlant rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                        [ rdf:type owl:Restriction ;
@@ -5361,21 +5361,21 @@
                        "Токсично растение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ToxinAccumulation
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ToxinAccumulation
 :ToxinAccumulation rdf:type owl:Class ;
                    rdfs:subClassOf :Symptom ;
                    rdfs:label "Toxin accumulation"@en ,
                               "Натрупване на токсини"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#UrinaryDisease
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/UrinaryDisease
 :UrinaryDisease rdf:type owl:Class ;
                 rdfs:subClassOf :Disease ;
                 rdfs:label "Urinary disease"@en ,
                            "Заболяване на пикочните пътища"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#UrinaryPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/UrinaryPlant
 :UrinaryPlant rdf:type owl:Class ;
               owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                          [ rdf:type owl:Restriction ;
@@ -5393,21 +5393,21 @@
                          "Растение за пикочните пътища"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#UterineBleeding
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/UterineBleeding
 :UterineBleeding rdf:type owl:Class ;
                  rdfs:subClassOf :GynecologicalDisease ;
                  rdfs:label "Uterine bleeding"@en ,
                             "Маточно кървене"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ValerenicAcid
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ValerenicAcid
 :ValerenicAcid rdf:type owl:Class ;
                rdfs:subClassOf :ChemicalCompound ;
                rdfs:label "Valerenic Acid"@en ,
                           "Валеренова киселина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Valerian
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Valerian
 :Valerian rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -5479,14 +5479,14 @@
                      "Дилянка"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Vasodilator
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Vasodilator
 :Vasodilator rdf:type owl:Class ;
              rdfs:subClassOf :MedicinalProperty ;
              rdfs:label "Vasodilator"@en ,
                         "Съдоразширяващо"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Viscotoxin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Viscotoxin
 :Viscotoxin rdf:type owl:Class ;
             rdfs:subClassOf :ChemicalCompound ,
                             :ToxicCompound ;
@@ -5494,14 +5494,14 @@
                        "Вискотоксин" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#VisionDisorder
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/VisionDisorder
 :VisionDisorder rdf:type owl:Class ;
                 rdfs:subClassOf :Disease ;
                 rdfs:label "Vision disorder"@en ,
                            "Зрително нарушение"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#VisionPlant
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/VisionPlant
 :VisionPlant rdf:type owl:Class ;
              owl:equivalentClass [ owl:intersectionOf ( :Plant
                                                         [ rdf:type owl:Restriction ;
@@ -5515,21 +5515,21 @@
                         "Растение за зрението"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#VitaminC
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/VitaminC
 :VitaminC rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Vitamin C"@en ,
                      "Витамин C"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#VitaminK
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/VitaminK
 :VitaminK rdf:type owl:Class ;
           rdfs:subClassOf :ChemicalCompound ;
           rdfs:label "Vitamin K"@en ,
                      "Витамин К"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Walnut
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Walnut
 :Walnut rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -5601,7 +5601,7 @@
                    "Орех"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Willow
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Willow
 :Willow rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -5706,7 +5706,7 @@
                    "Бяла върба"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#WoodBetony
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/WoodBetony
 :WoodBetony rdf:type owl:Class ;
             rdfs:subClassOf :PlantName ,
                             [ rdf:type owl:Restriction ;
@@ -5791,7 +5791,7 @@
                        "Ранилист"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Wormwood
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Wormwood
 :Wormwood rdf:type owl:Class ;
           rdfs:subClassOf :PlantName ,
                           [ rdf:type owl:Restriction ;
@@ -5868,21 +5868,21 @@
                      "Бял пелин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Wound
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Wound
 :Wound rdf:type owl:Class ;
        rdfs:subClassOf :Symptom ;
        rdfs:label "Wound"@en ,
                   "Рана"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#WoundHealing
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/WoundHealing
 :WoundHealing rdf:type owl:Class ;
               rdfs:subClassOf :MedicinalProperty ;
               rdfs:label "Wound healing"@en ,
                          "Заздравяващо рани"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Yarrow
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Yarrow
 :Yarrow rdf:type owl:Class ;
         rdfs:subClassOf :PlantName ,
                         [ rdf:type owl:Restriction ;
@@ -5990,7 +5990,7 @@
 #    Individuals
 #################################################################
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Adonis1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Adonis1
 :Adonis1 rdf:type owl:NamedIndividual ,
                   :Adonis ;
          :hasBloomingPeriod "Април - Май" ;
@@ -6002,7 +6002,7 @@
          :imageURL "https://www.forlife.bg/wp-content/uploads/2024/12/goricvertya-redac.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Artichoke1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Artichoke1
 :Artichoke1 rdf:type owl:NamedIndividual ,
                      :Artichoke ;
             :hasBloomingPeriod "Юли - Август" ;
@@ -6013,14 +6013,14 @@
             :imageURL "https://semena74.com/images/item/main/artishok-krasavec.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#BalkanMountains
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/BalkanMountains
 :BalkanMountains rdf:type owl:NamedIndividual ,
                           :Region ;
                  rdfs:label "Balkan Mountains"@en ,
                             "Стара планина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Barberry1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Barberry1
 :Barberry1 rdf:type owl:NamedIndividual ,
                     :Barberry ;
            :hasBloomingPeriod "Май - Юни" ;
@@ -6031,7 +6031,7 @@
            :imageURL "https://verbena-m.com/files-and-images/blog/96/Berberis_vulgaris4.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bearberry1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bearberry1
 :Bearberry1 rdf:type owl:NamedIndividual ,
                      :Bearberry ;
             :hasBloomingPeriod "Юни - Юли" ;
@@ -6043,7 +6043,7 @@
             :imageURL "https://image.tuasaude.com/media/article/al/pe/uva-ursina_18778.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bilberry1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bilberry1
 :Bilberry1 rdf:type owl:NamedIndividual ,
                     :Bilberry ;
            :hasBloomingPeriod "Май - Август" ;
@@ -6054,7 +6054,7 @@
            :imageURL "https://bilkovita.bg/resources/%D0%91%D0%9E%D0%A0%D0%9E%D0%92%D0%98%D0%9D%D0%9A%D0%90-%D0%A7%D0%95%D0%A0%D0%9D%D0%90.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Blackcurrant1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Blackcurrant1
 :Blackcurrant1 rdf:type owl:NamedIndividual ,
                         :Blackcurrant ;
                :hasBloomingPeriod "Април - Май" ;
@@ -6065,7 +6065,7 @@
                :imageURL "https://savetivzemedelieto.bg/wp-content/uploads/2018/06/%D1%84%D1%80%D0%B5%D0%BD%D1%81%D0%BA%D0%BE-%D0%B3%D1%80%D0%BE%D0%B7%D0%B4%D0%B5-2-765x510.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Bryony1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Bryony1
 :Bryony1 rdf:type owl:NamedIndividual ,
                   :Bryony ;
          :hasBloomingPeriod "Май - Юли" ;
@@ -6077,7 +6077,7 @@
          :imageURL "https://bilkovita.bg/resources/%D0%91%D0%A0%D0%95%D0%99.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Calendula1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Calendula1
 :Calendula1 rdf:type owl:NamedIndividual ,
                      :Calendula ;
             :hasBloomingPeriod "Юни - Октомври" ;
@@ -6085,10 +6085,10 @@
             :hasLatinName "Calendula officinalis" ;
             :hasName "Невен" ;
             :recommendedDosage "Запарка от 10 гр цветове се заливат с 200 гр вряща вода. Взима се по една  супена лъжица 3 пъти дневно." ;
-            :imageURL "https://www.weleda.bg/cdn-cgi/image/width=1440%2Cq=80%2Cf=auto%2Csharpen=0.7%2Cdpr=2/binaries/_cb_1515068909320/headerSevenByThree/content/gallery/global/magazine-header-images/articles/nature/hd_calendula_profile.jpg" .
+            :imageURL "https://bilkovita.bg/resources/%D0%9D%D0%95%D0%92%D0%95%D0%9D.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Centaury1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Centaury1
 :Centaury1 rdf:type owl:NamedIndividual ,
                     :Centaury ;
            :hasBloomingPeriod "Юни - Септември" ;
@@ -6101,7 +6101,7 @@
            :imageURL "https://zagradinata.eu/wp-content/uploads/2017/06/0309.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Chamomile1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Chamomile1
 :Chamomile1 rdf:type owl:NamedIndividual ,
                      :Chamomile ;
             :hasBloomingPeriod "Май - Август" ;
@@ -6112,7 +6112,7 @@
             :imageURL "https://files.nccih.nih.gov/chamomile-steven-foster-square.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Coltsfoot1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Coltsfoot1
 :Coltsfoot1 rdf:type owl:NamedIndividual ,
                      :Coltsfoot ;
             :hasBloomingPeriod "Февруари - Април" ;
@@ -6124,7 +6124,7 @@
             :imageURL "https://moitebilki.com//sites/moitebilki.com/files/1667745684_coltsfoot_4923803_1920.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CommonBean1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CommonBean1
 :CommonBean1 rdf:type owl:NamedIndividual ,
                       :CommonBean ;
              :hasBloomingPeriod "Юни - Юли" ;
@@ -6135,7 +6135,7 @@
              :imageURL "https://royalnuts.bg/wp-content/uploads/2022/08/%D0%B1%D0%BE%D0%B1-%D0%B5%D0%B3%D0%B8%D0%BF%D0%B5%D1%82.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#CornSilk1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/CornSilk1
 :CornSilk1 rdf:type owl:NamedIndividual ,
                     :CornSilk ;
            :hasBloomingPeriod "Юли - Август" ;
@@ -6146,7 +6146,7 @@
            :imageURL "https://assets.botanic.cam.ac.uk/wp-content/uploads/2021/09/shutterstock_726119209-Maize-2000x1125.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Cornflower1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Cornflower1
 :Cornflower1 rdf:type owl:NamedIndividual ,
                       :Cornflower ;
              :hasBloomingPeriod "Май - Юли" ;
@@ -6158,7 +6158,7 @@
              :imageURL "https://receptitenababa.com/wp-content/uploads/2017/02/Centaurea_cyanus.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Dandelion1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Dandelion1
 :Dandelion1 rdf:type owl:NamedIndividual ,
                      :Dandelion ;
             :hasBloomingPeriod "Март - Октомври" ;
@@ -6169,21 +6169,21 @@
             :imageURL "https://www.granthamgardenclub.org/uploads/9/6/5/1/96514570/dandelion-dsc-1877_orig.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DrySoil
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DrySoil
 :DrySoil rdf:type owl:NamedIndividual ,
                   :Habitat ;
          rdfs:label "Dry soil"@en ,
                     "Суха почва"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DunabaiPlain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DunabaiPlain
 :DunabaiPlain rdf:type owl:NamedIndividual ,
                        :Region ;
               rdfs:label "Dunabai Plain"@en ,
                          "Дунавска равнина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#DwarfElder1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/DwarfElder1
 :DwarfElder1 rdf:type owl:NamedIndividual ,
                       :DwarfElder ;
              :hasBloomingPeriod "Юли - Август" ;
@@ -6195,7 +6195,7 @@
              :imageURL "https://www.monaconatureencyclopedia.com/wp-content/uploads/2008/08/3-Sambucus-ebulus.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Elderberry1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Elderberry1
 :Elderberry1 rdf:type owl:NamedIndividual ,
                       :Elderberry ;
              :hasBloomingPeriod "Май - Юни" ;
@@ -6211,7 +6211,7 @@
              :imageURL "https://zdravevino.bg/wp-content/uploads/2021/07/cheren-baz-1-1.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Eyebright1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Eyebright1
 :Eyebright1 rdf:type owl:NamedIndividual ,
                      :Eyebright ;
             :hasBloomingPeriod "Юли - Август" ;
@@ -6222,21 +6222,21 @@
             :imageURL "https://verdes.bg/userfiles/productimages/product_3452.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Forest
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Forest
 :Forest rdf:type owl:NamedIndividual ,
                  :Habitat ;
         rdfs:label "Forest"@en ,
                    "Гора"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Garden
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Garden
 :Garden rdf:type owl:NamedIndividual ,
                  :Habitat ;
         rdfs:label "Garden"@en ,
                    "Градина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Garlic1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Garlic1
 :Garlic1 rdf:type owl:NamedIndividual ,
                   :Garlic ;
          :hasBloomingPeriod "Юни - Юли" ;
@@ -6247,7 +6247,7 @@
          :imageURL "https://www.omed.bg/media/cache/thumbnail_lightbox/web_old_upload/chesun_svoistva.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Geranium1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Geranium1
 :Geranium1 rdf:type owl:NamedIndividual ,
                     :Geranium ;
            :hasBloomingPeriod "Май - Август" ;
@@ -6258,7 +6258,7 @@
            :imageURL "https://goldenplants.bg/files/new.goldenplants.bg/uploads/blog/zdravec/maslo-zdravec.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hawthorn1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hawthorn1
 :Hawthorn1 rdf:type owl:NamedIndividual ,
                     :Hawthorn ;
            :hasBloomingPeriod "Април - Май" ;
@@ -6269,7 +6269,7 @@
            :imageURL "https://www.goldcliffgardencentre.co.uk/files/images/webshop/crataegus-monogyna-hawthorn-1728x1728-6821b082b4516_l.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Hops1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Hops1
 :Hops1 rdf:type owl:NamedIndividual ,
                 :Hops ;
        :hasBloomingPeriod "Май - Август" ;
@@ -6280,7 +6280,7 @@
        :imageURL "https://aniseed.eu/wp-content/uploads/2024/05/b61c1628ed23ba052e5699e0f3e11fc4_653101.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Horseradish1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Horseradish1
 :Horseradish1 rdf:type owl:NamedIndividual ,
                        :Horseradish ;
               :hasBloomingPeriod "Май - Юни" ;
@@ -6291,7 +6291,7 @@
               :imageURL "https://cdn.ecommercedns.uk/files/1/266271/8/47908118/455px-armoracia-rusticana-002-93955.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Horsetail1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Horsetail1
 :Horsetail1 rdf:type owl:NamedIndividual ,
                      :Horsetail ;
             :hasBloomingPeriod "Април - Май" ;
@@ -6302,7 +6302,7 @@
             :imageURL "https://naturesway.bg/img/cms/statiq-%2006896785686588.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Immortelle1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Immortelle1
 :Immortelle1 rdf:type owl:NamedIndividual ,
                       :Immortelle ;
              :hasBloomingPeriod "Юни - Септември" ;
@@ -6313,7 +6313,7 @@
              :imageURL "https://bilkovita.bg/resources/%D0%96%D0%AA%D0%9B%D0%A2-%D0%A1%D0%9C%D0%98%D0%9B.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Lavender1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Lavender1
 :Lavender1 rdf:type owl:NamedIndividual ,
                     :Lavender ;
            :hasBloomingPeriod "Юли - Август" ;
@@ -6324,7 +6324,7 @@
            :imageURL "https://cdn.shopify.com/s/files/1/0910/4451/2037/files/lavander_angustifolia_after_midnight__2_cc_cropped_2.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LemonBalm1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LemonBalm1
 :LemonBalm1 rdf:type owl:NamedIndividual ,
                      :LemonBalm ;
             :hasBloomingPeriod "Юни - Септември" ;
@@ -6335,7 +6335,7 @@
             :imageURL "https://cdn.dr.hauschka.com/images/system/plant_library/melissa-officinalis-l.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#LilyOfTheValley1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/LilyOfTheValley1
 :LilyOfTheValley1 rdf:type owl:NamedIndividual ,
                            :LilyOfTheValley ;
                   :hasBloomingPeriod "Април - Юни" ;
@@ -6347,7 +6347,7 @@
                   :imageURL "https://www.nbp.bg/nbp/wp-content/uploads/2014/03/momina-salza.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Linden1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Linden1
 :Linden1 rdf:type owl:NamedIndividual ,
                   :Linden ;
          :hasBloomingPeriod "Юни - Юли" ;
@@ -6362,7 +6362,7 @@
          :imageURL "https://prettygarden.bg/wp-content/uploads/2018/06/01-linden-g39ce29397_1920.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Lingonberry1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Lingonberry1
 :Lingonberry1 rdf:type owl:NamedIndividual ,
                        :Lingonberry ;
               :hasBloomingPeriod "Май - Юни" ;
@@ -6373,14 +6373,14 @@
               :imageURL "https://www.znaharia.com/wp-content/uploads/2018/02/0248.jpeg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Meadow
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Meadow
 :Meadow rdf:type owl:NamedIndividual ,
                  :Habitat ;
         rdfs:label "Meadow"@en ,
                    "Ливада"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#MilkThistle1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/MilkThistle1
 :MilkThistle1 rdf:type owl:NamedIndividual ,
                        :MilkThistle ;
               :hasBloomingPeriod "Май - Август" ;
@@ -6391,7 +6391,7 @@
               :imageURL "https://files.nccih.nih.gov/milk-thistle-thinkstockphotos-93966680-square-1-.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mint1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Mint1
 :Mint1 rdf:type owl:NamedIndividual ,
                 :Mint ;
        :hasBloomingPeriod "Юли - Август" ;
@@ -6402,7 +6402,7 @@
        :imageURL "https://freshleafuae.com/wp-content/uploads/2024/08/mint-freshleaf-dubai-uae-img04.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mistletoe1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Mistletoe1
 :Mistletoe1 rdf:type owl:NamedIndividual ,
                      :Mistletoe ;
             :hasBloomingPeriod "Март - Май" ;
@@ -6414,21 +6414,21 @@
             :imageURL "https://revita.bg/img/cms/bql-imel.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Mountain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Mountain
 :Mountain rdf:type owl:NamedIndividual ,
                    :Habitat ;
           rdfs:label "Mountain"@en ,
                      "Планина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#NearWater
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/NearWater
 :NearWater rdf:type owl:NamedIndividual ,
                     :Habitat ;
            rdfs:label "Near water"@en ,
                       "Близо до вода"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Nettle1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Nettle1
 :Nettle1 rdf:type owl:NamedIndividual ,
                   :Nettle ;
          :hasBloomingPeriod "Май - Септември" ;
@@ -6439,14 +6439,14 @@
          :imageURL "https://www.puls.bg/cache/c/4/7/5/a/c475aa275a3ff5e4e3305880cc55c8a85663e44d.jpeg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Pirin
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Pirin
 :Pirin rdf:type owl:NamedIndividual ,
                 :Region ;
        rdfs:label "Pirin"@en ,
                   "Пирин"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Plantain1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Plantain1
 :Plantain1 rdf:type owl:NamedIndividual ,
                     :Plantain ;
            :hasBloomingPeriod "Май - Август" ;
@@ -6461,7 +6461,7 @@
            :imageURL "https://herbilka.life/wp-content/uploads/2019/06/plantago-lanceolata-846539_1920.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Primrose1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Primrose1
 :Primrose1 rdf:type owl:NamedIndividual ,
                     :Primrose ;
            :hasBloomingPeriod "Март - Юни" ;
@@ -6472,7 +6472,7 @@
            :imageURL "https://nativetreesfromseed.com/wp-content/uploads/2023/08/primrose.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RaspberryLeaf1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RaspberryLeaf1
 :RaspberryLeaf1 rdf:type owl:NamedIndividual ,
                          :RaspberryLeaf ;
                 :hasBloomingPeriod "Май - Юли" ;
@@ -6483,7 +6483,7 @@
                 :imageURL "https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/952/cached.offlinehbpl.hbpl.co.uk/news/WOH/Rubeus-idaeus-Malling-Jewel.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RedClover1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RedClover1
 :RedClover1 rdf:type owl:NamedIndividual ,
                      :RedClover ;
             :hasBloomingPeriod "Май - Юли" ;
@@ -6494,7 +6494,7 @@
             :imageURL "https://www.znaharia.com/wp-content/uploads/2018/04/image_3473_1e-Red-Clover.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Restharrow1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Restharrow1
 :Restharrow1 rdf:type owl:NamedIndividual ,
                       :Restharrow ;
              :hasBloomingPeriod "Юни - Юли" ;
@@ -6505,35 +6505,35 @@
              :imageURL "https://alinbg.com/wp-content/uploads/2021/02/gramotran-koren-radix-ononidis.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rhodopes
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Rhodopes
 :Rhodopes rdf:type owl:NamedIndividual ,
                    :Region ;
           rdfs:label "Rhodopes"@en ,
                      "Родопи"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Rila
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Rila
 :Rila rdf:type owl:NamedIndividual ,
                :Region ;
       rdfs:label "Rila"@en ,
                  "Рила"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Riverside
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Riverside
 :Riverside rdf:type owl:NamedIndividual ,
                     :Habitat ;
            rdfs:label "Riverside"@en ,
                       "Край река"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RockyTerrain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RockyTerrain
 :RockyTerrain rdf:type owl:NamedIndividual ,
                        :Habitat ;
               rdfs:label "Rocky terrain"@en ,
                          "Скалист терен"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#RoseHip1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/RoseHip1
 :RoseHip1 rdf:type owl:NamedIndividual ,
                    :RoseHip ;
           :hasBloomingPeriod "Май - Юли" ;
@@ -6544,7 +6544,7 @@
           :imageURL "https://www.richardjacksonsgarden.co.uk/wp-content/uploads/2019/09/AdobeStock_386241649_1200px.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Sage1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Sage1
 :Sage1 rdf:type owl:NamedIndividual ,
                 :Sage ;
        :hasBloomingPeriod "Юни - Юли" ;
@@ -6558,7 +6558,7 @@
        :imageURL "https://revita.bg/modules/ph_simpleblog/covers/44597.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ShepherdsPurse1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ShepherdsPurse1
 :ShepherdsPurse1 rdf:type owl:NamedIndividual ,
                           :ShepherdsPurse ;
                  :hasBloomingPeriod "Април - Август" ;
@@ -6569,14 +6569,14 @@
                  :imageURL "https://aniseed.eu/wp-content/uploads/2024/05/ezgif-6-9e7cf7ee76.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Shrubland
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Shrubland
 :Shrubland rdf:type owl:NamedIndividual ,
                     :Habitat ;
            rdfs:label "Shrubland"@en ,
                       "Храсталаци"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#SmokeBush1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/SmokeBush1
 :SmokeBush1 rdf:type owl:NamedIndividual ,
                      :SmokeBush ;
             :hasBloomingPeriod "Май - Юни" ;
@@ -6587,7 +6587,7 @@
             :imageURL "https://www.forlife.bg/wp-content/uploads/2021/03/smradlika-polezni-svoistva-cufnala.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Speedwell1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Speedwell1
 :Speedwell1 rdf:type owl:NamedIndividual ,
                      :Speedwell ;
             :hasBloomingPeriod "Май - Август" ;
@@ -6598,7 +6598,7 @@
             :imageURL "https://receptitenababa.com/wp-content/uploads/2017/02/Veronica.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#StJohnsWort1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/StJohnsWort1
 :StJohnsWort1 rdf:type owl:NamedIndividual ,
                        :StJohnsWort ;
               :hasBloomingPeriod "Май - Септември" ;
@@ -6609,14 +6609,14 @@
               :imageURL "https://www.flawildflowers.org/wp-content/uploads/2020/05/Hypericum_fasciculatum-PetersonCCBY2.0.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#ThracianPlain
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/ThracianPlain
 :ThracianPlain rdf:type owl:NamedIndividual ,
                         :Region ;
                rdfs:label "Thracian Plain"@en ,
                           "Тракийска низина"@bg .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Thyme1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Thyme1
 :Thyme1 rdf:type owl:NamedIndividual ,
                  :Thyme ;
         :hasBloomingPeriod "Юни - Септември" ;
@@ -6627,7 +6627,7 @@
         :imageURL "https://urbantilth.org/wp-content/uploads/2021/10/thyme-1-scaled.jpeg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Valerian1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Valerian1
 :Valerian1 rdf:type owl:NamedIndividual ,
                     :Valerian ;
            :hasBloomingPeriod "Май - Юли" ;
@@ -6638,7 +6638,7 @@
            :imageURL "https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/2147582967/images/b88abf-f633-e123-35a4-2786d66afb21_herbs-valerian-01.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Walnut1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Walnut1
 :Walnut1 rdf:type owl:NamedIndividual ,
                   :Walnut ;
          :hasBloomingPeriod "Април - Май" ;
@@ -6649,7 +6649,7 @@
          :imageURL "https://rezach.bg/wp-content/uploads/2021/10/oreh-darvo-rezach-bg-1.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Willow1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Willow1
 :Willow1 rdf:type owl:NamedIndividual ,
                   :Willow ;
          :hasBloomingPeriod "Март - Май" ;
@@ -6660,7 +6660,7 @@
          :imageURL "https://cdn.pixabay.com/photo/2015/07/15/16/20/salix-alba-846484_1280.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#WoodBetony1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/WoodBetony1
 :WoodBetony1 rdf:type owl:NamedIndividual ,
                       :WoodBetony ;
              :hasBloomingPeriod "Юни - Август" ;
@@ -6671,7 +6671,7 @@
              :imageURL "https://beehappyplants.co.uk/wp-content/uploads/2014/01/Stachys_officinalis_002.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Wormwood1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Wormwood1
 :Wormwood1 rdf:type owl:NamedIndividual ,
                     :Wormwood ;
            :hasBloomingPeriod "Юли - Август" ;
@@ -6683,7 +6683,7 @@
            :imageURL "https://naturaloilbg.com/media/t44s4/322.jpg" .
 
 
-###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants#Yarrow1
+###  http://www.semanticweb.org/user/ontologies/2026/3/medicinal_plants/Yarrow1
 :Yarrow1 rdf:type owl:NamedIndividual ,
                   :Yarrow ;
          :hasBloomingPeriod "Юни - Септември" ;
