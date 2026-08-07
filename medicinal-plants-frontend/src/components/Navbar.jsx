@@ -1,20 +1,29 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import './Navbar.css'
 
 function Navbar() {
   const location = useLocation()
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { isAuthenticated, isAdmin, user, logout } = useAuth()
 
   const links = [
-    { path: '/',         label: 'Начало' },
-    { path: '/plants',   label: 'Растения' },
-    { path: '/search',   label: 'Търсене' },
-    { path: '/recommend',label: 'Препоръки' },
-    { path: '/manage',   label: 'Управление' },
+    { path: '/',          label: 'Начало' },
+    { path: '/plants',    label: 'Растения' },
+    { path: '/search',    label: 'Търсене' },
+    { path: '/recommend', label: 'Препоръки' },
+    ...(isAdmin ? [{ path: '/manage', label: 'Управление' }] : []),
   ]
 
   const handleLinkClick = () => setMenuOpen(false)
+
+  const handleLogout = () => {
+    logout()
+    handleLinkClick()
+    navigate('/')
+  }
 
   return (
     <nav className="navbar">
@@ -37,6 +46,26 @@ function Navbar() {
             {link.label}
           </Link>
         ))}
+
+        <div className="navbar-auth">
+          {isAuthenticated ? (
+            <>
+              <span className="navbar-user">👤 {user.username}</span>
+              <button className="navbar-logout-btn" onClick={handleLogout}>
+                Изход
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="navbar-link" onClick={handleLinkClick}>
+                Вход
+              </Link>
+              <Link to="/register" className="navbar-register-btn" onClick={handleLinkClick}>
+                Регистрация
+              </Link>
+            </>
+          )}
+        </div>
       </div>
 
       <button

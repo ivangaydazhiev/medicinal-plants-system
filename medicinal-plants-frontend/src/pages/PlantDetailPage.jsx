@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import { getPlantByName, getReviews, addReview } from '../api/api'
+import { useAuth } from '../context/AuthContext'
 import './PlantDetailPage.css'
 
 function PlantDetailPage() {
   const { name }    = useParams()
   const navigate    = useNavigate()
   const decodedName = decodeURIComponent(name)
+  const { isAuthenticated, user } = useAuth()
 
   const [plant,      setPlant]      = useState(null)
   const [reviews,    setReviews]    = useState([])
   const [loading,    setLoading]    = useState(true)
-  const [reviewForm, setReviewForm] = useState({ authorName: '', comment: '', rating: 5 })
+ 
+  const [reviewForm, setReviewForm] = useState({ comment: '', rating: 5 })
   const [submitting, setSubmitting] = useState(false)
   const [submitted,  setSubmitted]  = useState(false)
+  const [reviewError, setReviewError] = useState(null) 
 
   useEffect(() => {
     getPlantByName(decodedName)
@@ -27,16 +31,19 @@ function PlantDetailPage() {
   }, [decodedName])
 
   const handleReviewSubmit = () => {
-    if (!reviewForm.authorName || !reviewForm.comment) return
+    if (!reviewForm.comment.trim()) return
     setSubmitting(true)
-    addReview(decodedName, reviewForm.authorName, reviewForm.comment, reviewForm.rating)
+    setReviewError(null)
+    addReview(decodedName, reviewForm.comment.trim(), reviewForm.rating)
       .then(res => {
         setReviews(prev => [res.data, ...prev])
-        setReviewForm({ authorName: '', comment: '', rating: 5 })
+        setReviewForm({ comment: '', rating: 5 })
         setSubmitted(true)
         setTimeout(() => setSubmitted(false), 3000)
       })
-      .catch(console.error)
+      .catch(err => {
+        setReviewError(err.response?.data || 'Грешка при добавяне на коментар.')
+      })
       .finally(() => setSubmitting(false))
   }
 
@@ -65,7 +72,6 @@ function PlantDetailPage() {
         ← Назад
       </button>
 
-      
       <div className="detail-hero">
         {hasImage ? (
           <div className="detail-image-wrap">
@@ -102,7 +108,6 @@ function PlantDetailPage() {
         </div>
       </div>
 
-      
       <div className="detail-grid">
         {plant.properties?.length > 0 && (
           <div className="detail-section">
@@ -194,44 +199,59 @@ function PlantDetailPage() {
         </div>
         <hr className="divider" />
 
-        <div className="review-form">
-          <h3>Добави коментар</h3>
-          <div className="review-form-fields">
-            <input
-              type="text"
-              placeholder="Вашето име"
-              value={reviewForm.authorName}
-              onChange={e => setReviewForm(prev => ({ ...prev, authorName: e.target.value }))}
-            />
-            <textarea
-              placeholder="Вашият коментар..."
-              rows={3}
-              value={reviewForm.comment}
-              onChange={e => setReviewForm(prev => ({ ...prev, comment: e.target.value }))}
-            />
-            <div className="review-rating">
-              <label>Оценка:</label>
-              <select
-                value={reviewForm.rating}
-                onChange={e => setReviewForm(prev => ({ ...prev, rating: Number(e.target.value) }))}
+    
+        {isAuthenticated ? (
+          <div className="review-form">
+            <h3>Добави коментар</h3>
+            <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>
+            Коментираш като <strong>{user.username}</strong>
+            </p>
+            <div className="review-form-fields">
+              <textarea
+                placeholder="Вашият коментар..."
+                rows={3}
+                value={reviewForm.comment}
+                onChange={e => setReviewForm(prev => ({ ...prev, comment: e.target.value }))}
+              />
+              <div className="review-rating">
+                <label>Оценка:</label>
+                <select
+                  value={reviewForm.rating}
+                  onChange={e => setReviewForm(prev => ({ ...prev, rating: Number(e.target.value) }))}
+                >
+                  {[5, 4, 3, 2, 1].map(r => (
+                    <option key={r} value={r}>{'⭐'.repeat(r)} ({r})</option>
+                  ))}
+                </select>
+              </div>
+
+              {reviewError && (
+                <p className="chat-error" style={{ margin: 0 }}>❌ {reviewError}</p>
+              )}
+
+              <button
+                className="btn-primary"
+                onClick={handleReviewSubmit}
+                disabled={submitting || !reviewForm.comment.trim()}
               >
-                {[5, 4, 3, 2, 1].map(r => (
-                  <option key={r} value={r}>{'⭐'.repeat(r)} ({r})</option>
-                ))}
-              </select>
+                {submitting ? 'Изпращане...' : 'Изпрати'}
+              </button>
+              {submitted && (
+                <p className="review-success">✅ Коментарът е добавен!</p>
+              )}
             </div>
-            <button
-              className="btn-primary"
-              onClick={handleReviewSubmit}
-              disabled={submitting}
-            >
-              {submitting ? 'Изпращане...' : 'Изпрати'}
-            </button>
-            {submitted && (
-              <p className="review-success">✅ Коментарът е добавен!</p>
-            )}
           </div>
-        </div>
+        ) : (
+          
+          <div className="review-form" style={{ textAlign: 'center' }}>
+            <p style={{ marginBottom: 14 }}>
+              Влез в профила си, за да оставиш коментар и оценка.
+            </p>
+            <Link to="/login" className="btn-primary" style={{ display: 'inline-flex' }}>
+              Вход
+            </Link>
+          </div>
+        )}
 
         {reviews.length === 0 ? (
           <p className="reviews-empty">Все още няма коментари. Бъди първият!</p>
@@ -240,7 +260,8 @@ function PlantDetailPage() {
             {reviews.map(r => (
               <div key={r.id} className="review-card">
                 <div className="review-header">
-                  <span className="review-author">{r.authorName}</span>
+                  
+                  <span className="review-author">{r.username}</span>
                   <span className="review-stars">{'⭐'.repeat(r.rating)}</span>
                 </div>
                 <p className="review-comment">{r.comment}</p>

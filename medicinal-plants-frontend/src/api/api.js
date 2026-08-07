@@ -4,6 +4,39 @@ const API = axios.create({
     baseURL: 'http://localhost:8080/api',
 });
 
+const AUTH_STORAGE_KEY = 'medicinal_plants_auth';
+
+
+API.interceptors.request.use((config) => {
+    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (stored) {
+        const { token } = JSON.parse(stored);
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+    }
+    return config;
+});
+
+
+API.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401) {
+            localStorage.removeItem(AUTH_STORAGE_KEY);
+        }
+        return Promise.reject(error);
+    }
+);
+
+export default API;
+
+export const registerUser = (username, email, password) =>
+    API.post('/auth/register', { username, email, password });
+
+export const loginUser = (username, password) =>
+    API.post('/auth/login', { username, password });
+
 
 export const getAllPlants = () => API.get('/plants');
 export const getPlantByName = (name) => API.get(`/plants/${name}`);
@@ -24,13 +57,17 @@ export const getAllSymptoms = () => API.get('/plants/symptoms')
 export const getAllProperties = () => API.get('/plants/properties')
 
 
-
 export const getReviews = (plantName) =>
     API.get(`/reviews/${plantName}`);
-export const addReview = (plantName, authorName, comment, rating) =>
+
+
+export const addReview = (plantName, comment, rating) =>
     API.post(`/reviews/${encodeURIComponent(plantName)}`, null, {
-        params: { authorName, comment, rating }
+        params: { comment, rating }
     });
+
+export const getAverageRating = (plantName) =>
+    API.get(`/reviews/${plantName}/rating`);
 
 
 export const agentSearch = (type, value) =>
@@ -43,6 +80,9 @@ export const addPlant = (payload) =>
 
 export const deletePlant = (plantName) =>
     API.delete(`/agents/ontology/delete/${encodeURIComponent(plantName)}`);
+
+export const getOntologyAuditLog = () =>
+    API.get('/agents/ontology/audit');
 
 export const getPropertyOptions = () => API.get('/ontology/options/properties');
 export const getDiseaseOptions = () => API.get('/ontology/options/diseases');
