@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "search_history")
+
 public class SearchHistory {
 
     @Id
@@ -27,6 +28,11 @@ public class SearchHistory {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
 
     public SearchHistory() {}
 
@@ -52,4 +58,7 @@ public class SearchHistory {
         this.resultsCount = resultsCount;
     }
     public LocalDateTime getCreatedAt() { return createdAt; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }

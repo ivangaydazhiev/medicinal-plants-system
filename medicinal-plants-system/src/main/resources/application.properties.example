@@ -10,3 +10,11 @@ spring.jpa.properties.hibernate.format_sql=true
 server.port=8080
 
 ontology.file.path=./ontology-data/medicinal_plants.ttl
+
+jwt.secret=ЗАМЕНИ_С_BASE64_КОДИРАН_СЕКРЕТ_МИНИМУМ_256_БИТА
+jwt.expiration-ms=86400000
+
+admin.seed.username=admin
+admin.seed.email=admin@medicinalplants.local
+admin.seed.password=CHANGE_ME
+

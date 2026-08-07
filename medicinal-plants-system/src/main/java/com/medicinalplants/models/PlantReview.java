@@ -14,8 +14,9 @@ public class PlantReview {
     @Column(name = "plant_name", nullable = false)
     private String plantName;
 
-    @Column(name = "author_name")
-    private String authorName;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @Column(columnDefinition = "TEXT")
     private String comment;
@@ -36,18 +37,16 @@ public class PlantReview {
     public Long getId() { return id; }
 
     public String getPlantName() { return plantName; }
-    public void setPlantName(String plantName) {
-        this.plantName = plantName;
-    }
-    public String getAuthorName() { return authorName; }
-    public void setAuthorName(String authorName) {
-        this.authorName = authorName;
-    }
+    public void setPlantName(String plantName) { this.plantName = plantName; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+
     public String getComment() { return comment; }
-    public void setComment(String comment) {
-        this.comment = comment;
-    }
+    public void setComment(String comment) { this.comment = comment; }
+
     public int getRating() { return rating; }
     public void setRating(int rating) { this.rating = rating; }
+
     public LocalDateTime getCreatedAt() { return createdAt; }
 }
