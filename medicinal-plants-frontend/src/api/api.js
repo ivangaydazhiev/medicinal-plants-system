@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { isTokenExpired } from './../utils/jwt';
 
 const API = axios.create({
     baseURL: 'http://localhost:8080/api',
@@ -6,13 +7,16 @@ const API = axios.create({
 
 const AUTH_STORAGE_KEY = 'medicinal_plants_auth';
 
-
 API.interceptors.request.use((config) => {
     const stored = localStorage.getItem(AUTH_STORAGE_KEY);
     if (stored) {
         const { token } = JSON.parse(stored);
         if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
+            if (isTokenExpired(token)) {
+                localStorage.removeItem(AUTH_STORAGE_KEY);
+            } else {
+                config.headers.Authorization = `Bearer ${token}`;
+            }
         }
     }
     return config;
