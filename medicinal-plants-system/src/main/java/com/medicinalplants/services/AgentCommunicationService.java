@@ -41,8 +41,8 @@ public class AgentCommunicationService {
         return sendToUserAgent("SEARCH:" + type + ":" + value);
     }
 
-    public String sendRecommendRequest(String symptom) {
-        return sendToUserAgent("RECOMMEND:" + symptom);
+    public String sendRecommendRequest(String symptom, Long userId) {
+        return sendToUserAgent( "RECOMMEND:" + userId + ":" + symptom );
     }
 
     private String sendToUserAgent(String content) {

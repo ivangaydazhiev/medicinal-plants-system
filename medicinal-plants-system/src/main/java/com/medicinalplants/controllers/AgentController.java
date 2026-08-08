@@ -34,8 +34,12 @@ public class AgentController {
 
     @GetMapping("/recommend")
     public ResponseEntity<String> agentRecommend(
-            @RequestParam String symptom) {
-        String result = agentService.sendRecommendRequest(symptom);
+            @RequestParam String symptom,
+            @AuthenticationPrincipal User user) {
+
+        Long userId = (user != null) ? user.getId() : null;
+        String result = agentService.sendRecommendRequest(symptom, userId);
+        // history се записва вътре в RecommendationAgent — не дублирай тук
         return ResponseEntity.ok(result);
     }
 

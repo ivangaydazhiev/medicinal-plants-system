@@ -16,47 +16,16 @@ public class PlantSearchService {
     private final PlantMetadataService metadataService;
     private final SparqlQueryHelper sparqlQueryHelper;
     private final PlantMapper plantMapper;
-    private final SearchHistoryService searchHistoryService;
 
     public PlantSearchService(OntologyProvider ontologyProvider,
                               PlantMetadataService metadataService,
                               SparqlQueryHelper sparqlQueryHelper,
-                              PlantMapper plantMapper,
-                              SearchHistoryService searchHistoryService) {
+                              PlantMapper plantMapper) {
         this.ontologyProvider = ontologyProvider;
         this.metadataService = metadataService;
         this.sparqlQueryHelper = sparqlQueryHelper;
         this.plantMapper = plantMapper;
-        this.searchHistoryService = searchHistoryService;
     }
-
-  
-
-    public List<PlantSearchResultDTO> getPlantsByDisease(String disease) {
-        List<PlantSearchResultDTO> results = findByDisease(disease);
-        searchHistoryService.save("DISEASE", disease, results.size());
-        return results;
-    }
-
-    public List<PlantSearchResultDTO> getPlantsBySymptom(String symptom) {
-        List<PlantSearchResultDTO> results = findBySymptom(symptom);
-        searchHistoryService.save("SYMPTOM", symptom, results.size());
-        return results;
-    }
-
-    public List<PlantSearchResultDTO> getPlantsByRegion(String region) {
-        List<PlantSearchResultDTO> results = findByRegion(region);
-        searchHistoryService.save("REGION", region, results.size());
-        return results;
-    }
-
-    public List<PlantSearchResultDTO> getPlantsByProperty(String property) {
-        List<PlantSearchResultDTO> results = findByProperty(property);
-        searchHistoryService.save("PROPERTY", property, results.size());
-        return results;
-    }
-
-
 
     public List<PlantSearchResultDTO> findByDisease(String disease) {
         return searchBySomeValuesFromLabel("treatsDisease", disease);

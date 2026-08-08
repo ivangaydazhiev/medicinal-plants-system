@@ -55,10 +55,10 @@ public class SearchAgent extends Agent {
             String value = parts[2];
 
             List<PlantSearchResultDTO> results = switch (type) {
-                case "symptom"  -> plantSearchService.getPlantsBySymptom(value);
-                case "disease"  -> plantSearchService.getPlantsByDisease(value);
-                case "region"   -> plantSearchService.getPlantsByRegion(value);
-                case "property" -> plantSearchService.getPlantsByProperty(value);
+                case "symptom"  -> plantSearchService.findBySymptom(value);
+                case "disease"  -> plantSearchService.findByDisease(value);
+                case "region"   -> plantSearchService.findByRegion(value);
+                case "property" -> plantSearchService.findByProperty(value);
                 default         -> List.of();
             };
 

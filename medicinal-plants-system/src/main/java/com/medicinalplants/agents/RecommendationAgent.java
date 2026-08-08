@@ -8,6 +8,8 @@ import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
 import jade.lang.acl.MessageTemplate;
+import com.medicinalplants.models.User;
+import com.medicinalplants.repositories.UserRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +20,15 @@ public class RecommendationAgent extends Agent {
     private PlantMetadataService plantMetadataService;
     private SearchHistoryService searchHistoryService;
 
+    private UserRepository userRepository;
+
     @Override
     protected void setup() {
         System.out.println("[RecommendationAgent] Стартиран: " + getLocalName());
         plantSearchService   = (PlantSearchService) getArguments()[0];
         plantMetadataService = (PlantMetadataService) getArguments()[1];
         searchHistoryService = (SearchHistoryService) getArguments()[2];
+        userRepository = (UserRepository) getArguments()[3];
         addBehaviour(new RecommendBehaviour());
     }
 
@@ -51,11 +56,24 @@ public class RecommendationAgent extends Agent {
         }
 
         private String buildRecommendation(String content) {
-            String[] parts = content.split(":", 2);
-            if (parts.length < 2) {
+            String[] parts = content.split(":", 3);
+
+            if (parts.length < 3) {
                 return "ГРЕШКА: Невалиден формат.";
             }
-            String target = parts[1];
+
+            String userIdStr = parts[1];
+            String target = parts[2];
+
+            User user = null;
+            if (!"null".equals(userIdStr)) {
+                try {
+                    Long userId = Long.parseLong(userIdStr);
+                    user = userRepository.findById(userId).orElse(null);
+                } catch (NumberFormatException e) {
+                    // невалиден/липсващ userId — третираме заявката като анонимна
+                }
+            }
 
             List<PlantSearchResultDTO> bySymptom = plantSearchService.findBySymptom(target);
             List<PlantSearchResultDTO> byDisease = plantSearchService.findByDisease(target);
@@ -67,7 +85,7 @@ public class RecommendationAgent extends Agent {
                 if (!exists) combined.add(p);
             }
 
-            searchHistoryService.save("RECOMMEND", target, combined.size());
+            searchHistoryService.save("RECOMMEND", target, combined.size(), user); // user може да е null — FK е nullable
 
             if (combined.isEmpty()) {
                 return "ПРЕПОРЪКА: Няма намерени растения за: " + target;
@@ -93,6 +111,7 @@ public class RecommendationAgent extends Agent {
             sb.append("\nВнимание: Консултирайте се с лекар преди употреба!");
             return sb.toString();
         }
+
     }
 
     @Override

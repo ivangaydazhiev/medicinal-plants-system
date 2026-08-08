@@ -10,6 +10,7 @@ import jade.core.Runtime;
 import jade.wrapper.AgentContainer;
 import jade.wrapper.AgentController;
 import org.springframework.context.ApplicationContext;
+import com.medicinalplants.repositories.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -21,16 +22,19 @@ public class JadeConfig {
     private final OntologyManipulationService ontologyManipulationService;
     private final SearchHistoryService searchHistoryService;
     private final ApplicationContext applicationContext;
+    private final UserRepository userRepository;
 
     public JadeConfig(PlantSearchService plantSearchService,
                       PlantMetadataService plantMetadataService,
                       OntologyManipulationService ontologyManipulationService,
                       SearchHistoryService searchHistoryService,
+                      UserRepository userRepository,
                       ApplicationContext applicationContext) {
         this.plantSearchService = plantSearchService;
         this.plantMetadataService = plantMetadataService;
         this.ontologyManipulationService = ontologyManipulationService;
         this.searchHistoryService = searchHistoryService;
+        this.userRepository = userRepository;
         this.applicationContext = applicationContext;
     }
 
@@ -54,7 +58,12 @@ public class JadeConfig {
         AgentController recommendationAgent = container.createNewAgent(
                 "RecommendationAgent",
                 "com.medicinalplants.agents.RecommendationAgent",
-                new Object[]{ plantSearchService, plantMetadataService, searchHistoryService });
+                new Object[]{
+                        plantSearchService,
+                        plantMetadataService,
+                        searchHistoryService,
+                        userRepository
+                });
         recommendationAgent.start();
 
         AgentController ontologyAgent = container.createNewAgent(

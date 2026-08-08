@@ -5,11 +5,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.medicinalplants.dto.PlantDTO;
 import com.medicinalplants.dto.PlantSearchResultDTO;
 import com.medicinalplants.dto.PlantSummaryDTO;
+import com.medicinalplants.models.User;
 import com.medicinalplants.services.AgentCommunicationService;
 import com.medicinalplants.services.PlantMetadataService;
 import com.medicinalplants.services.PlantQueryService;
 import com.medicinalplants.services.PlantSearchService;
+import com.medicinalplants.services.SearchHistoryService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,16 +28,19 @@ public class PlantController {
     private final PlantSearchService plantSearchService;
     private final PlantMetadataService plantMetadataService;
     private final AgentCommunicationService agentCommunicationService;
+    private final SearchHistoryService searchHistoryService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public PlantController(PlantQueryService plantQueryService,
                            PlantSearchService plantSearchService,
                            PlantMetadataService plantMetadataService,
-                           AgentCommunicationService agentCommunicationService) {
+                           AgentCommunicationService agentCommunicationService,
+                           SearchHistoryService searchHistoryService) {
         this.plantQueryService = plantQueryService;
         this.plantSearchService = plantSearchService;
         this.plantMetadataService = plantMetadataService;
         this.agentCommunicationService = agentCommunicationService;
+        this.searchHistoryService = searchHistoryService;
     }
 
     @GetMapping
@@ -50,23 +56,27 @@ public class PlantController {
     }
 
     @GetMapping("/by-disease/{disease}")
-    public List<PlantSearchResultDTO> getPlantsByDisease(@PathVariable String disease) {
-        return searchViaAgent("disease", disease);
+    public List<PlantSearchResultDTO> getPlantsByDisease(
+            @PathVariable String disease, @AuthenticationPrincipal User user) {
+        return searchViaAgent("disease", disease, "DISEASE", user);
     }
 
     @GetMapping("/by-symptom/{symptom}")
-    public List<PlantSearchResultDTO> getPlantsBySymptom(@PathVariable String symptom) {
-        return searchViaAgent("symptom", symptom);
+    public List<PlantSearchResultDTO> getPlantsBySymptom(
+            @PathVariable String symptom, @AuthenticationPrincipal User user) {
+        return searchViaAgent("symptom", symptom, "SYMPTOM", user);
     }
 
     @GetMapping("/by-region/{region}")
-    public List<PlantSearchResultDTO> getPlantsByRegion(@PathVariable String region) {
-        return searchViaAgent("region", region);
+    public List<PlantSearchResultDTO> getPlantsByRegion(
+            @PathVariable String region, @AuthenticationPrincipal User user) {
+        return searchViaAgent("region", region, "REGION", user);
     }
 
     @GetMapping("/by-property/{property}")
-    public List<PlantSearchResultDTO> getPlantsByProperty(@PathVariable String property) {
-        return searchViaAgent("property", property);
+    public List<PlantSearchResultDTO> getPlantsByProperty(
+            @PathVariable String property, @AuthenticationPrincipal User user) {
+        return searchViaAgent("property", property, "PROPERTY", user);
     }
 
     @GetMapping("/diseases")
@@ -84,7 +94,8 @@ public class PlantController {
         return plantSearchService.getAllProperties();
     }
 
-    private List<PlantSearchResultDTO> searchViaAgent(String type, String value) {
+    private List<PlantSearchResultDTO> searchViaAgent(String type, String value,
+                                                      String historyType, User user) {
         String raw = agentCommunicationService.sendSearchRequest(type, value);
 
         if (raw == null || !raw.startsWith(JSON_PREFIX)) {
@@ -94,7 +105,10 @@ public class PlantController {
 
         try {
             String json = raw.substring(JSON_PREFIX.length());
-            return objectMapper.readValue(json, new TypeReference<List<PlantSearchResultDTO>>() {});
+            List<PlantSearchResultDTO> results =
+                    objectMapper.readValue(json, new TypeReference<List<PlantSearchResultDTO>>() {});
+            searchHistoryService.save(historyType, value, results.size(), user);
+            return results;
         } catch (Exception e) {
             System.err.println("[PlantController] Грешка при парсване на JSON от агента: " + e.getMessage());
             return List.of();
