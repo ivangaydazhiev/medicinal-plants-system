@@ -41,6 +41,11 @@ public class PlantReviewService {
         return repository.findAverageRatingByPlantName(plantName);
     }
 
+    public List<PlantReviewResponseDTO> getReviewsByUser(User user) {
+        return repository.findByUserOrderByCreatedAtDesc(user)
+                .stream().map(this::toDto).collect(Collectors.toList());
+    }
+
     private PlantReviewResponseDTO toDto(PlantReview r) {
         return new PlantReviewResponseDTO(
                 r.getId(), r.getPlantName(), r.getUser().getUsername(),

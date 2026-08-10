@@ -1,6 +1,6 @@
 package com.medicinalplants.controllers;
 
-import com.medicinalplants.models.SearchHistory;
+import com.medicinalplants.dto.SearchHistoryResponseDTO;
 import com.medicinalplants.services.SearchHistoryService;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,12 +19,12 @@ public class SearchHistoryController {
     }
 
     @GetMapping
-    public List<SearchHistory> getRecentHistory() {
+    public List<SearchHistoryResponseDTO> getRecentHistory() {
         return searchHistoryService.getRecent();
     }
 
     @GetMapping("/{type}")
-    public List<SearchHistory> getHistoryByType(
+    public List<SearchHistoryResponseDTO> getHistoryByType(
             @PathVariable String type) {
         return searchHistoryService.getByType(type);
     }
