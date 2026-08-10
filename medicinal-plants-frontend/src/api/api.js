@@ -41,6 +41,10 @@ export const registerUser = (username, email, password) =>
 export const loginUser = (username, password) =>
     API.post('/auth/login', { username, password });
 
+export const getMyProfile = () => API.get('/profile/me');
+export const getMyHistory = (type) => API.get('/profile/history', { params: type ? { type } : {} });
+export const getMyReviews = () => API.get('/profile/reviews');
+
 
 export const getAllPlants = () => API.get('/plants');
 export const getPlantByName = (name) => API.get(`/plants/${name}`);

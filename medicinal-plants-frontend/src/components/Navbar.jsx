@@ -10,9 +10,9 @@ function Navbar() {
   const { isAuthenticated, isAdmin, user, logout } = useAuth()
 
   const links = [
-    { path: '/',          label: 'Начало' },
-    { path: '/plants',    label: 'Растения' },
-    { path: '/search',    label: 'Търсене' },
+    { path: '/', label: 'Начало' },
+    { path: '/plants', label: 'Растения' },
+    { path: '/search', label: 'Търсене' },
     { path: '/recommend', label: 'Препоръки' },
     ...(isAdmin ? [{ path: '/manage', label: 'Управление' }] : []),
   ]
@@ -50,7 +50,9 @@ function Navbar() {
         <div className="navbar-auth">
           {isAuthenticated ? (
             <>
-              <span className="navbar-user">👤 {user.username}</span>
+              <Link to="/profile" className="navbar-user" onClick={handleLinkClick}>
+                👤 {user.username}
+              </Link>
               <button className="navbar-logout-btn" onClick={handleLogout}>
                 Изход
               </button>

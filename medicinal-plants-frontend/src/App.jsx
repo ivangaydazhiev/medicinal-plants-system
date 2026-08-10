@@ -11,6 +11,7 @@ import RecommendPage from './pages/RecommendPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ProtectedRoute from './components/ProtectedRoute'
+import ProfilePage from './pages/ProfilePage'
 
 function App() {
   return (
@@ -20,18 +21,26 @@ function App() {
 
         <main style={{ flex: 1 }}>
           <Routes>
-            <Route path="/"             element={<HomePage />} />
-            <Route path="/plants"       element={<PlantsPage />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/plants" element={<PlantsPage />} />
             <Route path="/plants/:name" element={<PlantDetailPage />} />
-            <Route path="/search"       element={<SearchPage />} />
-            <Route path="/recommend"    element={<RecommendPage />} />
-            <Route path="/login"        element={<LoginPage />} />
-            <Route path="/register"     element={<RegisterPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/recommend" element={<RecommendPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route
               path="/manage"
               element={
                 <ProtectedRoute requireAdmin>
                   <ManagePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
                 </ProtectedRoute>
               }
             />
