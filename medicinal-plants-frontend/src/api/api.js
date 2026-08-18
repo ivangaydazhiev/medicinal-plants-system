@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { isTokenExpired } from './../utils/jwt';
+import { isTokenExpired } from '../utils/jwt';
 
 const API = axios.create({
     baseURL: 'http://localhost:8080/api',
@@ -22,7 +22,6 @@ API.interceptors.request.use((config) => {
     return config;
 });
 
-
 API.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -41,6 +40,7 @@ export const registerUser = (username, email, password) =>
 export const loginUser = (username, password) =>
     API.post('/auth/login', { username, password });
 
+
 export const getMyProfile = () => API.get('/profile/me');
 export const getMyHistory = (type) => API.get('/profile/history', { params: type ? { type } : {} });
 export const getMyReviews = () => API.get('/profile/reviews');
@@ -58,6 +58,15 @@ export const getPlantsByRegion = (region) =>
     API.get(`/plants/by-region/${region}`)
 export const getPlantsByProperty = (property) =>
     API.get(`/plants/by-property/${property}`)
+
+export const getPlantsBySymptomAndDisease = (symptom, disease) =>
+    API.get('/plants/by-symptom-disease', { params: { symptom, disease } })
+
+export const getPlantsByConservationStatus = (status) =>
+    API.get(`/plants/by-conservation-status/${status}`)
+
+export const getToxicPlants = () =>
+    API.get('/plants/toxic')
 
 
 export const getAllDiseases = () => API.get('/plants/diseases')
@@ -101,3 +110,7 @@ export const getPlantPartOptions = () => API.get('/ontology/options/plant-parts'
 export const getConservationStatusOptions = () => API.get('/ontology/options/conservation-statuses');
 export const getRegionOptions = () => API.get('/ontology/options/regions');
 export const getHabitatOptions = () => API.get('/ontology/options/habitats');
+
+
+
+

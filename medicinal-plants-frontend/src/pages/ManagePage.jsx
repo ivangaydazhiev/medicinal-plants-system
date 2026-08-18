@@ -23,8 +23,7 @@ const FIELD_META = [
   { key: 'imageUrl',       label: 'URL на изображение',    placeholder: 'https://...'             },
 ]
 
-// --- Преизползваем компонент: dropdown с филтриращ multi-select, по модела на SearchPage ---
-// options: [{ value, label }], selected: [value, value, ...]
+
 function FilterableMultiSelect({ label, options, selected, onToggle, placeholder }) {
   const [open, setOpen] = useState(false)
   const [filterText, setFilterText] = useState('')
