@@ -55,6 +55,84 @@ public class PlantSearchService {
         return metadataService.getUsedSubclassLabels("MedicinalProperty", "hasProperty");
     }
 
+    public List<PlantSearchResultDTO> findBySymptomAndDisease(String symptomLabel, String diseaseLabel) {
+        boolean hasSymptom = symptomLabel != null && !symptomLabel.isBlank();
+        boolean hasDisease = diseaseLabel != null && !diseaseLabel.isBlank();
+
+        if (!hasSymptom && !hasDisease) return List.of();
+        if (hasSymptom && !hasDisease) return searchBySomeValuesFromLabel("relievesSymptom", symptomLabel);
+        if (!hasSymptom && hasDisease) return searchBySomeValuesFromLabel("treatsDisease", diseaseLabel);
+
+        String queryString = SparqlQueryHelper.PREFIX +
+                "SELECT DISTINCT ?individual ?plantClass ?name ?latinName ?dosage ?image " +
+                "WHERE { " +
+                "  ?individual rdf:type owl:NamedIndividual . " +
+                "  ?individual rdf:type ?plantClass . " +
+                "  ?individual mp:hasName ?name . " +
+                "  ?plantClass rdfs:subClassOf mp:PlantName . " +
+                "  ?plantClass rdfs:subClassOf ?symptomRestriction . " +
+                "  ?symptomRestriction rdf:type owl:Restriction . " +
+                "  ?symptomRestriction owl:onProperty mp:relievesSymptom . " +
+                "  ?symptomRestriction owl:someValuesFrom ?symptomClass . " +
+                "  ?symptomClass rdfs:label ?symptomLabel . " +
+                "  FILTER(lang(?symptomLabel) = 'bg' && STR(?symptomLabel) = \""
+                + sparqlQueryHelper.escapeForSparqlString(symptomLabel) + "\") " +
+                "  ?plantClass rdfs:subClassOf ?diseaseRestriction . " +
+                "  ?diseaseRestriction rdf:type owl:Restriction . " +
+                "  ?diseaseRestriction owl:onProperty mp:treatsDisease . " +
+                "  ?diseaseRestriction owl:someValuesFrom ?diseaseClass . " +
+                "  ?diseaseClass rdfs:label ?diseaseLabel . " +
+                "  FILTER(lang(?diseaseLabel) = 'bg' && STR(?diseaseLabel) = \""
+                + sparqlQueryHelper.escapeForSparqlString(diseaseLabel) + "\") " +
+                "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
+                "  OPTIONAL { ?individual mp:recommendedDosage ?dosage . } " +
+                "  OPTIONAL { ?individual mp:imageURL ?image . } " +
+                "} ORDER BY ?name";
+
+        return executeAndMap(queryString);
+    }
+
+    public List<PlantSearchResultDTO> findByConservationStatus(String statusLocalName) {
+        String queryString = SparqlQueryHelper.PREFIX +
+                "SELECT DISTINCT ?individual ?plantClass ?name ?latinName ?dosage ?image " +
+                "WHERE { " +
+                "  ?individual rdf:type owl:NamedIndividual . " +
+                "  ?individual rdf:type ?plantClass . " +
+                "  ?individual mp:hasName ?name . " +
+                "  ?plantClass rdfs:subClassOf mp:PlantName . " +
+                "  ?plantClass rdfs:subClassOf ?restriction . " +
+                "  ?restriction rdf:type owl:Restriction . " +
+                "  ?restriction owl:onProperty mp:hasConservationStatus . " +
+                "  ?restriction owl:someValuesFrom mp:" + sparqlQueryHelper.sanitizeLocalName(statusLocalName) + " . " +
+                "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
+                "  OPTIONAL { ?individual mp:recommendedDosage ?dosage . } " +
+                "  OPTIONAL { ?individual mp:imageURL ?image . } " +
+                "} ORDER BY ?name";
+
+        return executeAndMap(queryString);
+    }
+
+    public List<PlantSearchResultDTO> findToxicPlants() {
+        String queryString = SparqlQueryHelper.PREFIX +
+                "SELECT DISTINCT ?individual ?plantClass ?name ?latinName ?dosage ?image " +
+                "WHERE { " +
+                "  ?individual rdf:type owl:NamedIndividual . " +
+                "  ?individual rdf:type ?plantClass . " +
+                "  ?individual mp:hasName ?name . " +
+                "  ?plantClass rdfs:subClassOf mp:PlantName . " +
+                "  ?plantClass rdfs:subClassOf ?restriction . " +
+                "  ?restriction rdf:type owl:Restriction . " +
+                "  ?restriction owl:onProperty mp:contains . " +
+                "  ?restriction owl:someValuesFrom ?compound . " +
+                "  ?compound rdfs:subClassOf mp:ToxicCompound . " +
+                "  OPTIONAL { ?individual mp:hasLatinName ?latinName . } " +
+                "  OPTIONAL { ?individual mp:recommendedDosage ?dosage . } " +
+                "  OPTIONAL { ?individual mp:imageURL ?image . } " +
+                "} ORDER BY ?name";
+
+        return executeAndMap(queryString);
+    }
+
     private List<PlantSearchResultDTO> searchBySomeValuesFromLabel(String property, String value) {
         String queryString = SparqlQueryHelper.PREFIX +
                 "SELECT DISTINCT ?individual ?plantClass ?name " +

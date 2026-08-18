@@ -79,6 +79,26 @@ public class PlantController {
         return searchViaAgent("property", property, "PROPERTY", user);
     }
 
+    @GetMapping("/by-symptom-disease")
+    public List<PlantSearchResultDTO> getPlantsBySymptomAndDisease(
+            @RequestParam(required = false) String symptom,
+            @RequestParam(required = false) String disease,
+            @AuthenticationPrincipal User user) {
+        String combined = (symptom == null ? "" : symptom) + "|" + (disease == null ? "" : disease);
+        return searchViaAgent("symptom_disease", combined, "SYMPTOM_DISEASE", user);
+    }
+
+    @GetMapping("/by-conservation-status/{status}")
+    public List<PlantSearchResultDTO> getPlantsByConservationStatus(
+            @PathVariable String status, @AuthenticationPrincipal User user) {
+        return searchViaAgent("conservation", status, "CONSERVATION", user);
+    }
+
+    @GetMapping("/toxic")
+    public List<PlantSearchResultDTO> getToxicPlants(@AuthenticationPrincipal User user) {
+        return searchViaAgent("toxic", "all", "TOXIC", user);
+    }
+
     @GetMapping("/diseases")
     public List<String> getAllDiseases() {
         return plantSearchService.getAllDiseases();

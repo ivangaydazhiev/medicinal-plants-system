@@ -59,7 +59,15 @@ public class SearchAgent extends Agent {
                 case "disease"  -> plantSearchService.findByDisease(value);
                 case "region"   -> plantSearchService.findByRegion(value);
                 case "property" -> plantSearchService.findByProperty(value);
-                default         -> List.of();
+                case "conservation" -> plantSearchService.findByConservationStatus(value);
+                case "toxic" -> plantSearchService.findToxicPlants();
+                case "symptom_disease" -> {
+                    String[] combo = value.split("\\|", -1);
+                    String symptom = combo.length > 0 ? combo[0] : "";
+                    String disease = combo.length > 1 ? combo[1] : "";
+                    yield plantSearchService.findBySymptomAndDisease(symptom, disease);
+                }
+                default -> List.of();
             };
 
             try {
