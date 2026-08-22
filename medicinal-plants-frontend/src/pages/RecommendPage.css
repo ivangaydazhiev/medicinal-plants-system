@@ -471,3 +471,30 @@
   .chat-messages { padding: 20px 16px; }
   .chat-input-bar { padding: 12px 14px 16px; }
 }
+
+.chat-recognized-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chat-recognized-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.chat-term-chip {
+  padding: 3px 10px;
+  background: rgba(90,158,26,0.1);
+  border: 1px solid rgba(90,158,26,0.3);
+  border-radius: 100px;
+  font-size: 12px;
+  color: #3b6d11;
+  font-weight: 500;
+}
