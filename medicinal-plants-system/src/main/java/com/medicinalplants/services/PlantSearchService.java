@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class PlantSearchService {
@@ -185,5 +186,28 @@ public class PlantSearchService {
             results.add(plantMapper.toSearchResult(sol, className));
         }
         return results;
+    }
+
+    public List<String> extractRecognizedSymptoms(String freeText) {
+        return extractMatches(freeText, getAllSymptoms());
+    }
+
+    public List<String> extractRecognizedDiseases(String freeText) {
+        return extractMatches(freeText, getAllDiseases());
+    }
+
+    private List<String> extractMatches(String freeText, List<String> knownTerms) {
+        if (freeText == null || freeText.isBlank()) return List.of();
+
+        String normalizedText = freeText.toLowerCase(new Locale("bg"));
+        List<String> matches = new ArrayList<>();
+
+        for (String term : knownTerms) {
+            String normalizedTerm = term.toLowerCase(new Locale("bg"));
+            if (normalizedText.contains(normalizedTerm)) {
+                matches.add(term);
+            }
+        }
+        return matches;
     }
 }

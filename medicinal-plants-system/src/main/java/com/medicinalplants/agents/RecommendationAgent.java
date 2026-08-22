@@ -8,8 +8,6 @@ import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
 import jade.lang.acl.MessageTemplate;
-import com.medicinalplants.models.User;
-import com.medicinalplants.repositories.UserRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,15 +18,12 @@ public class RecommendationAgent extends Agent {
     private PlantMetadataService plantMetadataService;
     private SearchHistoryService searchHistoryService;
 
-    private UserRepository userRepository;
-
     @Override
     protected void setup() {
         System.out.println("[RecommendationAgent] Стартиран: " + getLocalName());
         plantSearchService   = (PlantSearchService) getArguments()[0];
         plantMetadataService = (PlantMetadataService) getArguments()[1];
         searchHistoryService = (SearchHistoryService) getArguments()[2];
-        userRepository = (UserRepository) getArguments()[3];
         addBehaviour(new RecommendBehaviour());
     }
 
@@ -57,42 +52,59 @@ public class RecommendationAgent extends Agent {
 
         private String buildRecommendation(String content) {
             String[] parts = content.split(":", 3);
-
             if (parts.length < 3) {
                 return "ГРЕШКА: Невалиден формат.";
             }
 
-            String userIdStr = parts[1];
-            String target = parts[2];
+            String userIdStr = parts[1].trim();
+            String target = parts[2].trim();
 
-            User user = null;
-            if (!"null".equals(userIdStr)) {
+            Long userId = null;
+            if (!userIdStr.equalsIgnoreCase("null") && !userIdStr.isBlank()) {
                 try {
-                    Long userId = Long.parseLong(userIdStr);
-                    user = userRepository.findById(userId).orElse(null);
-                } catch (NumberFormatException e) {
-                    // невалиден/липсващ userId — третираме заявката като анонимна
+                    userId = Long.parseLong(userIdStr);
+                } catch (NumberFormatException ignored) {
+
                 }
             }
 
-            List<PlantSearchResultDTO> bySymptom = plantSearchService.findBySymptom(target);
-            List<PlantSearchResultDTO> byDisease = plantSearchService.findByDisease(target);
+            List<String> allSymptoms = plantSearchService.getAllSymptoms();
+            List<String> allDiseases = plantSearchService.getAllDiseases();
 
-            List<PlantSearchResultDTO> combined = new ArrayList<>(bySymptom);
-            for (PlantSearchResultDTO p : byDisease) {
-                boolean exists = combined.stream()
-                        .anyMatch(c -> c.getName().equals(p.getName()));
-                if (!exists) combined.add(p);
+            boolean exactSymptom = allSymptoms.stream().anyMatch(s -> s.equalsIgnoreCase(target));
+            boolean exactDisease = allDiseases.stream().anyMatch(d -> d.equalsIgnoreCase(target));
+
+            List<PlantSearchResultDTO> combined = new ArrayList<>();
+            List<String> recognizedTerms = new ArrayList<>();
+
+            if (exactSymptom || exactDisease) {
+                recognizedTerms.add(target);
+                if (exactSymptom) mergeUnique(combined, plantSearchService.findBySymptom(target));
+                if (exactDisease) mergeUnique(combined, plantSearchService.findByDisease(target));
+            } else {
+                List<String> foundSymptoms = plantSearchService.extractRecognizedSymptoms(target);
+                List<String> foundDiseases = plantSearchService.extractRecognizedDiseases(target);
+
+                recognizedTerms.addAll(foundSymptoms);
+                recognizedTerms.addAll(foundDiseases);
+
+                for (String s : foundSymptoms) mergeUnique(combined, plantSearchService.findBySymptom(s));
+                for (String d : foundDiseases) mergeUnique(combined, plantSearchService.findByDisease(d));
             }
 
-            searchHistoryService.save("RECOMMEND", target, combined.size(), user); // user може да е null — FK е nullable
+            searchHistoryService.save("RECOMMEND", target, combined.size(), userId);
+
+            if (recognizedTerms.isEmpty()) {
+                return "ПРЕПОРЪКА_НЕРАЗПОЗНАТО:Не разпознах познати симптоми или заболявания в текста. "
+                        + "Опитайте с по-конкретни термини като кашлица, главоболие или безсъние.";
+            }
 
             if (combined.isEmpty()) {
-                return "ПРЕПОРЪКА: Няма намерени растения за: " + target;
+                return "ПРЕПОРЪКА_ПРАЗНО:" + String.join(", ", recognizedTerms);
             }
 
             StringBuilder sb = new StringBuilder("ПРЕПОРЪКА:");
-            sb.append("За '").append(target).append("' препоръчваме:\n");
+            sb.append(String.join(",", recognizedTerms)).append(";;");
 
             for (PlantSearchResultDTO plant : combined) {
                 sb.append("• ").append(plant.getName());
@@ -112,6 +124,12 @@ public class RecommendationAgent extends Agent {
             return sb.toString();
         }
 
+        private void mergeUnique(List<PlantSearchResultDTO> target, List<PlantSearchResultDTO> toAdd) {
+            for (PlantSearchResultDTO p : toAdd) {
+                boolean exists = target.stream().anyMatch(c -> c.getName().equals(p.getName()));
+                if (!exists) target.add(p);
+            }
+        }
     }
 
     @Override

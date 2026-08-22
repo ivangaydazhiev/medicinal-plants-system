@@ -4,6 +4,7 @@ import com.medicinalplants.dto.SearchHistoryResponseDTO;
 import com.medicinalplants.models.SearchHistory;
 import com.medicinalplants.models.User;
 import com.medicinalplants.repositories.SearchHistoryRepository;
+import com.medicinalplants.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,23 +14,24 @@ import java.util.stream.Collectors;
 public class SearchHistoryService {
 
     private final SearchHistoryRepository repository;
+    private final UserRepository userRepository;
 
-    public SearchHistoryService(SearchHistoryRepository repository) {
+    public SearchHistoryService(SearchHistoryRepository repository,
+                                UserRepository userRepository) {
         this.repository = repository;
+        this.userRepository = userRepository;
     }
 
-    public void save(
-            String searchType,
-            String queryText,
-            int resultsCount,
-            User user
-    ) {
-        SearchHistory history =
-                new SearchHistory(searchType, queryText, resultsCount);
-
+    public void save(String searchType, String queryText, int resultsCount, User user) {
+        SearchHistory history = new SearchHistory(searchType, queryText, resultsCount);
         history.setUser(user);
-
         repository.save(history);
+    }
+
+
+    public void save(String searchType, String queryText, int resultsCount, Long userId) {
+        User user = (userId != null) ? userRepository.findById(userId).orElse(null) : null;
+        save(searchType, queryText, resultsCount, user);
     }
 
     public List<SearchHistoryResponseDTO> getRecent() {
